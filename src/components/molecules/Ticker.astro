@@ -3,7 +3,7 @@ import Icon from '../atoms/Icon.astro';
 
 interface Props {
   items: string[];
-  /** brand: yellow strip · light: white rounded strip · pill: yellow rounded strip */
+  /** brand / pill: yellow rounded strip · light: white rounded strip */
   variant?: 'brand' | 'light' | 'pill';
   /** Purely visual (e.g. inside a heading): hidden from assistive tech. */
   decorative?: boolean;
@@ -43,6 +43,7 @@ const loop = [...items, ...items];
     padding: var(--space-4);
     font: var(--text-body-s);
     color: var(--color-dark-900);
+    border-radius: var(--radius-pill);
   }
   .ticker--m {
     font: var(--text-label);
@@ -51,12 +52,8 @@ const loop = [...items, ...items];
   .ticker--pill {
     background: var(--color-brand-500);
   }
-  .ticker--pill {
-    border-radius: var(--radius-pill);
-  }
   .ticker--light {
     background: var(--color-light-0);
-    border-radius: var(--radius-pill);
   }
   .ticker__track {
     display: flex;
@@ -65,13 +62,7 @@ const loop = [...items, ...items];
     gap: var(--space-8);
     padding-inline-end: var(--space-8);
     white-space: nowrap;
-    animation: ticker 24s linear infinite paused;
-  }
-  /* Runs only while the mouse is over it: it continues where it stopped (touch: stays still) */
-  @media (hover: hover) and (pointer: fine) {
-    .ticker:hover .ticker__track {
-      animation-play-state: running;
-    }
+    animation: ticker 24s linear infinite;
   }
   @keyframes ticker {
     to {
