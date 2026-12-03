@@ -33,6 +33,10 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
     height: 59rem; /* 944px */
     overflow: hidden;
   }
+  /* gezichten zitten bovenin de foto: niet vanuit het midden bijsnijden */
+  .hero-photo :global(.photo-backdrop img) {
+    object-position: 50% 0;
+  }
   .hero-photo__title {
     position: absolute;
     top: 29.5rem; /* bolt at 472px */

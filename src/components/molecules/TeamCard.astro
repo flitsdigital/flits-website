@@ -33,6 +33,8 @@ const { image, name, role, tagSide = 'left', class: className } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* staande portretten: gezicht zit bovenin, niet in het midden */
+    object-position: 50% 20%;
   }
   .team-card__role {
     position: absolute;

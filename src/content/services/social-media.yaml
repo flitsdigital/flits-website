@@ -57,10 +57,10 @@ page:
       title: Hoe gaan we te werk?
       lead: Je concurreert niet met die ene zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto’s van je neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe.
       items:
-        - { image: ../../assets/steps/step-1.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf' }
-        - { image: ../../assets/steps/step-2.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hier van leren?' }
-        - { image: ../../assets/steps/step-3.jpg, title: Ideeën op papier, text: We beginnen met een ontwerp voor jouw website. }
-        - { image: ../../assets/steps/step-1.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
+        - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf' }
+        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hier van leren?' }
+        - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: We beginnen met een ontwerp voor jouw website. }
+        - { image: ../../assets/steps/opnamedag.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
     - type: projects
       title: Short form content
       ticker: [Short form content]
