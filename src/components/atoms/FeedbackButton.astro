@@ -1,6 +1,7 @@
 <!-- Temporary dev-mode bug button: screenshots the visible screen, then posts the report to /api/feedback,
      which files it as a GitHub issue. Shown in `astro dev` or when PUBLIC_FEEDBACK=true (BaseLayout). Outside #swup. -->
 <button type="button" class="feedback-btn" data-feedback-open aria-label="Bug of feedback melden">🐞</button>
+<a class="feedback-toast" data-feedback-toast target="_blank" rel="noopener" role="status" hidden></a>
 <dialog class="feedback" data-feedback>
   <form method="dialog" class="feedback__form" data-feedback-form>
     <strong>Bug / feedback</strong>
@@ -9,7 +10,7 @@
     <p class="feedback__status" data-feedback-status role="status"></p>
     <div class="feedback__actions">
       <button type="button" value="cancel" data-feedback-close>Annuleren</button>
-      <button type="submit" data-feedback-send>Versturen</button>
+      <button type="submit">Versturen</button>
     </div>
   </form>
 </dialog>
@@ -20,7 +21,16 @@
   const form = dialog.querySelector<HTMLFormElement>('[data-feedback-form]')!;
   const shot = dialog.querySelector<HTMLImageElement>('[data-feedback-shot]')!;
   const status = dialog.querySelector<HTMLElement>('[data-feedback-status]')!;
-  const send = dialog.querySelector<HTMLButtonElement>('[data-feedback-send]')!;
+  const toast = document.querySelector<HTMLAnchorElement>('[data-feedback-toast]')!;
+  let toastTimer = 0;
+  const showToast = (text: string, href = '') => {
+    toast.textContent = text;
+    if (href) toast.href = href;
+    else toast.removeAttribute('href');
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    if (href) toastTimer = window.setTimeout(() => (toast.hidden = true), 6000);
+  };
   let screenshot: Promise<string> = Promise.resolve('');
   // Load the library while idle, so the first click doesn't wait for it
   const lib = () => import('modern-screenshot');
@@ -37,7 +47,7 @@
       quality: 0.7,
       timeout: 500, // per image/video: the default 30s hangs on streaming video
       // Skip the bug UI and everything below the fold (removing it can't shift what's on screen): far less to inline
-      filter: (el) => !(el instanceof Element && (el.matches('[data-feedback-open], [data-feedback]') || el.getBoundingClientRect().top > innerHeight)),
+      filter: (el) => !(el instanceof Element && (el.matches('[data-feedback-open], [data-feedback], [data-feedback-toast]') || el.getBoundingClientRect().top > innerHeight)),
     });
   };
 
@@ -59,29 +69,26 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    send.disabled = true;
-    status.textContent = 'Versturen…';
+    // Close at once and send in the background: GitHub takes a few seconds, nobody needs to wait for it
+    const message = new FormData(form).get('message');
+    const page = { url: location.href, viewport: `${innerWidth}×${innerHeight}`, userAgent: navigator.userAgent };
+    dialog.close();
+    showToast('Versturen…');
     try {
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          message: new FormData(form).get('message'),
-          url: location.href,
-          viewport: `${innerWidth}×${innerHeight}`,
-          userAgent: navigator.userAgent,
-          screenshot: await screenshot,
-        }),
+        body: JSON.stringify({ message, ...page, screenshot: await screenshot }),
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error ?? res.status);
-      status.innerHTML = `Verstuurd: <a href="${data.url}" target="_blank" rel="noopener">issue bekijken</a>`;
-      form.reset();
-      setTimeout(() => dialog.close(), 2500);
+      showToast('Verstuurd · issue bekijken', data.url);
     } catch (err) {
+      // Reopen with the text still in it, so nothing is lost
+      toast.hidden = true;
       status.textContent = `Mislukt: ${err instanceof Error ? err.message : err}`;
+      dialog.showModal();
     }
-    send.disabled = false;
   });
 </script>
 
@@ -103,6 +110,22 @@
   .feedback-btn:disabled {
     cursor: progress;
     opacity: 0.6;
+  }
+  .feedback-toast {
+    position: fixed;
+    left: 4.75rem;
+    bottom: 1.5rem;
+    z-index: var(--z-devtools);
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    background: var(--color-dark-900);
+    color: var(--color-light-0);
+    font: 0.875rem/1.2 var(--font-body);
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  }
+  .feedback-toast[href]:hover {
+    text-decoration: underline;
   }
   .feedback {
     width: min(26rem, calc(100vw - 2rem));
