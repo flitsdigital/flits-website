@@ -34,9 +34,11 @@ export const POST: APIRoute = async ({ request }) => {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
 
-  let image = '_Geen screenshot._';
-  if (screenshot) {
-    const file = `feedback/${new Date().toISOString().replace(/[:.]/g, '-')}.jpg`;
+  // The screenshot's URL is known up front, so the upload and the issue run at the same time
+  const file = `feedback/${new Date().toISOString().replace(/[:.]/g, '-')}.jpg`;
+  const image = screenshot ? `![screenshot](https://raw.githubusercontent.com/${REPO}/${BRANCH}/${file})` : '_Geen screenshot._';
+  const upload = async () => {
+    if (!screenshot) return true;
     const put = () => gh(`/contents/${file}`, 'PUT', { message: 'Feedback screenshot [skip ci]', content: screenshot, branch: BRANCH });
     let res = await put();
     if (res.status === 404 || res.status === 422) {
@@ -45,14 +47,15 @@ export const POST: APIRoute = async ({ request }) => {
       await gh('/git/refs', 'POST', { ref: `refs/heads/${BRANCH}`, sha: main.object?.sha });
       res = await put();
     }
-    image = res.ok ? `![screenshot](https://raw.githubusercontent.com/${REPO}/${BRANCH}/${file})` : `_Screenshot uploaden mislukt (${res.status})._`;
-  }
+    return res.ok;
+  };
 
   const url = str(input.url);
   const title = message.split('\n')[0].slice(0, 80);
-  const body = [message, '', image, '', '---', `**Pagina:** ${url}`, `**Viewport:** ${str(input.viewport)}`, `**Browser:** ${str(input.userAgent)}`].join('\n');
-  const issue = await gh('/issues', 'POST', { title, body, labels: ['feedback'] });
+  const body = (img: string) => [message, '', img, '', '---', `**Pagina:** ${url}`, `**Viewport:** ${str(input.viewport)}`, `**Browser:** ${str(input.userAgent)}`].join('\n');
+  const [uploaded, issue] = await Promise.all([upload(), gh('/issues', 'POST', { title, body: body(image), labels: ['feedback'] })]);
   if (!issue.ok) return json({ ok: false, error: `GitHub ${issue.status}` }, 502);
-  const { html_url } = await issue.json();
+  const { html_url, number } = await issue.json();
+  if (!uploaded) await gh(`/issues/${number}`, 'PATCH', { body: body('_Screenshot uploaden mislukt._') });
   return json({ ok: true, url: html_url }, 200);
 };
