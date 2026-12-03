@@ -1,0 +1,157 @@
+<!-- Temporary dev-mode bug button: screenshots the visible screen, then posts the report to /api/feedback,
+     which files it as a GitHub issue. Shown in `astro dev` or when PUBLIC_FEEDBACK=true (BaseLayout). Outside #swup. -->
+<button type="button" class="feedback-btn" data-feedback-open aria-label="Bug of feedback melden">🐞</button>
+<dialog class="feedback" data-feedback>
+  <form method="dialog" class="feedback__form" data-feedback-form>
+    <strong>Bug / feedback</strong>
+    <img class="feedback__shot" data-feedback-shot alt="Screenshot van deze pagina" hidden />
+    <textarea name="message" rows="4" required placeholder="Wat klopt er niet?"></textarea>
+    <p class="feedback__status" data-feedback-status role="status"></p>
+    <div class="feedback__actions">
+      <button type="button" value="cancel" data-feedback-close>Annuleren</button>
+      <button type="submit" data-feedback-send>Versturen</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const open = document.querySelector<HTMLButtonElement>('[data-feedback-open]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-feedback]')!;
+  const form = dialog.querySelector<HTMLFormElement>('[data-feedback-form]')!;
+  const shot = dialog.querySelector<HTMLImageElement>('[data-feedback-shot]')!;
+  const status = dialog.querySelector<HTMLElement>('[data-feedback-status]')!;
+  const send = dialog.querySelector<HTMLButtonElement>('[data-feedback-send]')!;
+  let screenshot: Promise<string> = Promise.resolve('');
+  // Load the library while idle, so the first click doesn't wait for it
+  const lib = () => import('modern-screenshot');
+  window.requestIdleCallback?.(() => lib()); // Safari < 18 has no requestIdleCallback: then it loads on the first click
+
+  // Only what's on screen: the body shifted up by the scroll offset, cropped to the viewport
+  const capture = async () => {
+    const { domToJpeg } = await lib();
+    return domToJpeg(document.body, {
+      width: innerWidth,
+      height: innerHeight,
+      style: { marginTop: `${-scrollY}px` },
+      scale: 1,
+      quality: 0.7,
+      timeout: 500, // per image/video: the default 30s hangs on streaming video
+      // Skip the bug UI and everything below the fold (removing it can't shift what's on screen): far less to inline
+      filter: (el) => !(el instanceof Element && (el.matches('[data-feedback-open], [data-feedback]') || el.getBoundingClientRect().top > innerHeight)),
+    });
+  };
+
+  open.addEventListener('click', () => {
+    // The popup opens at once; the screenshot is taken behind it (the filter keeps the popup out of it)
+    shot.hidden = true;
+    status.textContent = 'Screenshot maken…';
+    form.reset();
+    screenshot = capture().catch((err) => (console.warn('Feedback screenshot failed', err), ''));
+    dialog.showModal();
+    screenshot.then((src) => {
+      shot.src = src;
+      shot.hidden = !src;
+      if (status.textContent === 'Screenshot maken…') status.textContent = src ? '' : 'Screenshot lukte niet; je melding gaat zonder.';
+    });
+  });
+
+  dialog.querySelector('[data-feedback-close]')!.addEventListener('click', () => dialog.close());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    send.disabled = true;
+    status.textContent = 'Versturen…';
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          message: new FormData(form).get('message'),
+          url: location.href,
+          viewport: `${innerWidth}×${innerHeight}`,
+          userAgent: navigator.userAgent,
+          screenshot: await screenshot,
+        }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error ?? res.status);
+      status.innerHTML = `Verstuurd: <a href="${data.url}" target="_blank" rel="noopener">issue bekijken</a>`;
+      form.reset();
+      setTimeout(() => dialog.close(), 2500);
+    } catch (err) {
+      status.textContent = `Mislukt: ${err instanceof Error ? err.message : err}`;
+    }
+    send.disabled = false;
+  });
+</script>
+
+<style>
+  .feedback-btn {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: var(--z-devtools);
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-brand-500);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .feedback-btn:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  .feedback {
+    width: min(26rem, calc(100vw - 2rem));
+    margin: auto; /* the CSS reset zeroes the native dialog centering */
+    padding: 1rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--color-light-0);
+    color: var(--color-dark-900);
+    font-family: var(--font-body);
+  }
+  .feedback::backdrop {
+    background: var(--color-dark-900-60);
+  }
+  .feedback__form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .feedback__shot {
+    width: 100%;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.5rem;
+  }
+  .feedback textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.5rem;
+    font: inherit;
+    resize: vertical;
+  }
+  .feedback__status:empty {
+    display: none;
+  }
+  .feedback__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .feedback__actions button {
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-light-200);
+    font: inherit;
+    cursor: pointer;
+  }
+  .feedback__actions [type='submit'] {
+    background: var(--color-dark-900);
+    color: var(--color-light-0);
+  }
+</style>
