@@ -24,6 +24,9 @@ import CursorMarquee from '../components/molecules/CursorMarquee.astro';
 import ProgressiveBlur from '../components/atoms/ProgressiveBlur.astro';
 import GridOverlay from '../components/atoms/GridOverlay.astro';
 import ContactModal from '../components/sections/ContactModal.astro';
+import FeedbackButton from '../components/atoms/FeedbackButton.astro';
+// Temporary bug-report button: always in dev, on a deploy only with PUBLIC_FEEDBACK=true
+const feedback = import.meta.env.DEV || import.meta.env.PUBLIC_FEEDBACK === 'true';
 ---
 
 <!doctype html>
@@ -61,6 +64,7 @@ import ContactModal from '../components/sections/ContactModal.astro';
     <ProgressiveBlur />
     {import.meta.env.DEV && <GridOverlay />}
     <ContactModal />
+    {feedback && <FeedbackButton />}
     <script>
       import '../scripts/app';
     </script>
