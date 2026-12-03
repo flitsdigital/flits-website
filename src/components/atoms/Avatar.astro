@@ -28,6 +28,15 @@ const { src, alt = '', size = 32, ring = false, loading = 'lazy', class: classNa
     height: var(--avatar-size);
     border-radius: var(--radius-pill);
     overflow: hidden;
+    position: relative;
+  }
+  /* Hairline edge in the text colour: a photo with a dark background otherwise melts into a dark section and looks smaller */
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
   }
   /* Figma center stroke: 2px straddling the edge (1px in, 1px out), photo stays full size */
   .avatar--ring {
