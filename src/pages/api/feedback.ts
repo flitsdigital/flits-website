@@ -31,7 +31,7 @@ export const POST: APIRoute = async ({ request }) => {
     fetch(`https://api.github.com/repos/${REPO}${path}`, {
       method,
       headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'flits-feedback' },
-      body: body && JSON.stringify(body),
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
 
   let image = '_Geen screenshot._';
