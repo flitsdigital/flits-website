@@ -14,7 +14,8 @@ const { href, image, label, class: className } = Astro.props;
 ---
 
 <a class:list={['service-card', className]} href={href}>
-  <Image src={image} alt="" width={1200} widths={[600, 1200]} sizes="600px" />
+  <!-- A 3:2 photo in the 600×531 card is cropped on width, so it renders 531 × 1.5 ≈ 800px wide -->
+  <Image src={image} alt="" width={1600} widths={[800, 1600]} sizes="800px" />
   <span class="service-card__label"><Heading as="span" size="24">{label}</Heading></span>
 </a>
 
