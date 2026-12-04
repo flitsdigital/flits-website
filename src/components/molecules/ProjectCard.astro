@@ -30,7 +30,8 @@ const Root = linked ? 'a' : 'div';
     data-cursor-marquee-text={linked ? 'Case bekijken' : undefined}
     data-cursor-marquee-theme={linked ? 'light' : undefined}
   >
-    <Image src={cover} alt="" width={1200} widths={[600, 1200]} sizes="(min-width: 1440px) 599px, 50vw" />
+    <!-- cropped to the card's 599:446 so a 3:2 cover isn't stretched past the file's width by object-fit -->
+    <Image src={cover} alt="" width={1200} height={894} fit="cover" widths={[600, 1200]} sizes="(min-width: 1440px) 599px, 50vw" />
     <div class="project-card__overlay">
       <div class="project-card__top">
         <div class="project-card__tags">{pills.map((tag) => <Pill>{tag}</Pill>)}</div>
