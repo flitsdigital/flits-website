@@ -11,6 +11,7 @@ import ClientLogoGrid from '../components/sections/ClientLogoGrid.astro';
 import BehindTheScenes from '../components/sections/BehindTheScenes.astro';
 import ReviewsCarousel from '../components/sections/ReviewsCarousel.astro';
 import { serviceTicker, clients, rating } from '../data/site';
+import { breadcrumbs, orgId } from '../lib/schema';
 import heroTeam from '../assets/images/about/hero-team.jpg';
 import fanLeft from '../assets/images/fan/truck-left.jpg';
 import fanCenter from '../assets/images/fan/kaasloods.jpg';
@@ -23,10 +24,16 @@ const founders = avatarsOf(team);
 const logos = await getCollection('logowall');
 const reviews = await inFileOrder('reviews');
 const moments = (await inFileOrder('behindTheScenes')).map((m) => m.data);
+const schema = [
+  breadcrumbs([{ name: 'Over ons', path: '/over-ons' }]),
+  ...team.map((m) => ({ '@type': 'Person', name: m.data.name, jobTitle: m.data.role, worksFor: { '@id': orgId } })),
+];
 const lorem = 'Je concurreert niet met die ene zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto’s van je neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe.';
 ---
 
 <PageLayout
+  pageType="AboutPage"
+  schema={schema}
   title="Over ons — Flits"
   description="Wij zijn Joery en Jordi: het marketingbureau uit Emmen dat filmt, ontwerpt en bouwt, zonder accountmanager ertussen."
 >
@@ -40,7 +47,7 @@ const lorem = 'Je concurreert niet met die ene zaak verderop. Je concurreert met
   <StatsPanel
     avatars={founders}
     eyebrow="Wij zijn Joery en Jordi"
-    title="Hét marketing bureau in emmen"
+    title="Hét marketingbureau in Emmen"
     lead={lorem}
     stats={[
       { label: 'Tevreden opdrachtgevers', value: clients },

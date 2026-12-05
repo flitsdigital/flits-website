@@ -26,14 +26,13 @@ Op 2026-11-10 van begin tot eind getest via de webhook: beide mails zijn verstuu
 | Naam | Status |
 | --- | --- |
 | `N8N_FORM_WEBHOOK_URL` | gezet op 2026-11-10 |
-| `N8N_FORM_SECRET` | **nog zetten** (zie hieronder) |
+| `N8N_FORM_SECRET` | gezet op 2026-12-05 |
 
 ## Nog te doen
 
-1. [ ] **Secret voor de webhook.** Maak een secret (`openssl rand -hex 32`) en zet die als `N8N_FORM_SECRET` in Vercel (`flits-website`, Production).
-   - In n8n: Header Auth-credential, naam `x-flits-secret`, waarde = dezelfde secret.
-   - Zet daarna in de webhook-node Authentication op Header Auth, met die credential.
-   - Tot die tijd neemt de webhook iedereen aan die de URL kent. Het honeypot-filter van de site helpt dan niet, want dat zit vóór n8n.
+1. [x] **Secret voor de webhook** (2026-12-05). `N8N_FORM_SECRET` staat in Vercel. In n8n checkt de If-node "Komt van de website?" direct na de webhook de header `x-flits-secret`. Zonder de juiste waarde antwoordt de workflow 401, en gaat er geen mail of lead uit.
+   - Wissel je de secret, doe dat dan op beide plekken.
+   - Netter kan het nog met een Header Auth-credential op de webhook-node zelf. Die is via de MCP niet aan te maken, dus dat moet in de n8n-UI.
 2. [ ] Optioneel:
    - De error workflow `5hrXRsNks0QxDFUe` instellen in de workflow-instellingen.
    - De Resend-key die in een chat stond vervangen.

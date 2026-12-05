@@ -19,15 +19,15 @@ caseStudy:
     - [../../assets/images/case/frank-van-der-laan/afspraak-knop.jpg, ../../assets/images/case/frank-van-der-laan/laptop-home.jpg]
     - title: De uitdaging
       body:
-        - Online onvindbaar. Er was geen website. Wie Frank van der Laan niet kende, kon ze online niet vinden.
+        - Online onvindbaar. Er was geen website. Wie Frank van der Laan niet kende, kon het bedrijf online niet vinden.
         - Personeel zoeken. Goede monteurs zijn schaars, en er was geen plek om vacatures te laten zien.
         - Vakwerk is onzichtbaar. Wat er in de werkplaats gebeurt, zie je als klant nooit.
     - ../../assets/images/case/frank-van-der-laan/werkplaats.jpg
     - title: Onze aanpak
       body:
         - We bouwden de site in Webflow, met de service, een afsprakenknop, openingstijden, veelgestelde vragen en een eigen ‘Werken bij’-pagina met vacatures.
-        - Daarna zijn we langs geweest om foto’s te maken. Van het personeel, de werkplaats, en de vrachtwagens die ze hebben staan. Om zo de website nog persoonlijker te maken.
-        - Vervolgens moeten er ook mensen naar de website worden geleid. We maken maandelijks short form content voor de social media van Frank van der Laan. Om zo het bereik te vergroten, en het bedrijf mooi in beeld te brengen.
+        - Daarna kwamen we langs voor foto’s van het personeel, de werkplaats en de vrachtwagens. Zo werd de website nog persoonlijker.
+        - Daarna moesten er ook mensen naar de website komen. Daarom maken we elke maand short form content voor de socials van Frank van der Laan, om het bereik te vergroten en het bedrijf mooi in beeld te brengen.
     - [../../assets/images/case/frank-van-der-laan/monteur.jpg, ../../assets/images/case/frank-van-der-laan/telefoon-hand.jpg]
     - ../../assets/images/case/frank-van-der-laan/cijfer-kaarten.jpg
     - ../../assets/images/case/frank-van-der-laan/faq.jpg

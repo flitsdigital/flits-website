@@ -1,5 +1,6 @@
 ---
 title: Privacybeleid
+description: Welke gegevens Flits Digital verzamelt via de website en het contactformulier, waarom, en wat jouw rechten zijn.
 ---
 
 Laatst bijgewerkt: 28 oktober 2026

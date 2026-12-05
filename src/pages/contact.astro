@@ -2,12 +2,13 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroPage from '../components/sections/HeroPage.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+import { breadcrumbs } from '../lib/schema';
 
 // Contact: no Figma page. Inferred from the service pages: the dark page hero + the contact
 // section (form, clock, weather) that closes them. Every "Start een project" button lands here.
 ---
 
-<PageLayout title="Contact — Flits" description="Vertel wat je wilt maken. Joery en Jordi reageren binnen een werkdag, per mail, telefoon of WhatsApp.">
+<PageLayout pageType="ContactPage" schema={[breadcrumbs([{ name: 'Contact', path: '/contact' }])]} title="Contact — Flits" description="Vertel wat je wilt maken. Joery en Jordi reageren binnen een werkdag, per mail, telefoon of WhatsApp.">
   <HeroPage
     size="m"
     breadcrumb={[{ label: 'Contact' }]}

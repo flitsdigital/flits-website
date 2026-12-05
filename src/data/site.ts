@@ -9,7 +9,7 @@ export const contact = {
   email: 'info@flitsdigital.nl',
   phone: '06 57 33 66 23',
   whatsapp: 'https://wa.me/31657336623',
-  address: ['De Bukakkers 20,', '7811KZ Emmen'],
+  address: ['De Bukakkers 20,', '7811 KZ Emmen'],
   /** Short form for the map widget. */
   shortAddress: 'De Bukakkers 20, Emmen',
   city: 'Emmen',

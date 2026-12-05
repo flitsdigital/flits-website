@@ -9,6 +9,7 @@ import CaseTestimonial from '../../components/sections/CaseTestimonial.astro';
 import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import { serviceTicker } from '../../data/site';
 import { getImage } from 'astro:assets';
+import { breadcrumbs, caseStudy } from '../../lib/schema';
 import { getCase, getCaseSlugs, getFounders, avatarsOf } from '../../lib/content';
 
 // Case detail (Figma 1:3140): one page per project whose Markdown has a `caseStudy` block.
@@ -21,14 +22,21 @@ const { project, caseStudy: cs, review, Content, related, year } = await getCase
 const founders = avatarsOf(await getFounders());
 const alt = `Werk voor ${project.data.client}`; // shortcut: one label for every case photo; add per-photo descriptions to the schema when there is copy for them
 const share = await getImage({ src: cs.share ?? cs.hero, width: 1200, format: 'jpg' });
+const path = `/projecten/${project.id}`;
+const description = `${project.data.client}: ${cs.intro.title}.`;
+const schema = [
+  breadcrumbs([{ name: 'Projecten', path: '/projecten' }, { name: project.data.client, path }]),
+  caseStudy({ path, headline: cs.heroTitle, description, image: share.src, date: project.data.date, client: project.data.client, services: cs.intro.services, website: cs.website }),
+];
 ---
 
 <PageLayout
   title={`${cs.heroTitle} — Flits`}
-  description={`${project.data.client}: ${cs.intro.title}.`}
+  description={description}
+  schema={schema}
   image={share.src}
   noindex={cs.draft}
-  backLink={{ label: 'Terug naar Projecten', href: '/projecten' }}
+  backLink={{ label: 'Terug naar projecten', href: '/projecten' }}
 >
   <CaseHero image={cs.hero} client={project.data.client} year={year} title={cs.heroTitle} />
   <CaseIntro title={cs.intro.title} services={cs.intro.services} website={cs.website}><Content /></CaseIntro>

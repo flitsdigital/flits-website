@@ -17,6 +17,7 @@ import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import FaqSection from '../../components/sections/FaqSection.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
 import { featured } from '../../lib/projects';
+import { breadcrumbs, service as serviceNode, faqPage } from '../../lib/schema';
 import { getServices, getProjects, getFounders, avatarsOf, inFileOrder } from '../../lib/content';
 
 // Service pages (Figma 1:2397, 1:2884): one YAML file per service in src/content/services.
@@ -35,9 +36,15 @@ const faqs = (await inFileOrder('faqs'))
   .filter((f) => !f.data.services?.length || f.data.services.some((s) => s.id === service.id))
   .map((f) => f.data);
 const media = page.heroMedia;
+const path = `/diensten/${service.id}`;
+const schema = [
+  breadcrumbs([{ name: service.data.label, path }]),
+  serviceNode({ path, name: service.data.label, description: page.description }),
+  ...(page.blocks.some((b) => b.type === 'faq') && faqs.length ? [faqPage(path, faqs)] : []),
+];
 ---
 
-<PageLayout title={`${service.data.label} — Flits`} description={page.description}>
+<PageLayout title={`${service.data.label} — Flits`} description={page.description} schema={schema}>
   <HeroPage size="m" breadcrumb={[{ label: 'Diensten' }, { label: page.breadcrumb }]} title={page.title} intro={page.intro} mediaOverlap={media?.overlap}>
     {media?.type === 'videoFan' && <VideoFan slot="media" videos={media.videos} />}
     {media?.type === 'photoPhone' && <PhotoPhone slot="media" photo={media.photo} screen={media.screen} />}

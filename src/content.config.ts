@@ -241,7 +241,7 @@ const faqs = defineCollection({
 /** Legal pages (footer): Markdown, the file name is the URL. `draft` = noindex until the real text is in. */
 const legal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
-  schema: z.object({ title: z.string(), draft: z.boolean().default(false) }),
+  schema: z.object({ title: z.string(), description: z.string().optional(), draft: z.boolean().default(false) }),
 });
 
 /**
