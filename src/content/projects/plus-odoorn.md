@@ -34,4 +34,4 @@ caseStudy:
     - ../../assets/images/case/plus-odoorn/luchtfoto.jpg
 ---
 
-Plus Odoorn is een duurzame supermarkt met een XXL-flessenautomaat, een eigen slagerij waar ze hun vlees zelf maken en veel lokale producten. De meeste klanten komen uit Odoorn zelf. Ze vonden ons via onze website.
+Plus Odoorn is een duurzame supermarkt met een XXL-flessenautomaat, een eigen slagerij waar ze hun vlees zelf maken en veel lokale producten. De meeste klanten komen uit Odoorn zelf. Plus Odoorn vond ons via onze website.

@@ -25,7 +25,7 @@ export function organization(): Node {
     address: {
       '@type': 'PostalAddress',
       streetAddress: street,
-      postalCode: postal.split(' ')[0].replace(/^(\d{4})([A-Z]{2})$/, '$1 $2'), // '7811KZ Emmen' → '7811 KZ'
+      postalCode: postal.replace(` ${contact.city}`, ''), // '7811 KZ Emmen' → '7811 KZ'
       addressLocality: contact.city,
       addressRegion: contact.region,
       addressCountry: 'NL',

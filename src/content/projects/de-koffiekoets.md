@@ -2,18 +2,18 @@
 client: De Koffiekoets
 title: Van 0 naar 100 door een gave huisstijl en website
 date: 2026-03-01
-tags: [Short form video ads]
+tags: [Videoadvertenties]
 types: [Video, Advertenties]
 sector: Horeca
 cover: ../../assets/images/projects/koffiekoets.jpg
 caseStudy:
   draft: true # placeholder text and link: publish once the real case is written
-  heroTitle: Hoe wij video advertenties maakten voor de Koffiekoets
+  heroTitle: Hoe wij videoadvertenties maakten voor De Koffiekoets
   hero: ../../assets/images/case/koffiekoets-hero.jpg
   website: https://example.com # placeholder: vervang door de echte site van de klant
   intro:
     title: Binnen 2 weken 5000,- omzet uit 500,- adspend
-    services: [Scripts schrijven, Videografie, Video Editing, Meta Ads]
+    services: [Scripts schrijven, Videografie, Videomontage, Meta Ads]
   board:
     - videos: # Bunny Stream; the first one starts in the centre
         - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/thumbnail.jpg } # KOFFIEKOETS1V2SUB
