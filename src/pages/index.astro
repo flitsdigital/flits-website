@@ -15,6 +15,16 @@ import { getProjects, getTeaserServices, getFounders, avatarsOf, inFileOrder } f
 import fanLeft from '../assets/images/fan/truck-left.jpg';
 import fanCenter from '../assets/images/fan/kaasloods.jpg';
 import fanRight from '../assets/images/fan/truck-right.jpg';
+import fan_dsc04060 from '../assets/images/fan/dsc04060.jpg';
+import fan_dsc05578 from '../assets/images/fan/dsc05578.jpg';
+import fan_flits_1 from '../assets/images/fan/flits-1.jpg';
+import fan_dsc06057 from '../assets/images/fan/dsc06057.jpg';
+import fan_dsc06232 from '../assets/images/fan/dsc06232.jpg';
+import fan_still_0717 from '../assets/images/fan/still-0717.jpg';
+import fan_dsc07672 from '../assets/images/fan/dsc07672.jpg';
+import fan_dsc07053 from '../assets/images/fan/dsc07053.jpg';
+import fan_dsc04433 from '../assets/images/fan/dsc04433.jpg';
+import fan_dsc01939 from '../assets/images/fan/dsc01939.jpg';
 
 // Home (Figma 1:1176). Sections own their spacing, so a page is just the list in design order.
 const projects = await getProjects();
@@ -39,7 +49,7 @@ const founders = avatarsOf(team);
     rotatingWords={['Impact', 'Websites', 'Content', "Foto's", "Video's"]}
     intro={['Websites, webshops, social content en advertenties voor ondernemers in Drenthe.']}
   >
-    <ImageFan slot="media" images={[fanCenter, fanRight, fanLeft]} />
+    <ImageFan slot="media" images={[fanCenter, fanRight, fan_dsc04060, fan_dsc05578, fan_flits_1, fan_dsc06057, fan_dsc06232, fan_still_0717, fan_dsc07672, fan_dsc07053, fan_dsc04433, fan_dsc01939, fanLeft]} />
   </HeroHome>
   <IntroLogos
     ticker={serviceTicker}
