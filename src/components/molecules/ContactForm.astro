@@ -3,29 +3,39 @@ import Heading from '../atoms/Heading.astro';
 import Button from '../atoms/Button.astro';
 import StepIndicator from './StepIndicator.astro';
 import ContactFields from './ContactFields.astro';
+import ContactSteps from './ContactSteps.astro';
+import { contact } from '../../data/site';
 
-// Figma 1:2828 designs only the first ("Start") step of a multi-step form.
-// shortcut: steps 01–03 and the stepping/submit logic are not designed yet — the indicator
-// and VORIGE/VOLGENDE are in place (disabled) for fase 5.
-const steps = ['Start', '01', '02', '03'];
+// Figma 1:2828 is the Start step; 01–03 and the closing step are the modal's (ContactSteps), driven by
+// scripts/contact-form.ts. Phone moved to 03 (optional), as in the modal.
 ---
 
-<form class="contact-form" aria-labelledby="contact-form-title">
-  <StepIndicator steps={steps} class="contact-form__steps" />
-  <div class="contact-form__intro">
-    <Heading as="h3" size="36" id="contact-form-title">Om te beginnen</Heading>
-    <p>We zijn benieuwd naar wie je bent. En hebben wat contactinformatie nodig</p>
+<form class="contact-form contact-steps" data-contact-form data-email={contact.email} data-title-prefix="cf" aria-labelledby="cf-title-0" novalidate>
+  <input type="hidden" name="source" value="contact" />
+  <!-- Spam trap: people never see or fill it; /api/contact drops requests where it is filled -->
+  <label class="visually-hidden" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <StepIndicator steps={['Start', '01', '02', '03']} class="contact-form__steps" />
+  <div class="contact-form__body">
+    <section class="contact-steps__step contact-form__start" data-step="0">
+      <div class="contact-form__intro">
+        <Heading as="h3" size="36" id="cf-title-0">Om te beginnen</Heading>
+        <p>We zijn benieuwd naar wie je bent. En hebben wat contactinformatie nodig</p>
+      </div>
+      <ContactFields idPrefix="cf" class="contact-form__fields" />
+    </section>
+    <ContactSteps idPrefix="cf" />
   </div>
-  <ContactFields idPrefix="cf" class="contact-form__fields" />
   <div class="contact-form__nav">
-    <Button variant="step" icon="hand-left" disabled>Vorige</Button>
-    <Button variant="step" icon="hand-right" iconPosition="end" disabled>Volgende</Button>
+    <Button variant="step" icon="hand-left" data-contact-prev disabled>Vorige</Button>
+    <Button variant="step" icon="hand-right" iconPosition="end" class="contact-steps__next" data-contact-next>Volgende</Button>
   </div>
 </form>
 
 <style>
   .contact-form {
     display: grid;
+    /* ContactSection stretches the card to the side column: extra height goes to the body, not the pill */
+    grid-template-rows: auto 1fr auto;
     justify-items: center;
     border-radius: var(--radius-md);
     background: var(--color-light-0);
@@ -33,6 +43,15 @@ const steps = ['Start', '01', '02', '03'];
   }
   .contact-form :global(.contact-form__steps) {
     margin-top: var(--space-16);
+  }
+  .contact-form__body {
+    display: grid;
+    width: 100%;
+  }
+  /* Start keeps its own Figma spacing; the shared step padding is for 01–03 */
+  .contact-form__start.contact-steps__step {
+    gap: 0;
+    padding: 0 0 3.8125rem; /* bar at y=557 */
   }
   .contact-form__intro {
     display: grid;
@@ -51,12 +70,12 @@ const steps = ['Start', '01', '02', '03'];
   .contact-form :global(.contact-form__fields) {
     width: min(100% - 2 * 49px, 31.375rem);
     margin-top: 2.6875rem; /* fields at y=229 */
+    text-align: start;
   }
   .contact-form__nav {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    margin-top: 3.8125rem; /* bar at y=557 */
     padding: var(--space-16);
     border-top: 1px solid var(--color-border-subtle);
   }
