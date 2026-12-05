@@ -10,8 +10,10 @@ interface Props {
 
 const { images } = Astro.props;
 // The loop copies are in the HTML, not cloned by the slider script: a copy made by the JS was a new, tilted
-// (so bigger) photo and became a late LCP. shortcut: 3 sets fill screens up to ~2300px; wider ones still clone in JS.
-const sets = [0, 1, 2];
+// (so bigger) photo and became a late LCP. ~9 photos fill screens up to ~2300px; wider ones still clone in JS.
+const sets = [...Array(Math.ceil(9 / images.length)).keys()];
+// Eager only near the centre at load: the first few to the right, the last few that wrap round to the left
+const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
 ---
 
 <!-- Figma: three photos 352×253, tilted 10° per neighbour. Made into a slowly
@@ -27,7 +29,7 @@ const sets = [0, 1, 2];
             alt=""
             widths={[480, 704]}
             sizes="(max-width: 767px) 15.3rem, 22rem"
-            loading="eager"
+            loading={nearCentre(i) ? 'eager' : 'lazy'}
             fetchpriority={set === 0 && i === 0 ? 'high' : undefined}
             aria-hidden={set > 0 ? 'true' : undefined}
             inert={set > 0}
