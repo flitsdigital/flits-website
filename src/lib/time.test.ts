@@ -1,10 +1,10 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { studioTime, clockAngles, secondsSince, everyTick } from './time.ts';
+import { studioTime, clockAngles, secondsSince, everyTick, presence } from './time.ts';
 
 test('formats in Europe/Amsterdam with DST zone names', () => {
   // 2026-07-01 10:05:30 UTC = 12:05:30 CEST
-  assert.deepEqual(studioTime(new Date('2026-07-01T10:05:30Z')), { hh: '12', mm: '05', h: 12, m: 5, s: 30, zone: 'CEST' });
+  assert.deepEqual(studioTime(new Date('2026-07-01T10:05:30Z')), { hh: '12', mm: '05', h: 12, m: 5, s: 30, day: 3, zone: 'CEST' });
   // 2026-12-01 10:05:30 UTC = 11:05:30 CET
   assert.equal(studioTime(new Date('2026-12-01T10:05:30Z')).zone, 'CET');
 });
@@ -34,4 +34,18 @@ test('everyTick ticks now, then on whole seconds, and stops', () => {
   mock.timers.tick(5000);
   assert.equal(calls, 3);
   mock.timers.reset();
+});
+
+test('studio weekday is read in Dutch time', () => {
+  assert.equal(studioTime(new Date('2026-11-26T12:00:00Z')).day, 4); // Thursday
+  assert.equal(studioTime(new Date('2026-11-28T23:30:00Z')).day, 0); // Saturday 23:30 UTC = Sunday in Emmen
+});
+
+test('presence follows office hours', () => {
+  assert.equal(presence(2, 10), 'zijn nu op kantoor');
+  assert.equal(presence(2, 7), 'zijn er vanaf 9:00');
+  assert.equal(presence(4, 17), 'zijn er morgen weer');
+  assert.equal(presence(5, 18), 'zijn er maandag weer');
+  assert.equal(presence(6, 12), 'zijn er maandag weer');
+  assert.equal(presence(0, 10), 'zijn er maandag weer');
 });
