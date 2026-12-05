@@ -1,5 +1,6 @@
 ---
 title: Algemene voorwaarden
+description: De algemene voorwaarden van Flits Digital uit Emmen voor offertes, opdrachten, betaling en oplevering.
 ---
 
 ## 1. Algemeen
