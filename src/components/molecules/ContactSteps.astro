@@ -1,0 +1,222 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Input from '../atoms/Input.astro';
+import Label from '../atoms/Label.astro';
+import { contact } from '../../data/site';
+import Bolt from '../../assets/icons/bolt.svg';
+
+interface Props {
+  /** Prefix for ids, so the modal and a page form can sit on one page ("cm", "cf"). */
+  idPrefix: string;
+}
+
+const { idPrefix: p } = Astro.props;
+const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
+---
+
+<!-- Steps 01–03 and the closing step of "Start een project" (Figma 15:1767 / 15:2222), shared by the
+     modal (ContactModal) and the page form (ContactForm); each brings its own Start step (data-step="0").
+     The form around it carries class "contact-steps"; scripts/contact-form.ts drives the steps. -->
+<section class="contact-steps__step" data-step="1" hidden>
+  <div class="contact-steps__head">
+    <Heading as="h2" size="36" id={`${p}-title-1`}>Ik ben op<br />zoek naar...</Heading>
+    <p class="contact-steps__lead">Klik op een dienst om een te selecteren. Je kan meerdere antwoorden selecteren.</p>
+  </div>
+  <div class="contact-steps__tiles" role="group" aria-labelledby={`${p}-title-1`}>
+    {
+      services.map((s) => (
+        <label class="contact-steps__tile">
+          <input type="checkbox" name="services" value={s} />
+          <span>{s}</span>
+        </label>
+      ))
+    }
+  </div>
+</section>
+
+<section class="contact-steps__step" data-step="2" hidden>
+  <div class="contact-steps__head">
+    <Heading as="h2" size="36" id={`${p}-title-2`}>Vertel ons<br />wat meer</Heading>
+    <p class="contact-steps__lead">Waar gaat je project over? Een paar zinnen is genoeg.</p>
+  </div>
+  <div class="contact-steps__field">
+    <Label for={`${p}-message`}>Je project</Label>
+    <Input multiline id={`${p}-message`} name="message" placeholder="Ik wil graag..." rows={4} />
+  </div>
+</section>
+
+<section class="contact-steps__step" data-step="3" hidden>
+  <div class="contact-steps__head">
+    <Heading as="h2" size="36" id={`${p}-title-3`}>Mogen we<br />je bellen?</Heading>
+    <p class="contact-steps__lead">Laat je nummer achter, dan bellen we je even. Mag ook leeg blijven.</p>
+  </div>
+  <div class="contact-steps__field">
+    <Label for={`${p}-phone`}>Telefoonnummer</Label>
+    <Input id={`${p}-phone`} name="phone" type="tel" autocomplete="tel" placeholder="06 12345678" />
+  </div>
+</section>
+
+<section class="contact-steps__step contact-steps__step--intro" data-step="done" hidden>
+  <Bolt class="contact-steps__bolt" width={15.6375} height={21} aria-hidden="true" />
+  <div data-done="sent">
+    <Heading as="h2" size="36" id={`${p}-title-done`}>Bedankt!</Heading>
+    <p class="contact-steps__lead">We hebben je aanvraag. Binnen een werkdag hoor je van ons.</p>
+  </div>
+  <div data-done="mail-app" hidden>
+    <Heading as="h2" size="36" id={`${p}-title-mail`}>Bijna klaar!</Heading>
+    <p class="contact-steps__lead">
+      Versturen lukte niet, dus je mailprogramma opent met je aanvraag. Verstuur die mail, dan hoor je snel van
+      ons. Lukt dat ook niet? Mail naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  /* Global, prefixed .contact-steps: the Start steps in ContactModal and ContactForm use these too */
+  .contact-steps__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 2.375rem 2.0625rem var(--space-32); /* 38px top; tiles 511px wide in 576 */
+    text-align: center;
+    animation: contact-steps-step var(--duration-l) var(--ease-osmo) both;
+  }
+  .contact-steps__step[hidden] {
+    display: none;
+  }
+  @keyframes contact-steps-step {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+  /* Volgende comes in from the right, Vorige from the left (data-dir from contact-form.ts) */
+  .contact-steps[data-dir='next'] .contact-steps__step {
+    animation-name: contact-steps-step-next;
+  }
+  .contact-steps[data-dir='prev'] .contact-steps__step {
+    animation-name: contact-steps-step-prev;
+  }
+  @keyframes contact-steps-step-next {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 1rem 0;
+    }
+  }
+  @keyframes contact-steps-step-prev {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      translate: -1rem 0;
+    }
+  }
+  /* Sent: the bolt strikes in. Seen once per request, so it may be a little bigger than the rest. */
+  .contact-steps__step[data-step='done'] > .contact-steps__bolt {
+    animation: contact-steps-bolt 0.5s var(--ease-osmo) both;
+  }
+  @keyframes contact-steps-bolt {
+    from {
+      opacity: 0;
+      scale: 0.85;
+      rotate: -12deg;
+    }
+  }
+  @keyframes contact-steps-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-steps[data-dir] .contact-steps__step {
+      animation-name: contact-steps-step;
+    }
+    .contact-steps__step[data-step='done'] > .contact-steps__bolt {
+      animation-name: contact-steps-fade;
+    }
+  }
+  /* Start and the closing step sit in the middle of the body, the bolt 17px above the title */
+  .contact-steps__step--intro {
+    justify-content: center;
+    gap: 1.0625rem;
+    padding-inline: var(--space-48);
+  }
+  .contact-steps__bolt {
+    color: var(--color-brand-500);
+  }
+  .contact-steps__head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-8);
+  }
+  .contact-steps__lead {
+    width: min(100%, 21.5rem); /* 344px */
+    font: var(--text-body-desc);
+    opacity: 0.8;
+  }
+  .contact-steps__lead a {
+    text-decoration: underline;
+  }
+
+  /* 2 × 2 choices, 13px apart side by side, 20px between the rows; yellow when chosen */
+  .contact-steps__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.8125rem;
+    width: 100%;
+    margin-top: 1.625rem; /* tiles at y=200 in the body */
+  }
+  .contact-steps__tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 5.3125rem; /* 85px */
+    padding: var(--space-16) var(--space-24);
+    border-radius: var(--radius-sm);
+    background: var(--color-light-200);
+    font: var(--text-display-20);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    color: var(--color-dark-900);
+    cursor: pointer;
+    transition: background-color var(--duration-m) var(--ease-osmo);
+  }
+  .contact-steps__tile input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .contact-steps__tile:has(input:checked) {
+    background: var(--color-brand-500);
+  }
+  .contact-steps__tile:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .contact-steps__field {
+    display: grid;
+    gap: 13px;
+    width: 100%;
+    margin-top: var(--space-24);
+    text-align: start;
+  }
+  /* Figma: VOLGENDE turns yellow once it can be pressed */
+  .contact-steps .contact-steps__next:not(:disabled) {
+    background: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .contact-steps__step {
+      padding-inline: var(--space-16);
+    }
+    .contact-steps__step--intro {
+      padding-inline: var(--space-24);
+    }
+    .contact-steps__tile {
+      height: 4.5rem;
+      font-size: 1rem;
+    }
+  }
+</style>

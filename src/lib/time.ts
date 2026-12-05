@@ -7,10 +7,12 @@ const formatter = new Intl.DateTimeFormat('nl-NL', {
   hour: '2-digit',
   minute: '2-digit',
   second: '2-digit',
+  weekday: 'short',
   timeZoneName: 'short',
 });
+const weekdays = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
 
-/** Local time parts for the studio's time zone, e.g. { hh: '09', mm: '05', h: 9, m: 5, s: 30, zone: 'CEST' }. */
+/** Local time parts for the studio's time zone, e.g. { hh: '09', mm: '05', h: 9, m: 5, s: 30, day: 1, zone: 'CEST' } (day: 0 = Sunday). */
 export function studioTime(date = new Date()) {
   const parts = Object.fromEntries(formatter.formatToParts(date).map((p) => [p.type, p.value]));
   return {
@@ -19,6 +21,7 @@ export function studioTime(date = new Date()) {
     h: Number(parts.hour),
     m: Number(parts.minute),
     s: Number(parts.second),
+    day: weekdays.indexOf(parts.weekday.replace('.', '')),
     zone: parts.timeZoneName,
   };
 }
@@ -46,3 +49,15 @@ export const clockAngles = ({ h, m, s }: { h: number; m: number; s: number }) =>
 
 /** Seconds from `prev` to `now` on a 0–59 dial (59 → 0 is 1; a 30 s pause is 30). */
 export const secondsSince = (prev: number, now: number) => (now - prev + 60) % 60;
+
+/**
+ * Where the team is, for the map widget. shortcut: office hours assumed ma–vr 9:00–17:00, change here if they differ.
+ * day: 0 = Sunday … 6 = Saturday, h: hour in studio time.
+ */
+export function presence(day: number, h: number) {
+  const weekday = day >= 1 && day <= 5;
+  if (weekday && h >= 9 && h < 17) return 'zijn nu op kantoor';
+  if (weekday && h < 9) return 'zijn er vanaf 9:00';
+  if (day >= 1 && day <= 4) return 'zijn er morgen weer';
+  return 'zijn er maandag weer';
+}

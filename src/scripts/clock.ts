@@ -1,4 +1,4 @@
-import { studioTime, everyTick, clockAngles, secondsSince } from '../lib/time';
+import { studioTime, everyTick, clockAngles, secondsSince, presence } from '../lib/time';
 
 /**
  * Osmo "Analog Clock" markup and look; driven once per second from the studio time
@@ -11,7 +11,7 @@ export function initClocks(): (() => void) | void {
     minute: clock.querySelector<HTMLElement>('[data-analog-clock-minute]')!,
     second: clock.querySelector<HTMLElement>('[data-analog-clock-second]')!,
   }));
-  if (!clocks.length) return;
+  if (!clocks.length && !document.querySelector('[data-clock-time], [data-map-time]')) return;
   let lastSecond: number | undefined;
   let secondRotation = 0; // keeps growing, so 59 → 0 turns forward instead of spinning back
 
@@ -29,5 +29,9 @@ export function initClocks(): (() => void) | void {
       if (first) requestAnimationFrame(() => (c.second.style.transition = ''));
     });
     document.querySelectorAll('[data-clock-time]').forEach((el) => (el.textContent = `${t.hh}:${t.mm} (${t.zone})`));
+    // Map widget: time chip and where the team is.
+    document.querySelectorAll('[data-map-time]').forEach((el) => (el.textContent = `${t.hh}:${t.mm}`));
+    document.querySelectorAll('[data-map-zone]').forEach((el) => (el.textContent = t.zone));
+    document.querySelectorAll('[data-map-presence]').forEach((el) => (el.textContent = presence(t.day, t.h)));
   }, 1000);
 }

@@ -86,6 +86,9 @@ const { title, lead, members, theme = 'surface' } = Astro.props;
   }
   .team__row--bottom > :global(.map) {
     width: 100%;
+    height: auto;
+    min-height: 10.5rem; /* its own height where the row has no clock (phone) */
+    align-self: stretch; /* as tall as the clock next to it */
   }
 
   /* Tablet (inferred): header, both portraits side by side, then weather, clock and map in one row */

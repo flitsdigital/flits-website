@@ -4,11 +4,10 @@ import Button from '../atoms/Button.astro';
 import Input from '../atoms/Input.astro';
 import Label from '../atoms/Label.astro';
 import StepIndicator from '../molecules/StepIndicator.astro';
+import ContactSteps from '../molecules/ContactSteps.astro';
 import { contact } from '../../data/site';
 import Bolt from '../../assets/icons/bolt.svg';
 import close from '../../assets/images/contact/close.svg';
-
-const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
 ---
 
 <!-- Figma 15:1323 (Start) and 15:1767 / 15:2222 (01, empty and with a choice): the "Start een project"
@@ -16,8 +15,8 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
      Start asks name + e-mail up front; 03 only an optional phone number.
      shortcut: steps 02 and 03 and the Start fields are not designed yet. One instance, in BaseLayout,
      outside the Swup container. -->
-<dialog class="contact-modal" data-theme="surface" data-contact-modal data-email={contact.email} aria-labelledby="cm-title-0">
-  <form class="contact-modal__card" novalidate>
+<dialog class="contact-modal" data-theme="surface" data-contact-modal aria-labelledby="cm-title-0">
+  <form class="contact-modal__card contact-steps" data-email={contact.email} data-title-prefix="cm" novalidate>
     <input type="hidden" name="source" value="modal" />
     <!-- Spam trap: people never see or fill it; /api/contact drops requests where it is filled -->
     <label class="visually-hidden" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -27,83 +26,31 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
     </button>
 
     <div class="contact-modal__body">
-      <section class="contact-modal__step contact-modal__step--intro" data-step="0">
-        <Bolt class="contact-modal__bolt" width={15.6375} height={21} aria-hidden="true" />
+      <section class="contact-steps__step contact-steps__step--intro" data-step="0">
+        <Bolt class="contact-steps__bolt" width={15.6375} height={21} aria-hidden="true" />
         <Heading as="h2" size="36" id="cm-title-0">Nieuw project?<br />Wij denken graag<br />met je mee</Heading>
-        <p class="contact-modal__lead">
+        <p class="contact-steps__lead">
           Vul je naam en e-mail in en druk op “Volgende”. Liever een “normaal” contactformulier?{' '}
           <a href="/contact" data-no-modal>Klik dan hier</a>
         </p>
         <div class="contact-modal__fields">
-          <div class="contact-modal__field">
+          <div class="contact-steps__field">
             <Label for="cm-name" required>Naam</Label>
             <Input id="cm-name" name="name" autocomplete="name" placeholder="Vul hier je naam in" required />
           </div>
-          <div class="contact-modal__field">
+          <div class="contact-steps__field">
             <Label for="cm-email" required>E-mailadres</Label>
             <Input id="cm-email" name="email" type="email" autocomplete="email" placeholder="naam@mail.nl" required />
           </div>
         </div>
       </section>
 
-      <section class="contact-modal__step" data-step="1" hidden>
-        <div class="contact-modal__head">
-          <Heading as="h2" size="36" id="cm-title-1">Ik ben op<br />zoek naar...</Heading>
-          <p class="contact-modal__lead">Klik op een dienst om een te selecteren. Je kan meerdere antwoorden selecteren.</p>
-        </div>
-        <div class="contact-modal__tiles" role="group" aria-labelledby="cm-title-1">
-          {
-            services.map((s) => (
-              <label class="contact-modal__tile">
-                <input type="checkbox" name="services" value={s} />
-                <span>{s}</span>
-              </label>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="contact-modal__step" data-step="2" hidden>
-        <div class="contact-modal__head">
-          <Heading as="h2" size="36" id="cm-title-2">Vertel ons<br />wat meer</Heading>
-          <p class="contact-modal__lead">Waar gaat je project over? Een paar zinnen is genoeg.</p>
-        </div>
-        <div class="contact-modal__field">
-          <Label for="cm-message">Je project</Label>
-          <Input multiline id="cm-message" name="message" placeholder="Ik wil graag..." rows={4} />
-        </div>
-      </section>
-
-      <section class="contact-modal__step" data-step="3" hidden>
-        <div class="contact-modal__head">
-          <Heading as="h2" size="36" id="cm-title-3">Mogen we<br />je bellen?</Heading>
-          <p class="contact-modal__lead">Laat je nummer achter, dan bellen we je even. Mag ook leeg blijven.</p>
-        </div>
-        <div class="contact-modal__field">
-          <Label for="cm-phone">Telefoonnummer</Label>
-          <Input id="cm-phone" name="phone" type="tel" autocomplete="tel" placeholder="06 12345678" />
-        </div>
-      </section>
-
-      <section class="contact-modal__step contact-modal__step--intro" data-step="done" hidden>
-        <Bolt class="contact-modal__bolt" width={15.6375} height={21} aria-hidden="true" />
-        <div data-done="sent">
-          <Heading as="h2" size="36" id="cm-title-done">Bedankt!</Heading>
-          <p class="contact-modal__lead">We hebben je aanvraag. Binnen een werkdag hoor je van ons.</p>
-        </div>
-        <div data-done="mail-app" hidden>
-          <Heading as="h2" size="36" id="cm-title-mail">Bijna klaar!</Heading>
-          <p class="contact-modal__lead">
-            Versturen lukte niet, dus je mailprogramma opent met je aanvraag. Verstuur die mail, dan hoor je snel van
-            ons. Lukt dat ook niet? Mail naar <a href={`mailto:${contact.email}`}>{contact.email}</a>.
-          </p>
-        </div>
-      </section>
+      <ContactSteps idPrefix="cm" />
     </div>
 
     <div class="contact-modal__nav">
       <Button variant="step" icon="hand-left" data-contact-prev disabled>Vorige</Button>
-      <Button variant="step" icon="hand-right" iconPosition="end" class="contact-modal__next" data-contact-next>Volgende</Button>
+      <Button variant="step" icon="hand-right" iconPosition="end" class="contact-steps__next" data-contact-next>Volgende</Button>
     </div>
   </form>
 </dialog>
@@ -172,135 +119,13 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
     width: 100%;
     min-height: 28.3125rem;
   }
-  .contact-modal__step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-8);
-    padding: 2.375rem 2.0625rem var(--space-32); /* 38px top; tiles 511px wide in 576 */
-    text-align: center;
-    animation: contact-modal-step var(--duration-l) var(--ease-osmo) both;
-  }
-  .contact-modal__step[hidden] {
-    display: none;
-  }
-  @keyframes contact-modal-step {
-    from {
-      opacity: 0;
-      filter: blur(6px);
-    }
-  }
-  /* Volgende comes in from the right, Vorige from the left (data-dir from contact-modal.ts) */
-  .contact-modal__card[data-dir='next'] .contact-modal__step {
-    animation-name: contact-modal-step-next;
-  }
-  .contact-modal__card[data-dir='prev'] .contact-modal__step {
-    animation-name: contact-modal-step-prev;
-  }
-  @keyframes contact-modal-step-next {
-    from {
-      opacity: 0;
-      filter: blur(6px);
-      translate: 1rem 0;
-    }
-  }
-  @keyframes contact-modal-step-prev {
-    from {
-      opacity: 0;
-      filter: blur(6px);
-      translate: -1rem 0;
-    }
-  }
-  /* Sent: the bolt strikes in. Seen once per request, so it may be a little bigger than the rest. */
-  .contact-modal__step[data-step='done'] > .contact-modal__bolt {
-    animation: contact-modal-bolt 0.5s var(--ease-osmo) both;
-  }
-  @keyframes contact-modal-bolt {
-    from {
-      opacity: 0;
-      scale: 0.85;
-      rotate: -12deg;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .contact-modal__card[data-dir] .contact-modal__step {
-      animation-name: contact-modal-step;
-    }
-    .contact-modal__step[data-step='done'] > .contact-modal__bolt {
-      animation-name: contact-modal-fade;
-    }
-  }
-  /* Start and the closing step sit in the middle of the body, the bolt 17px above the title */
-  .contact-modal__step--intro {
-    justify-content: center;
-    gap: 1.0625rem;
-    padding-inline: var(--space-48);
-  }
-  .contact-modal__bolt {
-    color: var(--color-brand-500);
-  }
-  .contact-modal__head {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-8);
-  }
-  .contact-modal__lead {
-    width: min(100%, 21.5rem); /* 344px */
-    font: var(--text-body-desc);
-    opacity: 0.8;
-  }
-  .contact-modal__lead a {
-    text-decoration: underline;
-  }
-
-  /* 2 × 2 choices, 13px apart side by side, 20px between the rows; yellow when chosen */
-  .contact-modal__tiles {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 0.8125rem;
-    width: 100%;
-    margin-top: 1.625rem; /* tiles at y=200 in the body */
-  }
-  .contact-modal__tile {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 5.3125rem; /* 85px */
-    padding: var(--space-16) var(--space-24);
-    border-radius: var(--radius-sm);
-    background: var(--color-light-200);
-    font: var(--text-display-20);
-    letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
-    color: var(--color-dark-900);
-    cursor: pointer;
-    transition: background-color var(--duration-m) var(--ease-osmo);
-  }
-  .contact-modal__tile input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .contact-modal__tile:has(input:checked) {
-    background: var(--color-brand-500);
-  }
-  .contact-modal__tile:has(input:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
-  .contact-modal__field,
   .contact-modal__fields {
     display: grid;
-    gap: 13px;
+    gap: var(--space-16);
     width: 100%;
     margin-top: var(--space-24);
-    text-align: start;
   }
-  .contact-modal__fields {
-    gap: var(--space-16);
-  }
-  .contact-modal__fields .contact-modal__field {
+  .contact-modal__fields > :global(.contact-steps__field) {
     margin-top: 0;
   }
 
@@ -310,10 +135,6 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
     width: 100%;
     padding: var(--space-16);
     border-top: 1px solid var(--color-border-subtle);
-  }
-  /* Figma: VOLGENDE turns yellow once it can be pressed */
-  .contact-modal :global(.contact-modal__next:not(:disabled)) {
-    background: var(--color-accent);
   }
 
   @media (max-width: 767px) {
@@ -331,16 +152,6 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
       from {
         transform: translateY(100%);
       }
-    }
-    .contact-modal__step {
-      padding-inline: var(--space-16);
-    }
-    .contact-modal__step--intro {
-      padding-inline: var(--space-24);
-    }
-    .contact-modal__tile {
-      height: 4.5rem;
-      font-size: 1rem;
     }
   }
 </style>

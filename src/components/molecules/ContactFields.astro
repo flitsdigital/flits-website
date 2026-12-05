@@ -11,7 +11,7 @@ interface Props {
 const { idPrefix: p, class: className } = Astro.props;
 ---
 
-<!-- Figma 1:2828: first + last name side by side, then e-mail and phone -->
+<!-- Figma 1:2828: first + last name side by side, then e-mail (phone is step 03, ContactSteps) -->
 <div class:list={['fields', className]}>
   <div class="fields__row">
     <div class="fields__field">
@@ -26,10 +26,6 @@ const { idPrefix: p, class: className } = Astro.props;
   <div class="fields__field">
     <Label for={`${p}-email`} required>E-mailadres</Label>
     <Input id={`${p}-email`} name="email" type="email" autocomplete="email" placeholder="naam@mail.nl" required />
-  </div>
-  <div class="fields__field">
-    <Label for={`${p}-phone`} required>Telefoonnummer</Label>
-    <Input id={`${p}-phone`} name="phone" type="tel" autocomplete="tel" placeholder="06 12345678" required />
   </div>
 </div>
 
