@@ -34,7 +34,7 @@ page:
       title: Een webshop die converteert
       body:
         - Wil je een professionele webshop laten maken die scoort in Google en klanten oplevert? Wij bieden maatwerkoplossingen voor jouw ideale webshop!
-        - Een webshop laten maken is dé manier om jouw bedrijf online te laten groeien. Of je nu een startende ondernemer bent of je fysieke winkel wilt uitbreiden naar een digitale omgeving, een goed ontworpen en webshop is cruciaal.
+        - Een webshop laten maken is dé manier om jouw bedrijf online te laten groeien. Of je nu een startende ondernemer bent of je fysieke winkel wilt uitbreiden naar een digitale omgeving, een goed ontworpen webshop is cruciaal.
       actions:
         - { label: Meer lezen over webshops, href: '/contact' }
         - { label: Bekijk onze webshops, href: '/projecten', variant: secondary }
@@ -43,22 +43,22 @@ page:
         - { screen: ../../assets/website/screen-3.png, device: left, x: 71, y: 47, width: 325 }
         - { screen: ../../assets/website/screen-4.png, x: 256, y: 310, width: 370 }
     - type: features
-      title: Wat houd een samenwerking met ons in?
+      title: Wat houdt een samenwerking met ons in?
       lead: We doen meer dan alleen websites bouwen. Wij bieden op maat gemaakte oplossingen die jouw bedrijf daadwerkelijk verder helpen, met een persoonlijke en duidelijke aanpak.
       variant: services
       items:
         - { icon: brush, title: Maatwerk ontwerp, text: 'Een website die volledig past bij jouw merk, zonder gebruik van templates.' }
-        - { icon: quote, title: Website beheer, text: 'Zelf je website beheren? Geen probleem! Wij zorgen voor een eenvoudig systeem, zodat je geen technische kennis nodig hebt.' }
+        - { icon: quote, title: Websitebeheer, text: 'Zelf je website beheren? Geen probleem! Wij zorgen voor een eenvoudig systeem, zodat je geen technische kennis nodig hebt.' }
         - { icon: checklist-search, title: SEO-optimalisatie, text: Zodat jouw website goed gevonden wordt en je meer bezoekers trekt. }
         - { icon: brush, title: Maatwerk ontwerp, text: 'Een website die volledig past bij jouw merk, zonder gebruik van templates.' }
-        - { icon: quote, title: Website beheer, text: 'Zelf je website beheren? Geen probleem! Wij zorgen voor een eenvoudig systeem, zodat je geen technische kennis nodig hebt.' }
+        - { icon: quote, title: Websitebeheer, text: 'Zelf je website beheren? Geen probleem! Wij zorgen voor een eenvoudig systeem, zodat je geen technische kennis nodig hebt.' }
         - { icon: checklist-search, title: SEO-optimalisatie, text: Zodat jouw website goed gevonden wordt en je meer bezoekers trekt. }
     - type: steps
       title: Hoe gaan we te werk?
       lead: We doen meer dan alleen websites bouwen. Wij bieden op maat gemaakte oplossingen die jouw bedrijf daadwerkelijk verder helpen, met een persoonlijke en duidelijke aanpak.
       items:
-        - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hier van leren?' }
+        - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
+        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ontwerp.jpg, title: Ontwerp, text: We beginnen met een ontwerp voor jouw website. }
         - { image: ../../assets/steps/bouwen.jpg, title: Bouwen, text: We bouwen je website en testen alles op mobiel en desktop. }
     - type: faq

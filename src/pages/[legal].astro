@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroPage from '../components/sections/HeroPage.astro';
 import Prose from '../components/atoms/Prose.astro';
+import { breadcrumbs } from '../lib/schema';
 
 // Legal pages (footer): one Markdown file each in src/content/legal; the file name is the URL.
 export async function getStaticPaths() {
@@ -13,7 +14,12 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<PageLayout title={`${page.data.title} — Flits`} noindex={page.data.draft}>
+<PageLayout
+  title={`${page.data.title} — Flits`}
+  description={page.data.description}
+  noindex={page.data.draft}
+  schema={[breadcrumbs([{ name: page.data.title, path: `/${page.id}` }])]}
+>
   <HeroPage size="m" breadcrumb={[{ label: page.data.title }]} title={page.data.title} intro={[]} />
   <section class="legal">
     <Prose size="m" medium tone="secondary"><Content /></Prose>

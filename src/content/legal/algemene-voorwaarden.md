@@ -1,5 +1,6 @@
 ---
 title: Algemene voorwaarden
+description: De algemene voorwaarden van Flits Digital uit Emmen voor offertes, opdrachten, betaling en oplevering.
 ---
 
 ## 1. Algemeen
@@ -44,7 +45,7 @@ title: Algemene voorwaarden
 
 ## 6. Intellectuele eigendom
 
-6.1 Alle door Flits Digital gecreëerde content, zoals ontwerpen, teksten en campagnes, blijven eigendom van Flits Digital, tenzij schriftelijk anders overeengekomen.
+6.1 Alle door Flits Digital gecreëerde content, zoals ontwerpen, teksten en campagnes, blijft eigendom van Flits Digital, tenzij schriftelijk anders overeengekomen.
 
 6.2 Het is de opdrachtgever niet toegestaan het geleverde werk zonder toestemming van Flits Digital te verveelvoudigen, openbaar te maken of te exploiteren.
 

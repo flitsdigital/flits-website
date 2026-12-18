@@ -12,14 +12,23 @@ interface Props {
   noindex?: boolean;
   /** Absolute or root-relative URL of a share image (Open Graph), e.g. a case hero. */
   image?: string;
+  /** schema.org type of this page (AboutPage, ContactPage, CollectionPage, …). */
+  pageType?: string;
+  /** Extra JSON-LD nodes for this page (src/lib/schema.ts). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, theme = 'light', noindex = false, image } = Astro.props;
+const { title, description, theme = 'light', noindex = false, image, pageType, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Without a page image, links shared on WhatsApp still show the Flits logo
 const ogImage = new URL(image ?? '/og-default.jpg', Astro.site);
 // The nav intro plays on the home page only: on other landing pages the menu is there at once
 const landing = Astro.url.pathname === '/';
+import { organization, website, webPage, toJsonLd } from '../lib/schema';
+// Search engines: the business, the site and this page in one graph (none on noindex pages)
+const jsonLd = noindex
+  ? null
+  : toJsonLd([organization(), website(), webPage({ type: pageType, path: Astro.url.pathname, name: title, description, image: ogImage.href }), ...schema]);
 import CursorMarquee from '../components/molecules/CursorMarquee.astro';
 import ProgressiveBlur from '../components/atoms/ProgressiveBlur.astro';
 import GridOverlay from '../components/atoms/GridOverlay.astro';
@@ -49,6 +58,7 @@ const feedback = import.meta.env.DEV || import.meta.env.PUBLIC_FEEDBACK === 'tru
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <link rel="preload" href="/fonts/pp-right-grotesk-wide-black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/gt-standard-l-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Page width without the scrollbar for the column tokens (100vw counts the scrollbar on Windows) -->

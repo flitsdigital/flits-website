@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { idPrefix: p } = Astro.props;
-const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
+const services = ['Website', 'Webshop', 'Foto & video', 'Social media'];
 ---
 
 <!-- Steps 01–03 and the closing step of "Start een project" (Figma 15:1767 / 15:2222), shared by the
@@ -20,7 +20,7 @@ const services = ['Website', 'Webshop', 'Foto / video', 'Social media'];
 <section class="contact-steps__step" data-step="1" hidden>
   <div class="contact-steps__head">
     <Heading as="h2" size="36" id={`${p}-title-1`}>Ik ben op<br />zoek naar...</Heading>
-    <p class="contact-steps__lead">Klik op een dienst om een te selecteren. Je kan meerdere antwoorden selecteren.</p>
+    <p class="contact-steps__lead">Klik op een dienst om hem te selecteren. Je kunt er meerdere kiezen.</p>
   </div>
   <div class="contact-steps__tiles" role="group" aria-labelledby={`${p}-title-1`}>
     {

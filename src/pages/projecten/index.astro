@@ -2,13 +2,21 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import HeroPage from '../../components/sections/HeroPage.astro';
 import ProjectArchive from '../../components/sections/ProjectArchive.astro';
-import { getProjects } from '../../lib/content';
+import { getProjects, getCaseSlugs } from '../../lib/content';
+import { breadcrumbs, itemList } from '../../lib/schema';
 
 // Projecten overzicht (Figma 1:2219). New projects: add a Markdown file to src/content/projects.
 const projects = await getProjects();
+const caseSlugs = await getCaseSlugs();
+const schema = [
+  breadcrumbs([{ name: 'Projecten', path: '/projecten' }]),
+  itemList(projects.filter((p) => caseSlugs.includes(p.id)).map((p) => ({ name: p.data.client, path: `/projecten/${p.id}` }))),
+];
 ---
 
 <PageLayout
+  pageType="CollectionPage"
+  schema={schema}
   title="Projecten — Flits"
   description="Websites, webshops, video en advertenties die we maakten voor ondernemers in Drenthe."
 >

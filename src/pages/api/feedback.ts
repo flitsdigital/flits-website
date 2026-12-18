@@ -12,6 +12,8 @@ const json = (body: unknown, status: number) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 export const POST: APIRoute = async ({ request }) => {
+  // Same switch as the button: with the button off, nobody can file issues through this endpoint
+  if (!import.meta.env.DEV && import.meta.env.PUBLIC_FEEDBACK !== 'true') return json({ ok: false }, 404);
   const token = env('GITHUB_FEEDBACK_TOKEN');
   if (!token) return json({ ok: false, error: 'GITHUB_FEEDBACK_TOKEN ontbreekt' }, 503);
 

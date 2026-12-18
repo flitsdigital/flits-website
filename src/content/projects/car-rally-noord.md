@@ -1,6 +1,6 @@
 ---
 client: Car Rally Noord
-title: Jaarlijkse evenementen die samen komen op 1 website
+title: Al hun jaarlijkse evenementen samen op één website
 date: 2025-12-01
 tags: [Fotografie, Website]
 types: [Websites, Foto]

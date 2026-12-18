@@ -16,11 +16,11 @@ const { idPrefix: p, class: className } = Astro.props;
   <div class="fields__row">
     <div class="fields__field">
       <Label for={`${p}-first`} required>Voornaam</Label>
-      <Input id={`${p}-first`} name="firstName" autocomplete="given-name" placeholder="Vul hier je naam in" required />
+      <Input id={`${p}-first`} name="firstName" autocomplete="given-name" placeholder="Vul hier je voornaam in" required />
     </div>
     <div class="fields__field">
       <Label for={`${p}-last`}>Achternaam</Label>
-      <Input id={`${p}-last`} name="lastName" autocomplete="family-name" placeholder="Vul hier je naam in" />
+      <Input id={`${p}-last`} name="lastName" autocomplete="family-name" placeholder="Vul hier je achternaam in" />
     </div>
   </div>
   <div class="fields__field">

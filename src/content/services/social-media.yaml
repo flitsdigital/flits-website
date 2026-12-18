@@ -41,11 +41,11 @@ page:
         - { icon: quote, title: Je betaalde al eens voor content die niks opleverde, text: 'Mooie beelden, maar geen enkele nieuwe klant.' }
     - type: logoFan
       proof: '{clients} bedrijven gingen je al voor!' # {clients} = clients in data/site.ts
-      cta: { label: 'Ja, ik herken mezelf hier in...', href: '#contact' }
+      cta: { label: 'Ja, ik herken mezelf hierin...', href: '#contact' }
     - type: behindTheScenes
       title: Een kijkje achter de schermen
     - type: split
-      eyebrow: Wat houd social media in?
+      eyebrow: Wat houdt social media in?
       title: Korte video's die mensen laten stoppen met scrollen
       body:
         - Je concurreert online niet met de zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto's van iemands neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe. Daarom maken wij staande video's van 15 tot 60 seconden die in de eerste seconde laten zien waarom iemand moet blijven kijken.
@@ -58,7 +58,7 @@ page:
       lead: Je concurreert niet met die ene zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto’s van je neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hier van leren?' }
+        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: We beginnen met een ontwerp voor jouw website. }
         - { image: ../../assets/steps/opnamedag.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
     - type: projects

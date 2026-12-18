@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { organization, breadcrumbs, toJsonLd } from './schema.ts';
+
+test('business details come out in schema.org form', () => {
+  const org = organization() as any;
+  assert.equal(org.telephone, '+31657336623');
+  assert.deepEqual(
+    [org.address.streetAddress, org.address.postalCode, org.address.addressLocality],
+    ['De Bukakkers 20', '7811 KZ', 'Emmen'],
+  );
+  assert.equal(org.aggregateRating.ratingValue, '4.9');
+});
+
+test('breadcrumbs start at home with absolute urls', () => {
+  const list = breadcrumbs([{ name: 'Projecten', path: '/projecten' }]) as any;
+  assert.deepEqual(list.itemListElement.map((i: any) => [i.position, i.item]), [[1, 'https://flitsdigital.nl/'], [2, 'https://flitsdigital.nl/projecten/']]);
+});
+
+test('text can never close the script tag', () => {
+  assert.ok(!toJsonLd([{ name: '</script><script>alert(1)' }]).includes('</'));
+});
