@@ -100,8 +100,8 @@ const live = templates.length > 0;
   .slot[hidden] {
     display: none;
   }
-  /* The weather card also stretches in height on phones (next to the clock) */
-  .slot > :global(.weather) {
+  /* Whatever the slot shows fills a slot that is stretched next to the clock; otherwise it stays square */
+  .slot > :global(*) {
     height: 100%;
   }
 </style>
