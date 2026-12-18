@@ -205,6 +205,8 @@ function initBunnyPlayer(scope) {
       var btn = e.target.closest('[data-player-control]');
       if (!btn || !player.contains(btn)) return;
       var type = btn.getAttribute('data-player-control');
+      // A tap on a playing video with hidden controls only shows them; the next tap pauses
+      if (type === 'playpause' && tapOnlyWakes) { tapOnlyWakes = false; return; }
       if (type === 'play' || type === 'pause' || type === 'playpause') togglePlay();
       else if (type === 'mute') toggleMute();
       else if (type === 'fullscreen') toggleFullscreen();
@@ -308,7 +310,13 @@ function initBunnyPlayer(scope) {
     }
     function scheduleHide() { clearTimeout(hoverTimer); hoverTimer = setTimeout(function() { setHover('idle'); }, hoverHideDelay); }
     function wakeControls() { setHover('active'); scheduleHide(); }
-    player.addEventListener('pointerdown', wakeControls);
+    var tapOnlyWakes = false;
+    player.addEventListener('pointerdown', function(e) {
+      tapOnlyWakes = e.pointerType === 'touch' &&
+        player.getAttribute('data-player-status') === 'playing' &&
+        player.getAttribute('data-player-hover') === 'idle';
+      wakeControls();
+    });
     document.addEventListener('fullscreenchange', wakeControls, { signal });
     document.addEventListener('webkitfullscreenchange', wakeControls, { signal });
     signal.addEventListener('abort', function() { clearTimeout(hoverTimer); cancelAnimationFrame(rafId); });
@@ -317,11 +325,14 @@ function initBunnyPlayer(scope) {
       var r = player.getBoundingClientRect();
       if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) wakeControls();
     }
-    player.addEventListener('pointerenter', function() {
+    // Touch fires pointerenter/pointerleave around every tap: leave touch to pointerdown and the hide timer
+    player.addEventListener('pointerenter', function(e) {
+      if (e.pointerType === 'touch') return;
       wakeControls();
       if (!trackingMove) { trackingMove = true; window.addEventListener('pointermove', onPointerMoveGlobal, { passive: true, signal }); }
     });
-    player.addEventListener('pointerleave', function() {
+    player.addEventListener('pointerleave', function(e) {
+      if (e.pointerType === 'touch') return;
       setHover('idle'); clearTimeout(hoverTimer);
       if (trackingMove) { trackingMove = false; window.removeEventListener('pointermove', onPointerMoveGlobal); }
     });
