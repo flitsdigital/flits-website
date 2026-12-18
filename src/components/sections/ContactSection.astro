@@ -54,7 +54,7 @@ const { title, lead } = Astro.props;
     margin-top: var(--grid-gap);
   }
   .contact__widgets > :global(.slot) {
-    align-self: flex-start;
+    align-self: stretch; /* as tall as the clock next to it */
   }
   /* Tablet: the side column is 3 columns → clock 2 + weather 1 */
   @media (max-width: 991px) {
