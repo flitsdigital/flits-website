@@ -13,9 +13,12 @@ interface Props {
   x: number;
   y: number;
   width: number;
+  /** In a hero: load with the page instead of lazily. */
+  eager?: boolean;
 }
 
-const { screen, device = 'right', x, y, width } = Astro.props;
+const { screen, device = 'right', x, y, width, eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
 // Screen box inside each device frame (% of the frame box: top, left, width, height), measured in Figma.
 const devices = {
   right: { frame: tiltRight, screen: ['1.23%', '0.16%', '97.13%', '94.39%'] },
@@ -26,8 +29,8 @@ const { frame, screen: box } = devices[device];
 
 <!-- Figma "iPhone-16" + "Mockup" layers: the screen image sits on top of the device frame -->
 <div class="phone" style={`--x:${x}px;--y:${y}px;--w:${width}px;--s-top:${box[0]};--s-left:${box[1]};--s-w:${box[2]};--s-h:${box[3]};aspect-ratio:${frame.width}/${frame.height}`}>
-  <Image class="phone__frame" src={frame} alt="" width={Math.round(width * 2)} />
-  <Image class="phone__screen" src={screen} alt="" width={Math.round(width * 2)} />
+  <Image class="phone__frame" src={frame} alt="" width={Math.round(width * 2)} loading={loading} />
+  <Image class="phone__screen" src={screen} alt="" width={Math.round(width * 2)} loading={loading} />
 </div>
 
 <style>

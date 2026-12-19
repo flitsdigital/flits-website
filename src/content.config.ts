@@ -1,4 +1,5 @@
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection, reference, type SchemaContext } from 'astro:content';
+type ImageFunction = SchemaContext['image'];
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROJECT_TYPES, SECTORS } from './lib/taxonomy';
@@ -29,6 +30,8 @@ const projects = defineCollection({
       /** Filters on /projecten: what we made and for which sector. */
       types: z.array(z.enum(PROJECT_TYPES)).default([]),
       sector: z.enum(SECTORS).default('Overig'),
+      /** Services this work belongs to: the case page links to them (file names in src/content/services). */
+      related: z.array(reference('services')).default([]),
       cover: image(),
       /**
        * The case page (/projecten/[slug]). Optional: without it the project is only a card.
@@ -40,6 +43,8 @@ const projects = defineCollection({
           draft: z.boolean().default(false),
           heroTitle: z.string(),
           hero: image(),
+          /** Alt text per photo, keyed by file name without extension ("foto-rik-toonbank"); photos without one are decorative. */
+          alts: z.record(z.string(), z.string()).default({}),
           /** Share (Open Graph) image; defaults to the hero. */
           share: image().optional(),
           /** Live site: the yellow "Website bekijken" strip links here. */
@@ -150,9 +155,7 @@ const team = defineCollection({
  * home teaser and the page /diensten/<file name>. The page is a hero plus an ordered list of
  * blocks; each block type maps to one section component (see pages/diensten/[slug].astro).
  */
-const services = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/services' }),
-  schema: ({ image }) => {
+const servicePage = (image: ImageFunction) => {
     const action = z.object({ label: z.string(), href: z.string(), variant: z.enum(['primary', 'secondary']).default('primary') });
     const phone = z.object({
       screen: image(),
@@ -197,21 +200,16 @@ const services = defineCollection({
         /** Show projects of this type first (falls back to the newest). */
         projectType: z.enum(PROJECT_TYPES).optional(),
       }),
-      /** Questions come from faqs.json (shared, or tagged with this service's id). */
-      z.object({ type: z.literal('faq'), title: z.string(), lead: z.string() }),
+      /** Questions come from faqs.json (tagged with the service's id), or from `items` when the page has its own. */
+      z.object({ type: z.literal('faq'), title: z.string(), lead: z.string(), items: z.array(z.object({ question: z.string(), answer: z.string() })).optional() }),
       z.object({ type: z.literal('contact'), title: z.string(), lead: z.string() }),
     ]);
     return z.object({
-      order: z.number(),
-      label: z.string(),
-      teaserLabel: z.string().optional(),
-      teaserImage: image().optional(),
-      /** Position in the home teaser (left → right); omit to leave it out. */
-      teaserOrder: z.number().optional(),
-      page: z.object({
         /** Last crumb: Home / Diensten / <breadcrumb> */
         breadcrumb: z.string(),
         title: z.string(),
+        /** <title> without the " — Flits" suffix; defaults to the service label. */
+        metaTitle: z.string().optional(),
         intro: z.array(z.string()),
         description: z.string(),
         /** Media straddling the hero's bottom edge. */
@@ -222,19 +220,42 @@ const services = defineCollection({
           ])
           .optional(),
         blocks: z.array(block),
-      }),
     });
-  },
+};
+
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/services' }),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number(),
+      label: z.string(),
+      /** One line under the label on /diensten. */
+      summary: z.string(),
+      teaserLabel: z.string().optional(),
+      teaserImage: image().optional(),
+      /** Position in the home teaser (left → right); omit to leave it out. */
+      teaserOrder: z.number().optional(),
+      page: servicePage(image),
+    }),
 });
 
-/** FAQ: shown on every service page, or only on the services listed. */
+/**
+ * Landing pages outside /diensten (old Webflow URLs that rank): the file path is the URL
+ * (website-laten-maken/emmen.yaml → /website-laten-maken/emmen). Same blocks as a service page.
+ */
+const landings = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/landings' }),
+  schema: ({ image }) => z.object({ label: z.string(), service: reference('services'), page: servicePage(image) }),
+});
+
+/** FAQ: shown on the service pages listed. */
 const faqs = defineCollection({
   loader: file('./src/content/faqs.json'),
   schema: z.object({
     question: z.string(),
     answer: z.string(),
     /** Checked against src/content/services: a renamed service fails the build instead of losing its FAQs. */
-    services: z.array(reference('services')).optional(),
+    services: z.array(reference('services')).min(1),
   }),
 });
 
@@ -285,4 +306,4 @@ const studioPosts = defineCollection({
     }),
 });
 
-export const collections = { projects, reviews, logowall, behindTheScenes, team, services, faqs, legal, tracks, officePhotos, stories, studioPosts };
+export const collections = { projects, reviews, logowall, behindTheScenes, team, services, landings, faqs, legal, tracks, officePhotos, stories, studioPosts };

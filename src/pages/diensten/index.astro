@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import HeroPage from '../../components/sections/HeroPage.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
+import Heading from '../../components/atoms/Heading.astro';
+import Text from '../../components/atoms/Text.astro';
+import ArrowTile from '../../components/atoms/ArrowTile.astro';
+import { serviceTicker } from '../../data/site';
+import { featured } from '../../lib/projects';
+import { breadcrumbs, itemList } from '../../lib/schema';
+import { getServices, getProjects, serviceHref } from '../../lib/content';
+
+// Diensten overview: no Figma page. The page hero, one card per service, the landing pages and the latest projects.
+const services = await getServices();
+const landings = (await getCollection('landings')).sort((a, b) => a.id.localeCompare(b.id));
+const schema = [
+  breadcrumbs([{ name: 'Diensten', path: '/diensten' }]),
+  itemList(services.map((s) => ({ name: s.data.label, path: serviceHref(s.id) }))),
+];
+---
+
+<PageLayout
+  pageType="CollectionPage"
+  schema={schema}
+  title="Diensten: websites, social media, video en huisstijl — Flits"
+  description="Wat Flits uit Emmen voor je maakt: websites en webshops, social media, foto en video, en logo en huisstijl. Je werkt altijd met Joery of Jordi."
+>
+  <HeroPage
+    breadcrumb={[{ label: 'Diensten' }]}
+    title="Onze diensten"
+    intro={['Website, social media, video of huisstijl: je werkt altijd met de twee mensen die het ook maken.']}
+  />
+  <section class="services-list">
+    <ul role="list">
+      {
+        services.map((s) => (
+          <li>
+            <a class="services-list__card" href={serviceHref(s.id)}>
+              <Heading as="h2" size="36">{s.data.label}</Heading>
+              <Text size="desc">{s.data.summary}</Text>
+              <ArrowTile class="services-list__arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="services-list__more">
+      Ook: {landings.map((l, i) => <>{i > 0 && ' · '}<a href={`/${l.id}`} data-underline-link="alt">{l.data.label}</a></>)}
+    </p>
+  </section>
+  <ProjectsGrid title="Een verzameling aan projecten" ticker={serviceTicker} projects={featured(await getProjects())} />
+</PageLayout>
+
+<style>
+  .services-list {
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: var(--section-space-m) var(--section-space-l);
+  }
+  .services-list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+  .services-list__card {
+    position: relative;
+    display: grid;
+    align-content: end;
+    gap: var(--space-8);
+    min-height: 15rem;
+    height: 100%;
+    padding: var(--space-24);
+    padding-right: 4rem; /* room for the arrow */
+    border-radius: var(--radius-md);
+    background: var(--color-light-0);
+    color: var(--color-dark-900);
+    transition: scale var(--duration-xs) var(--ease-out);
+  }
+  .services-list__card:active {
+    scale: 0.98;
+  }
+  .services-list :global(.services-list__arrow) {
+    position: absolute;
+    top: var(--space-24);
+    right: var(--space-24);
+  }
+  .services-list__more {
+    margin-top: var(--space-24);
+    font: var(--text-body);
+    color: var(--color-text-muted);
+  }
+  .services-list__more a {
+    color: var(--color-text);
+  }
+  @media (max-width: 767px) {
+    .services-list ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .services-list__card {
+      min-height: 0;
+    }
+  }
+</style>

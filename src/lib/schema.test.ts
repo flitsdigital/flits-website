@@ -14,7 +14,7 @@ test('business details come out in schema.org form', () => {
 
 test('breadcrumbs start at home with absolute urls', () => {
   const list = breadcrumbs([{ name: 'Projecten', path: '/projecten' }]) as any;
-  assert.deepEqual(list.itemListElement.map((i: any) => [i.position, i.item]), [[1, 'https://flitsdigital.nl/'], [2, 'https://flitsdigital.nl/projecten/']]);
+  assert.deepEqual(list.itemListElement.map((i: any) => [i.position, i.item]), [[1, 'https://flitsdigital.nl/'], [2, 'https://flitsdigital.nl/projecten']]);
 });
 
 test('text can never close the script tag', () => {

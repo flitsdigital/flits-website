@@ -5,9 +5,22 @@ date: 2026-10-28
 tags: [Website, Fotografie, Video]
 types: [Websites, Foto, Video]
 sector: Automotive
+related: [website-laten-maken, foto-en-video, social-media]
 cover: ../../assets/images/projects/frank-van-der-laan.jpg
 caseStudy:
   heroTitle: Een website en short form content voor een truckwerkplaats in Emmen
+  alts:
+    website-team: Homepage van Truck en Trailer Services met ernaast het socialmediaprofiel op een telefoon
+    fotos-team: Twee monteurs aan het werk en een medewerker achter de balie
+    afspraak-knop: Knop Afspraak maken met de melding dat de werkplaats open is tot 17.30
+    laptop-home: Laptop op een stalen werkbank met de homepage van de truckwerkplaats
+    werkplaats: Monteur op een Volvo-vrachtwagen in de werkplaats
+    monteur: Monteur kijkt vanuit de smeerput omhoog onder een vrachtwagen
+    telefoon-hand: Hand met telefoon waarop de mobiele homepage van Truck en Trailer Services staat
+    cijfer-kaarten: Twee kaarten met 4.7 sterren uit 30 reviews en een team van 10+ specialisten
+    faq: Veelgestelde vragen op de site, de eerste vraag opengeklapt
+    paginas: Meerdere pagina-ontwerpen van de site schuin naast elkaar, zoals Service en Contact
+    lassen: Monteur met laskap last onder een trailer in de werkplaats
   hero: ../../assets/images/case/frank-van-der-laan/hero.jpg
   website: https://www.truckentrailerservices.com
   intro:

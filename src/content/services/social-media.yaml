@@ -1,12 +1,14 @@
 # Social media beheer (Figma 1:2397). Copy is still the Figma placeholder copy.
 order: 2
 label: Social media beheer
+summary: Korte video’s voor TikTok, Instagram en Facebook. Wij filmen, monteren en plaatsen.
 teaserLabel: Content & social
 teaserImage: ../../assets/images/services/content-social.jpg
 teaserOrder: 1
 page:
   breadcrumb: Socials
   title: Social media beheer
+  metaTitle: Social media beheer in Emmen en Drenthe
   description: Korte video's die mensen laten stoppen met scrollen. Flits filmt, monteert en plaatst social content voor ondernemers in Drenthe.
   intro:
     - Wij creëren op maat gemaakte websites die precies passen bij jouw bedrijf. Geen kant-en-klare templates, maar een uniek ontwerp en functies die werken voor jou.

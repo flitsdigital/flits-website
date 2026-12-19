@@ -40,7 +40,7 @@ const { avatars, eyebrow, title, body, image, video, alt = '' } = Astro.props;
           <BunnyPlayer {...video} cover />
         </div>
       ) : (
-        image && <Image class="case-results__img" src={image} alt={alt} widths={[616, 1232]} sizes="(min-width: 1440px) 616px, 45vw" />
+        image && <Image class="case-results__img" src={image} alt={alt} widths={[616, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 100vw" />
       )
     }
   </div>

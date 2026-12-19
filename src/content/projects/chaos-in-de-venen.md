@@ -5,9 +5,22 @@ date: 2026-01-22
 tags: [Website, Webflow]
 types: [Websites]
 sector: Evenementen
+related: [website-laten-maken]
 cover: ../../assets/images/case/chaos-in-de-venen/00-hero-markt.jpg
 caseStudy:
   heroTitle: 1.112 mensen tegelijk op de site van de jaarmarkt in Nieuw-Dordrecht
+  alts:
+    02-site-op-sfeerfoto: Homepage van chaos-indevenen.nl met marktfoto en oranje cijferbalk
+    10-mobiel-hero: Mobiele homepage van chaos-indevenen.nl met datum en parkeerinformatie
+    09-cijferbalk: Oranje cijferbalk met 250 standhouders, 30.000 bezoekers en 50+ vrijwilligers
+    08-icoontegels: Zes witte tegels met iconen, zoals draaimolen, hamburger en bouwhelm
+    11-mobiel-twee-schermen: Twee mobiele schermen met de homepage en de oproep voor vrijwilligers
+    05-wireframe-naar-ontwerp: Wireframe, eerste ontwerp en definitief ontwerp van de homepage naast elkaar
+    06-taakkaart: Taakkaart Opbouw markt met een blauw helm-icoon
+    07-taakkaarten-waaier: 'Drie taakkaarten voor vrijwilligers: Hamburgers, Opbouw markt en Bardiensten'
+    03-vrijwilligers: Sectie op de site waarin de stichting vrijwilligers zoekt, met vier taken
+    04-ui-bento: Onderdelen van het ontwerp, waaronder cijferbalk en knop Aanmelden als standhouder
+    12-mobiel-vrijwilligers: Mobiele weergave van de taakkaarten Opbouw markt en Hamburgers
   hero: ../../assets/images/case/chaos-in-de-venen/00-hero-markt.jpg
   website: https://chaos-indevenen.nl
   intro:

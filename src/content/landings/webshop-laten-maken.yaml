@@ -1,0 +1,60 @@
+# /webshop-laten-maken (old Webflow URL). Angle: Shopify, and what we build when Shopify can't do it out of the box (Chocodoki).
+label: Webshop laten maken
+service: website-laten-maken
+page:
+  breadcrumb: Webshops
+  title: Webshop laten maken
+  metaTitle: Webshop laten maken in Shopify
+  description: Webshop laten maken? Flits uit Emmen bouwt in Shopify en schrijft zelf wat Shopify standaard niet kan, zoals de bonbonconfigurator van Chocodoki.
+  intro:
+    - Je verkoopt iets wat niet in een standaard webshop past, of je wilt gewoon een shop die je zelf kunt bijhouden. Wij bouwen hem in Shopify.
+  heroMedia:
+    type: photoPhone
+    photo: ../../assets/website/photo.jpg
+    screen: ../../assets/website/screen-3.png
+  blocks:
+    - type: split
+      badge: { image: ../../assets/website/shopify-badge.svg, alt: Shopify }
+      title: Waarom we in Shopify bouwen
+      body:
+        - 'Shopify regelt de dingen die bij verkopen horen en die je niet zelf wilt bouwen: betalen, bestellingen, voorraad en verzending. Producten toevoegen of een prijs aanpassen doe je zelf in het beheer.'
+        - Wij maken het ontwerp en bouwen het thema. Daardoor ziet je shop er niet uit als elke andere Shopify-winkel, en past hij bij de rest van je merk.
+      actions:
+        - { label: Plan een gesprek, href: '/contact' }
+        - { label: Bekijk onze webshops, href: '/projecten', variant: secondary }
+      phones:
+        - { screen: ../../assets/website/screen-3.png, device: left, x: 71, y: 47, width: 325 }
+        - { screen: ../../assets/website/screen-4.png, x: 256, y: 310, width: 370 }
+    - type: features
+      title: Wat we voor Chocodoki bouwden
+      lead: Chocodoki uit Emmen verkoopt bonbons per doos. Shopify verkoopt producten, geen doos die je zelf vult. Dus schreven we de configurator zelf.
+      variant: services
+      items:
+        - { icon: brush, title: Je doos zien vollopen, text: 'Je kiest een doos van 6, 12 of 15 bonbons en vult hem met je eigen smaken. Er zijn er 34.' }
+        - { icon: checklist-search, title: Allergenen per bonbon, text: 'Op elke bonbon staan de allergenen als icoontjes. Met één klik filter je op chocoladesoort of allergeen.' }
+        - { icon: quote, title: Geen maandelijkse app, text: 'Met apps ben je al snel 40 tot 60 euro per maand kwijt. De eigen configurator kost per maand niets extra, en een aanpassing is zo gedaan.' }
+    - type: split
+      title: Wanneer een webshop niet nodig is
+      body:
+        - Verkoop je op offerte, of maak je alles op maat? Dan heeft een winkelmandje weinig zin. Een gewone website met een goed aanvraagformulier levert dan meer op, en kost minder om te bouwen en bij te houden.
+        - Twijfel je, vertel dan wat je verkoopt en hoe een bestelling nu binnenkomt. Dan zeggen we eerlijk welke van de twee bij je past.
+      mediaSide: left
+      actions:
+        - { label: Website laten maken, href: '/diensten/website-laten-maken', variant: secondary }
+      phones:
+        - { screen: ../../assets/website/screen-1.png, x: 130, y: 136, width: 435 }
+    - type: projects
+      title: Webshops die wij hebben gemaakt
+      ticker: [Webshop laten maken]
+      projectType: Webshops
+    - type: faq
+      title: Vragen over webshops
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Kan ik zelf producten toevoegen?, answer: 'Ja. In het beheer van Shopify voeg je producten toe en pas je prijzen, foto’s en voorraad aan.' }
+        - { question: Kunnen jullie iets bouwen wat Shopify standaard niet kan?, answer: 'Ja. Voor Chocodoki schreven we een eigen configurator van ruim 5.000 regels code, waarmee je zelf een bonbondoos samenstelt.' }
+        - { question: Wat kost een webshop?, answer: 'Dat hangt af van het aantal producten en van wat de shop moet kunnen. Naast het bouwen betaal je een maandelijks abonnement aan Shopify. Na het eerste gesprek krijg je een duidelijke offerte.' }
+        - { question: Ik heb al een webshop. Kunnen jullie die overnemen?, answer: 'Dat bekijken we per shop. Vertel op welk systeem hij draait en wat je mist, dan zeggen we of verbeteren of opnieuw bouwen verstandiger is.' }
+    - type: contact
+      title: Neem contact met ons op
+      lead: Vertel kort wat je verkoopt en hoe bestellingen nu binnenkomen. We nemen binnen een werkdag contact met je op.

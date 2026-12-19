@@ -9,9 +9,11 @@ interface Props {
   services: string[];
   /** Live site: the yellow strip becomes a link. */
   website?: string;
+  /** Service pages this work belongs to, linked under the pill. */
+  related?: { label: string; href: string }[];
 }
 
-const { title, services, website } = Astro.props;
+const { title, services, website, related = [] } = Astro.props;
 ---
 
 <!-- Figma 1:3185: "Website bekijken" strip, big result title, body (slot = the case's Markdown), services pill -->
@@ -27,6 +29,13 @@ const { title, services, website } = Astro.props;
   <Heading>{title}</Heading>
   <Prose medium><slot /></Prose>
   {services.length > 0 && <ul class="case-intro__services">{services.map((s) => <li>{s}</li>)}</ul>}
+  {
+    related.length > 0 && (
+      <p class="case-intro__related">
+        Ook zoiets laten maken? {related.map((r, i) => <>{i > 0 && ' · '}<a href={r.href} data-underline-link="alt">{r.label}</a></>)}
+      </p>
+    )
+  }
 </section>
 
 <style>
@@ -49,6 +58,13 @@ const { title, services, website } = Astro.props;
     border-radius: var(--radius-pill);
     background: var(--color-light-0);
     font: var(--text-label);
+  }
+  .case-intro__related {
+    font: var(--text-body);
+    color: var(--color-text-muted);
+  }
+  .case-intro__related a {
+    color: var(--color-text);
   }
   /* shortcut: CSS can't see when the pill wraps, so phones (where it does) get a plain rounded box */
   @media (max-width: 767px) {

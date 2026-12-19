@@ -17,8 +17,8 @@ type Section = { gallery: { title: string; images: ImageMetadata[] } } | { video
 interface Props {
   /** In order: an image runs full width, a [left, right] pair sits side by side; gallery and videos are sections of their own. */
   blocks: (Tile | Section)[];
-  /** Alt text for the work shown, e.g. "Werk voor Kaasloods28". */
-  alt: string;
+  /** Alt text per photo (lib/projects.ts photoAlt). */
+  alt: (img: ImageMetadata) => string;
 }
 
 const { blocks, alt } = Astro.props;
@@ -42,7 +42,7 @@ for (const block of blocks) {
             Array.isArray(tile) ? (
               tile.map((half) =>
                 isImage(half) ? (
-                  <Image src={half} alt={alt} widths={[720, 1440]} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <Image src={half} alt={alt(half)} widths={[720, 1440]} sizes="(min-width: 768px) 50vw, 100vw" />
                 ) : (
                   <div class="case-board__text case-board__text--half">
                     <Heading>{half.title}</Heading>
@@ -51,7 +51,7 @@ for (const block of blocks) {
                 ),
               )
             ) : isImage(tile) ? (
-              <Image src={tile} alt={alt} class="case-board__full" widths={[800, 1440, 2880]} sizes="100vw" />
+              <Image src={tile} alt={alt(tile)} class="case-board__full" widths={[800, 1440, 2880]} sizes="100vw" />
             ) : 'video' in tile ? (
               <div class="case-board__full">
                 <BunnyPlayerAdvanced {...tile.video} />
