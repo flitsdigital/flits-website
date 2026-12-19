@@ -13,19 +13,21 @@ interface Props {
   backLink?: { label: string; href: string };
   /** JSON-LD, see BaseLayout. */
   pageType?: string;
+  ogType?: 'website' | 'article';
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex, image, backLink, pageType, schema } = Astro.props;
+const { title, description, noindex, image, backLink, pageType, ogType, schema } = Astro.props;
 ---
 
 <!-- Page shell: the navbar overlays the first section, which must be dark and start its
      content at var(--page-top). Sections own their own spacing, so a page is just a list. -->
-<BaseLayout title={title} description={description} noindex={noindex} image={image} pageType={pageType} schema={schema}>
+<BaseLayout title={title} description={description} noindex={noindex} image={image} pageType={pageType} ogType={ogType} schema={schema}>
+  <a class="skip-link" href="#swup" data-no-swup>Direct naar de inhoud</a>
   <div class="page">
     <Navbar backLink={backLink} />
     <!-- Swup swaps this element on navigation; navbar and footer stay. -->
-    <main id="swup">
+    <main id="swup" tabindex="-1">
       <slot />
     </main>
     <Footer />
@@ -33,6 +35,24 @@ const { title, description, noindex, image, backLink, pageType, schema } = Astro
 </BaseLayout>
 
 <style>
+  /* Shown only while it has keyboard focus */
+  .skip-link {
+    position: fixed;
+    top: var(--space-16);
+    left: var(--space-16);
+    z-index: calc(var(--z-nav) + 1);
+    padding: var(--space-10) var(--space-16);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand-500);
+    color: var(--color-dark-900);
+    font: var(--text-label);
+  }
+  .skip-link:not(:focus) {
+    transform: translateY(-200%);
+  }
+  #swup:focus {
+    outline: none; /* a landmark, not a control */
+  }
   .page {
     position: relative;
   }

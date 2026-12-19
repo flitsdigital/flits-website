@@ -29,7 +29,7 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
   <video preload="auto" width="1920" height="1080" playsinline="" class="bunny-player__video"></video>
   <img src={poster} alt="" width="1920" height="1080" loading="lazy" class="bunny-player__placeholder" />
   <div class="bunny-player__dark"></div>
-  <button type="button" data-player-control="playpause" class="bunny-player__playpause" aria-label="Video afspelen of pauzeren">
+  <button type="button" data-player-control="playpause" class="bunny-player__playpause" aria-label="Video afspelen">
     <div class="bunny-player__big-btn">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" class="bunny-player__pause-svg"
         ><path d="M16 5V19" stroke="currentColor" stroke-width="3" stroke-miterlimit="10"></path><path

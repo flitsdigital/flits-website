@@ -9,7 +9,7 @@ import CaseTestimonial from '../../components/sections/CaseTestimonial.astro';
 import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import { serviceTicker } from '../../data/site';
 import { getImage } from 'astro:assets';
-import { breadcrumbs, caseStudy } from '../../lib/schema';
+import { breadcrumbs, caseStudy, videoObject } from '../../lib/schema';
 import { getCase, getCaseSlugs, getFounders, getServices, serviceHref, avatarsOf } from '../../lib/content';
 import { photoAlt } from '../../lib/projects';
 
@@ -23,12 +23,18 @@ const { project, caseStudy: cs, review, Content, related: more, year } = await g
 const founders = avatarsOf(await getFounders());
 const alt = photoAlt(cs.alts);
 const related = (await getServices()).filter((s) => project.data.related.some((r) => r.id === s.id)).map((s) => ({ label: s.data.label, href: serviceHref(s.id) }));
-const share = await getImage({ src: cs.share ?? cs.hero, width: 1200, format: 'jpg' });
+const share = await getImage({ src: cs.share ?? cs.hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const path = `/projecten/${project.id}`;
 const description = `${project.data.client}: ${cs.intro.title}.`;
+// Only videos with a title and upload date in the Markdown: Google requires both
+const videos = [...cs.board.flatMap((b) => ('video' in b ? [b.video] : 'videos' in b ? b.videos : [])), ...(cs.results?.video ? [cs.results.video] : [])];
+const videoNodes = videos.flatMap((v, i) =>
+  v.title && v.uploaded ? [videoObject({ path, n: i + 1, name: v.title, description, thumbnail: share.src, uploaded: v.uploaded, src: v.src })] : [],
+);
 const schema = [
   breadcrumbs([{ name: 'Projecten', path: '/projecten' }, { name: project.data.client, path }]),
   caseStudy({ path, headline: cs.heroTitle, description, image: share.src, date: project.data.date, client: project.data.client, services: cs.intro.services, website: cs.website }),
+  ...videoNodes,
 ];
 ---
 
@@ -37,6 +43,7 @@ const schema = [
   description={description}
   schema={schema}
   image={share.src}
+  ogType="article"
   noindex={cs.draft}
   backLink={{ label: 'Terug naar projecten', href: '/projecten' }}
 >

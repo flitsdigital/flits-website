@@ -40,7 +40,12 @@ export function initContactModal() {
         ? [{ transform: 'none' }, { transform: 'translateY(100%)' }]
         : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(0.75rem) scale(0.98)' }];
     const timing = { duration: sheet ? 240 : 180, easing: easeOut(), fill: 'forwards' as const };
-    exit = [dialog!.animate(card, timing), dialog!.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, duration: 150, pseudoElement: '::backdrop' })];
+    exit = [dialog!.animate(card, timing)];
+    try {
+      exit.push(dialog!.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, duration: 150, pseudoElement: '::backdrop' }));
+    } catch {
+      // Firefox can't animate ::backdrop from script and throws; the card's exit below must still close the dialog
+    }
     exit[0].finished.then(
       () => {
         dialog!.close();
@@ -52,7 +57,10 @@ export function initContactModal() {
 
   dialog.querySelector('[data-contact-modal-close]')!.addEventListener('click', close);
   // A click on the backdrop lands on the dialog itself, outside the card
-  dialog.addEventListener('click', (e) => e.target === dialog && close());
+  // (pressed there too: selecting text and letting go outside the card must not close it).
+  let pressedBackdrop = false;
+  dialog.addEventListener('pointerdown', (e) => (pressedBackdrop = e.target === dialog));
+  dialog.addEventListener('click', (e) => e.target === dialog && pressedBackdrop && close());
   // Escape: animate out too, instead of the browser's instant close
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();

@@ -9,7 +9,9 @@ test('business details come out in schema.org form', () => {
     [org.address.streetAddress, org.address.postalCode, org.address.addressLocality],
     ['De Bukakkers 20', '7811 KZ', 'Emmen'],
   );
-  assert.equal(org.aggregateRating.ratingValue, '4.9');
+  assert.equal(org.aggregateRating, undefined);
+  assert.deepEqual([org.openingHoursSpecification.opens, org.openingHoursSpecification.closes], ['09:00', '17:00']);
+  assert.deepEqual(org.founder.map((f: any) => f['@id']), ['https://flitsdigital.nl/#joery', 'https://flitsdigital.nl/#jordi']);
 });
 
 test('breadcrumbs start at home with absolute urls', () => {

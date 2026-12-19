@@ -39,7 +39,7 @@ const typeCount = (type: (typeof PROJECT_TYPES)[number]) => projects.filter((p) 
   </div>
 
   <ProjectGrid projects={projects} offset={100} rowGap={71} showYear={false} titleAs="h2" class="archive__grid" data-archive-grid />
-  <p class="archive__empty" data-archive-empty hidden>Geen projecten voor deze combinatie. Probeer een ander filter.</p>
+  <div role="status"><p class="archive__empty" data-archive-empty hidden>Geen projecten voor deze combinatie. Probeer een ander filter.</p></div>
 </section>
 
 <!-- Behaviour: src/scripts/project-archive.ts (started per page by src/scripts/app.ts) -->

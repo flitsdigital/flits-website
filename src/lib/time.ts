@@ -50,14 +50,17 @@ export const clockAngles = ({ h, m, s }: { h: number; m: number; s: number }) =>
 /** Seconds from `prev` to `now` on a 0–59 dial (59 → 0 is 1; a 30 s pause is 30). */
 export const secondsSince = (prev: number, now: number) => (now - prev + 60) % 60;
 
+/** shortcut: office hours assumed ma–vr 9:00–17:00, change here if they differ (map widget and JSON-LD). */
+export const OFFICE_HOURS = { opens: 9, closes: 17 };
+
 /**
- * Where the team is, for the map widget. shortcut: office hours assumed ma–vr 9:00–17:00, change here if they differ.
+ * Where the team is, for the map widget.
  * day: 0 = Sunday … 6 = Saturday, h: hour in studio time.
  */
 export function presence(day: number, h: number) {
   const weekday = day >= 1 && day <= 5;
-  if (weekday && h >= 9 && h < 17) return 'zijn nu op kantoor';
-  if (weekday && h < 9) return 'zijn er vanaf 9:00';
+  if (weekday && h >= OFFICE_HOURS.opens && h < OFFICE_HOURS.closes) return 'zijn nu op kantoor';
+  if (weekday && h < OFFICE_HOURS.opens) return `zijn er vanaf ${OFFICE_HOURS.opens}:00`;
   if (day >= 1 && day <= 4) return 'zijn er morgen weer';
   return 'zijn er maandag weer';
 }

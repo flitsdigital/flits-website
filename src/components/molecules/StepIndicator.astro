@@ -7,7 +7,7 @@ interface Props {
 const { steps, class: className } = Astro.props;
 ---
 
-<!-- Figma 15:1324: grey pill, the current step on a white chip, the others at 40% -->
+<!-- Figma 15:1324: grey pill, the current step on a white chip, the others at 60% (Figma 40% is 2.7:1) -->
 <ol class:list={['steps', className]} aria-label="Stappen" data-step-indicator>
   {steps.map((s, i) => <li aria-current={i === 0 ? 'step' : undefined}>{s}</li>)}
 </ol>
@@ -29,7 +29,7 @@ const { steps, class: className } = Astro.props;
     height: 2.25rem;
     padding: var(--space-10);
     border-radius: var(--radius-pill);
-    opacity: 0.4;
+    opacity: 0.6;
     transition:
       background-color var(--duration-s) var(--ease-out),
       opacity var(--duration-s) var(--ease-out);

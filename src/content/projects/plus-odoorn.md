@@ -21,9 +21,9 @@ caseStudy:
   # Figma "Flits Website V2 – Cases" 30:316
   board:
     - videos:
-        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/3bebd8fd-948c-42f5-9ccb-6bd20571d6dc/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/3bebd8fd-948c-42f5-9ccb-6bd20571d6dc/thumbnail.jpg } # FINALVOORSTELPLUSv1
-        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/2132b868-2219-4b5a-b71a-8d1d0941284b/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/2132b868-2219-4b5a-b71a-8d1d0941284b/thumbnail.jpg } # Sintmaarten
-        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg } # Plus (1)
+        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/3bebd8fd-948c-42f5-9ccb-6bd20571d6dc/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/3bebd8fd-948c-42f5-9ccb-6bd20571d6dc/thumbnail.jpg, title: Het recyclepunt en statiegeldpunt van Plus Odoorn, uploaded: 2026-12-03T17:33:59Z } # FINALVOORSTELPLUSv1
+        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/2132b868-2219-4b5a-b71a-8d1d0941284b/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/2132b868-2219-4b5a-b71a-8d1d0941284b/thumbnail.jpg, title: Sint-Maarten bij Plus Odoorn, uploaded: 2026-12-03T20:35:37Z } # Sintmaarten
+        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg, title: Medewerker van Plus Odoorn bij de weegschaal, uploaded: 2026-12-03T17:33:55Z } # Plus (1)
     - title: De uitdaging
       body:
         - 'Tot nu toe deed het hoofdkantoor de social media van Plus Odoorn. Daardoor hadden de posts van elke Plus in Nederland kunnen komen. Er zat weinig persoonlijkheid in, en wat deze winkel anders maakt, zag je online niet terug. De winkel wil juist meer: ook mensen van verder uit de regio trekken, een jonger publiek bereiken en nieuw personeel vinden.'

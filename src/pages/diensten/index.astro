@@ -16,7 +16,7 @@ const services = await getServices();
 const landings = (await getCollection('landings')).sort((a, b) => a.id.localeCompare(b.id));
 const schema = [
   breadcrumbs([{ name: 'Diensten', path: '/diensten' }]),
-  itemList(services.map((s) => ({ name: s.data.label, path: serviceHref(s.id) }))),
+  itemList('/diensten', services.map((s) => ({ name: s.data.label, path: serviceHref(s.id) }))),
 ];
 ---
 
