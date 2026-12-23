@@ -1,4 +1,4 @@
-# Social media beheer (Figma 1:2397). Copy is still the Figma placeholder copy.
+# Social media beheer (Figma 1:2397). Copy from the old Webflow page /diensten/social-media-content, rewritten.
 order: 2
 label: Social media beheer
 summary: Korte video’s voor TikTok, Instagram en Facebook. Wij filmen, monteren en plaatsen.
@@ -11,7 +11,7 @@ page:
   metaTitle: Social media beheer in Emmen en Drenthe
   description: Korte video's die mensen laten stoppen met scrollen. Flits filmt, monteert en plaatst social content voor ondernemers in Drenthe.
   intro:
-    - Wij creëren op maat gemaakte websites die precies passen bij jouw bedrijf. Geen kant-en-klare templates, maar een uniek ontwerp en functies die werken voor jou.
+    - Wij bedenken, filmen en plaatsen korte video’s en posts voor Instagram, Facebook en TikTok. Jij runt je bedrijf, wij zorgen dat het online te zien is.
   heroMedia:
     type: videoFan
     videos: # Bunny Stream (library "Flits Video's"); the first one starts in the centre
@@ -33,10 +33,10 @@ page:
   blocks:
     - type: features
       title: Misschien herken je dit wel...
-      lead: We doen meer dan alleen websites bouwen. Wij bieden op maat gemaakte oplossingen die jouw bedrijf daadwerkelijk verder helpen, met een persoonlijke en duidelijke aanpak.
+      lead: De meeste ondernemers weten dat ze iets met social media moeten. Het lukt alleen zelden om het vol te houden.
       items:
         - { icon: quote, title: 'Je weet dat je iets moet, maar niet precies wat', text: 'Iedereen roept iets anders. Dus wacht je, en gebeurt er niks.' }
-        - { icon: quote, title: 'Iemand zou het doen, maar het komt er nooit van', text: Zelf je website beheren? Geen probleem! Wij zorgen voor een eenvoudig systeem. }
+        - { icon: quote, title: 'Iemand zou het doen, maar het komt er nooit van', text: 'Een collega zou de socials erbij doen. Maar er is altijd iets wat voorgaat.' }
         - { icon: quote, title: Je hebt geen tijd voor social media, text: Klanten en offertes gaan voor. Filmen schiet er altijd bij in. }
         - { icon: quote, title: 'Je post wel eens iets, maar er gebeurt niks', text: 'Drie likes, waarvan één van je moeder.' }
         - { icon: quote, title: Je staat niet graag voor de camera, text: 'Zodra de camera loopt, klinkt het ineens stijf.' }
@@ -55,13 +55,21 @@ page:
         - { label: Ik heb interesse!, href: '#contact' }
       phones:
         - { screen: ../../assets/website/screen-2.png, x: 130, y: 136, width: 435 }
+    - type: features
+      title: Wat we voor je doen
+      lead: Van het plan tot de post die online staat. Je kiest zelf of we alleen maken, of ook plaatsen en beheren.
+      variant: services
+      items:
+        - { icon: checklist-search, title: Strategie en advies, text: 'We bepalen samen voor wie je post, op welk kanaal en hoe vaak. Zo weet je vooraf waarom elke video er is.' }
+        - { icon: brush, title: Content maken, text: 'Staande video’s en posts, inclusief montage en grafisch ontwerp. Gefilmd bij jou op de zaak, met je eigen team.' }
+        - { icon: instagram, title: Plaatsen en beheren, text: 'We plaatsen de berichten op het juiste moment en houden je accounts actief. Als je wilt, met een kort maandrapport.' }
     - type: steps
       title: Hoe gaan we te werk?
-      lead: Je concurreert niet met die ene zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto’s van je neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe.
+      lead: Van het eerste gesprek tot de eerste video online. Daarna komen we terug voor een nieuwe opnamedag, zo vaak als bij jou past.
       items:
-        - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf' }
+        - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
         - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
-        - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: We beginnen met een ontwerp voor jouw website. }
+        - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: 'We schrijven de ideeën en scripts uit en bespreken ze met je, voordat we gaan filmen.' }
         - { image: ../../assets/steps/opnamedag.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
     - type: projects
       title: Short form content
@@ -69,7 +77,7 @@ page:
       projectType: Video
     - type: faq
       title: Vragen die we vaak krijgen
-      lead: We doen meer dan alleen websites bouwen. Wij bieden op maat gemaakte oplossingen die jouw bedrijf daadwerkelijk verder helpen, met een persoonlijke en duidelijke aanpak.
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
     - type: contact
       title: Neem contact met ons op
-      lead: Je concurreert niet met die ene zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto’s van je neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe.
+      lead: Vertel kort wat je doet en waar je zit. We nemen binnen een werkdag contact met je op.
