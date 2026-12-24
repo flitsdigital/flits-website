@@ -34,7 +34,11 @@ const { title, lead, steps } = Astro.props;
 <style>
   .steps {
     position: relative;
-    margin-bottom: var(--space-48); /* panels below sit 48px lower (Figma 49px) */
+    margin-bottom: var(--gutter-panel); /* the panel gap (Figma 49px) */
+  }
+  /* the panel sits inside this section, so .panel + .panel can't keep the two apart */
+  :global(.panel) + .steps {
+    margin-top: var(--gutter-panel);
   }
   .steps__inner {
     padding-block: var(--section-space-l) var(--section-space-m);

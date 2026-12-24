@@ -120,7 +120,6 @@
   /* @group Layout */
   --container-max: 78rem; /* 1248px */
   --container-narrow: 51.0625rem; /* 817px */
-  --panel-max: 84rem; /* 1344px */
   /* Fluid from 375px (mobile, inferred — Figma is desktop only) to 1440px (Figma) */
   --gutter: clamp(1.25rem, 7.136vw - 0.4225rem, 6rem);
   --gutter-panel: clamp(0.5rem, 3.756vw - 0.3803rem, 3rem);
@@ -149,7 +148,7 @@
   /* Ready-made widths: the one place the mobile phase changes gutters */
   --width-content: min(100% - 2 * var(--gutter), var(--container-max));
   --width-narrow: min(100% - 2 * var(--gutter), var(--container-narrow));
-  --width-panel: min(100% - 2 * var(--gutter-panel), var(--panel-max));
+  --width-panel: calc(100% - 2 * var(--gutter-panel)) /* every panel, on every screen; the content keeps the grid */;
   /* Content of the first section starts below the overlaying navbar (Figma: 152px) */
   --page-top: clamp(7rem, 6.12rem + 3.756vw, 9.5rem);
 

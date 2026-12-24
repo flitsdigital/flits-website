@@ -30,9 +30,9 @@ page:
       lead: Chocodoki uit Emmen verkoopt bonbons per doos. Shopify verkoopt producten, geen doos die je zelf vult. Dus schreven we de configurator zelf.
       variant: services
       items:
-        - { icon: brush, title: Je doos zien vollopen, text: 'Je kiest een doos van 6, 12 of 15 bonbons en vult hem met je eigen smaken. Er zijn er 34.' }
+        - { icon: box, title: Je doos zien vollopen, text: 'Je kiest een doos van 6, 12 of 15 bonbons en vult hem met je eigen smaken. Er zijn er 34.' }
         - { icon: checklist-search, title: Allergenen per bonbon, text: 'Op elke bonbon staan de allergenen als icoontjes. Met één klik filter je op chocoladesoort of allergeen.' }
-        - { icon: quote, title: Geen maandelijkse app, text: 'Met apps ben je al snel 40 tot 60 euro per maand kwijt. De eigen configurator kost per maand niets extra, en een aanpassing is zo gedaan.' }
+        - { icon: euro, title: Geen maandelijkse app, text: 'Met apps ben je al snel 40 tot 60 euro per maand kwijt. De eigen configurator kost per maand niets extra, en een aanpassing is zo gedaan.' }
     - type: split
       title: Wanneer een webshop niet nodig is
       body:

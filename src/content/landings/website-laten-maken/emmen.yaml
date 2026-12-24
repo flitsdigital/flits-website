@@ -21,16 +21,15 @@ page:
       actions:
         - { label: Plan een gesprek, href: '/contact' }
         - { label: Meer over onze websites, href: '/diensten/website-laten-maken', variant: secondary }
-      phones:
-        - { screen: ../../../assets/website/screen-1.png, x: 130, y: 136, width: 435 }
+      photo: { image: ../../../assets/images/behind-the-scenes/dsc06682.jpg, alt: 'Neonbord met het logo van Flits op een houten wand' }
     - type: features
       title: Wat we in en rond Emmen bouwden
       lead: Drie sites voor drie soorten organisaties. Wat ze gemeen hebben is dat de eigenaar er zelf mee verder kan.
       variant: services
       items:
-        - { icon: checklist-search, title: Een site met vacatures, text: 'Frank van der Laan had geen website. Nu staan zijn service, openingstijden en een eigen ‘Werken bij’-pagina online.' }
-        - { icon: brush, title: Een webshop met configurator, text: 'Bij chocolaterie Chocodoki in Emmen stel je online je eigen bonbondoos samen, met de allergenen per bonbon erbij.' }
-        - { icon: quote, title: Een site die het bestuur zelf bijhoudt, text: 'Stichting Chaos in de Venen uit Nieuw-Dordrecht past datum, teksten en foto’s van de jaarmarkt zelf aan.' }
+        - { icon: briefcase, title: Een site met vacatures, text: 'Frank van der Laan had geen website. Nu staan zijn service, openingstijden en een eigen ‘Werken bij’-pagina online.' }
+        - { icon: bag, title: Een webshop met configurator, text: 'Bij chocolaterie Chocodoki in Emmen stel je online je eigen bonbondoos samen, met de allergenen per bonbon erbij.' }
+        - { icon: pencil, title: Een site die het bestuur zelf bijhoudt, text: 'Stichting Chaos in de Venen uit Nieuw-Dordrecht past datum, teksten en foto’s van de jaarmarkt zelf aan.' }
     - type: projects
       title: Websites die wij hebben gemaakt
       ticker: [Website laten maken in Emmen]

@@ -185,7 +185,9 @@ const servicePage = (image: ImageFunction) => {
         badge: z.object({ image: image(), alt: z.string() }).optional(),
         actions: z.array(action).default([]),
         mediaSide: z.enum(['right', 'left']).default('right'),
-        phones: z.array(phone).min(1),
+        /** In the media block: phones on the dark background, or one photo filling it. */
+        phones: z.array(phone).default([]),
+        photo: z.object({ image: image(), alt: z.string() }).optional(),
       }),
       z.object({
         type: z.literal('steps'),
@@ -216,7 +218,8 @@ const servicePage = (image: ImageFunction) => {
         heroMedia: z
           .discriminatedUnion('type', [
             z.object({ type: z.literal('videoFan'), videos: z.array(video).min(1), overlap: z.number().default(24) }),
-            z.object({ type: z.literal('photoPhone'), photo: image(), screen: image(), overlap: z.number().default(106) }),
+            z.object({ type: z.literal('photoPhone'), photo: image(), alt: z.string().default(''), screen: image().optional(), overlap: z.number().default(106) }),
+            z.object({ type: z.literal('photoFan'), photos: z.array(image()).min(1), overlap: z.number().default(106) }),
           ])
           .optional(),
         blocks: z.array(block),

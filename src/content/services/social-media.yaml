@@ -61,8 +61,8 @@ page:
       variant: services
       items:
         - { icon: checklist-search, title: Strategie en advies, text: 'We bepalen samen voor wie je post, op welk kanaal en hoe vaak. Zo weet je vooraf waarom elke video er is.' }
-        - { icon: brush, title: Content maken, text: 'Staande video’s en posts, inclusief montage en grafisch ontwerp. Gefilmd bij jou op de zaak, met je eigen team.' }
-        - { icon: instagram, title: Plaatsen en beheren, text: 'We plaatsen de berichten op het juiste moment en houden je accounts actief. Als je wilt, met een kort maandrapport.' }
+        - { icon: video, title: Content maken, text: 'Staande video’s en posts, inclusief montage en grafisch ontwerp. Gefilmd bij jou op de zaak, met je eigen team.' }
+        - { icon: calendar, title: Plaatsen en beheren, text: 'We plaatsen de berichten op het juiste moment en houden je accounts actief. Als je wilt, met een kort maandrapport.' }
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van het eerste gesprek tot de eerste video online. Daarna komen we terug voor een nieuwe opnamedag, zo vaak als bij jou past.

@@ -26,6 +26,14 @@ const { title, lead, features, variant = 'pains' } = Astro.props;
   .feature-grid {
     padding-bottom: var(--section-space-l);
   }
+  /* Straight under a hero without media nothing above brings the space */
+  :global(.hero-page) + .feature-grid {
+    padding-top: var(--section-space-l);
+  }
+  /* The photo fan ends close under its photos (the video fan brings its own space) */
+  :global(.hero-media:has(> .fan)) + .feature-grid {
+    padding-top: var(--section-space-s);
+  }
   .feature-grid__cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr)); /* 4 columns each */

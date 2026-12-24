@@ -5,17 +5,18 @@ import PhoneMockup from '../molecules/PhoneMockup.astro';
 
 interface Props {
   photo: ImageMetadata;
-  /** The site on the phone (pre-skewed screen export). */
-  screen: ImageMetadata;
+  alt?: string;
+  /** The site on the phone (pre-skewed screen export). Without one the photo stands alone, centred. */
+  screen?: ImageMetadata;
 }
 
-const { photo, screen } = Astro.props;
+const { photo, alt = '', screen } = Astro.props;
 ---
 
 <!-- Figma 1:2955 + 1:2973: 816×525 photo tilted 3.59° straddling the hero, a phone leaning over its right edge -->
-<div class="photo-phone">
-  <Image class="photo-phone__photo" src={photo} alt="" widths={[640, 1040, 1694]} sizes="(min-width: 1440px) 847px, (min-width: 768px) 66vw, 75vw" loading="eager" fetchpriority="high" />
-  <PhoneMockup screen={screen} x={715} y={-2} width={435} eager />
+<div class:list={['photo-phone', { 'photo-phone--solo': !screen }]}>
+  <Image class="photo-phone__photo" src={photo} alt={alt} widths={[640, 1040, 1694]} sizes="(min-width: 1440px) 847px, (min-width: 768px) 66vw, 75vw" loading="eager" fetchpriority="high" />
+  {screen && <PhoneMockup screen={screen} x={715} y={-2} width={435} eager />}
 </div>
 
 <style>
@@ -27,6 +28,9 @@ const { photo, screen } = Astro.props;
     aspect-ratio: 816 / 525;
     /* the next section (110px top) starts 120px below the tilted photo's corner */
     margin: 0 0 2.1875rem calc((100% - var(--grid-width)) / 2);
+  }
+  .photo-phone--solo {
+    margin-inline: auto;
   }
   .photo-phone :global(.photo-phone__photo) {
     display: block;
@@ -45,12 +49,12 @@ const { photo, screen } = Astro.props;
   }
   /* Narrower: a smaller photo, so the leaning phone still fits on screen */
   @media (max-width: 991px) {
-    .photo-phone {
+    .photo-phone:not(.photo-phone--solo) {
       width: var(--span-4);
     }
   }
   @media (max-width: 767px) {
-    .photo-phone {
+    .photo-phone:not(.photo-phone--solo) {
       width: var(--span-3);
     }
   }
