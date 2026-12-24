@@ -25,6 +25,8 @@ caseStudy:
     - video:
         src: https://vz-c3a5e4d9-74d.b-cdn.net/cfbc023f-6456-46b7-aff5-012082b54066/playlist.m3u8 # STARCARSFINAL.mp4
         poster: https://vz-c3a5e4d9-74d.b-cdn.net/cfbc023f-6456-46b7-aff5-012082b54066/thumbnail.jpg
+        title: Starcars en Coffee 2025
+        uploaded: 2026-12-05T21:36:57Z # upload date at Bunny
     - [../../assets/images/case/starcars-2025/klassieker.jpg, ../../assets/images/case/starcars-2025/amg-gt.jpg]
     - title: Vanaf de grond en uit de lucht
       body:

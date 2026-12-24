@@ -5,7 +5,7 @@
  * and it starts per page view from app.ts (Swup) with a cleanup: every document/window listener hangs on the
  * page scope's signal, observers disconnect, playback stops and hls is destroyed.
  */
-import { loadHls } from './bunny-player';
+import { loadHls, onHlsFail, pauseOthers, labelPlayButtons } from './bunny-player';
 import type { PageScope } from './page-scope';
 
 const SELECTOR = '[data-bunny-player-init][data-bunny-player-advanced]';
@@ -112,6 +112,7 @@ function initBunnyPlayer(scope) {
 
     // Attach media only once (for actual playback)
     var isAttached = false;
+    var resumeAt = -1; // after a failure: where to pick up again (-1 = the start)
     var userInteracted = false;
     var lastPauseBy = '';
     function attachMediaOnce() {
@@ -129,7 +130,8 @@ function initBunnyPlayer(scope) {
           if (timeDurationEls.length) setText(timeDurationEls, formatTime(video.duration));
         }, { once: true });
       } else if (canUseHlsJs) {
-        var hls = new Hls({ maxBufferLength: 10 });
+        var hls = new Hls({ maxBufferLength: 10, startPosition: resumeAt });
+        onHlsFail(hls, failed);
         hls.attachMedia(video);
         hls.on(Hls.Events.MEDIA_ATTACHED, function() { hls.loadSource(src); });
         hls.on(Hls.Events.MANIFEST_PARSED, function() {
@@ -151,6 +153,18 @@ function initBunnyPlayer(scope) {
       }
     }
 
+    // The stream failed: back to paused instead of an endless spinner; pressing play loads it again
+    function failed() {
+      resumeAt = video.currentTime || -1;
+      refused();
+      video.pause();
+      if (player._hls) { player._hls.destroy(); player._hls = null; }
+      isAttached = false;
+      labelPlayButtons(player, false); // unloading drops the pause event
+    }
+    function refused() { pendingPlay = false; setStatus('paused'); }
+    video.addEventListener('error', function() { if (!player._hls && isAttached) failed(); }); // native HLS; hls.js reports its own
+
     // Initialize based on lazy mode
     if (isLazyMeta) {
       fetchMetaOnce();
@@ -165,11 +179,11 @@ function initBunnyPlayer(scope) {
     function togglePlay() {
       userInteracted = true;
       if (video.paused || video.ended) {
-        if ((isLazyTrue || isLazyMeta) && !isAttached) attachMediaOnce();
+        attachMediaOnce();
         pendingPlay = true;
         lastPauseBy = '';
         setStatus('loading');
-        safePlay(video);
+        safePlay(video, refused);
       } else {
         lastPauseBy = 'manual';
         video.pause();
@@ -180,6 +194,8 @@ function initBunnyPlayer(scope) {
     function toggleMute() {
       video.muted = !video.muted;
       player.setAttribute('data-player-muted', video.muted ? 'true' : 'false');
+      player.querySelector('[data-player-control="mute"]')?.setAttribute('aria-label', video.muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
+      if (!video.paused) pauseOthers(video);
     }
 
     // Fullscreen helpers
@@ -248,9 +264,9 @@ function initBunnyPlayer(scope) {
     video.addEventListener('durationchange', updateBufferedBar);
 
     // Media event wiring
-    video.addEventListener('play', function() { setActivated(true); cancelAnimationFrame(rafId); loop(); setStatus('playing'); });
+    video.addEventListener('play', function() { setActivated(true); cancelAnimationFrame(rafId); loop(); setStatus('playing'); pauseOthers(video); labelPlayButtons(player, true); });
     video.addEventListener('playing', function() { pendingPlay = false; setStatus('playing'); });
-    video.addEventListener('pause', function() { pendingPlay = false; cancelAnimationFrame(rafId); updateProgressVisuals(); setStatus('paused'); });
+    video.addEventListener('pause', function() { pendingPlay = false; cancelAnimationFrame(rafId); updateProgressVisuals(); setStatus('paused'); labelPlayButtons(player, false); });
     video.addEventListener('waiting', function() { setStatus('loading'); });
     video.addEventListener('canplay', function() { readyIfIdle(player, pendingPlay); });
     video.addEventListener('ended', function() { pendingPlay = false; cancelAnimationFrame(rafId); updateProgressVisuals(); setStatus('paused'); setActivated(false); });
@@ -283,6 +299,7 @@ function initBunnyPlayer(scope) {
         timeline.setPointerCapture && timeline.setPointerCapture(e.pointerId);
         window.addEventListener('pointermove', onPointerMove, { passive: false, signal });
         window.addEventListener('pointerup', onPointerUp, { passive: true, signal });
+        window.addEventListener('pointercancel', onPointerUp, { passive: true, signal }); // the browser took the drag over
         e.preventDefault();
       }
       function onPointerMove(e) {
@@ -292,9 +309,10 @@ function initBunnyPlayer(scope) {
       function onPointerUp() {
         if (!dragging) return;
         dragging = false; player.setAttribute('data-timeline-drag', 'false'); rect = null; video.currentTime = targetTime;
-        if (wasPlaying) safePlay(video); else { updateProgressVisuals(); updateTimeTexts(); }
+        if (wasPlaying) safePlay(video, refused); else { updateProgressVisuals(); updateTimeTexts(); }
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
       }
       timeline.addEventListener('pointerdown', onPointerDown, { passive: false });
       if (handle) handle.addEventListener('pointerdown', onPointerDown, { passive: false });
@@ -351,7 +369,7 @@ function initBunnyPlayer(scope) {
               lastPauseBy = '';
               pendingPlay = true;
               setStatus('loading');
-              safePlay(video);
+              safePlay(video, refused);
             } else {
               // already playing; don't flash loading
               setStatus('playing');
@@ -387,9 +405,9 @@ function initBunnyPlayer(scope) {
   }
 
   // Helper: Safe programmatic play
-  function safePlay(video) {
+  function safePlay(video, refused) {
     var p = video.play();
-    if (p && typeof p.then === 'function') p.catch(function(){});
+    if (p && typeof p.then === 'function') p.catch(function(){ if (video.paused) refused(); });
   }
 
   // Helper: Ready status guard

@@ -48,6 +48,8 @@ caseStudy:
     - video:
         src: https://vz-c3a5e4d9-74d.b-cdn.net/df5a5c50-ca4b-4ca5-ac83-908b254516c5/playlist.m3u8
         poster: https://vz-c3a5e4d9-74d.b-cdn.net/df5a5c50-ca4b-4ca5-ac83-908b254516c5/thumbnail.jpg
+        title: De website van Frank van der Laan
+        uploaded: 2026-10-28T12:39:22Z # upload date at Bunny
     - ../../assets/images/case/frank-van-der-laan/lassen.jpg
 ---
 

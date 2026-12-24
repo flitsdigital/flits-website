@@ -8,10 +8,10 @@ import { leadFrom, mailtoFor } from '../lib/lead';
 export async function sendLead(form: HTMLFormElement, to: string): Promise<'sent' | 'mail-app'> {
   const data = new FormData(form);
   try {
-    const res = await fetch('/api/contact', { method: 'POST', body: data, headers: { accept: 'application/json' } });
+    const res = await fetch('/api/contact', { method: 'POST', body: data, headers: { accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
     if (res.ok) return 'sent';
   } catch {
-    // offline or blocked: fall through to the mail app
+    // offline, blocked or no answer in 20 s (the server gives n8n 10): fall through to the mail app
   }
   window.location.href = mailtoFor(leadFrom(data), to);
   return 'mail-app';

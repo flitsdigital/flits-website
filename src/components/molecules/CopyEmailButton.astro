@@ -26,6 +26,7 @@ const { email, class: className } = Astro.props;
     </svg>
   </span>
 </button>
+<span class="visually-hidden" role="status"></span>
 
 <script>
   function initCopyEmailClipboard() {
@@ -39,6 +40,9 @@ const { email, class: className } = Astro.props;
         navigator.clipboard.writeText(email).then(() => {
           button.setAttribute('data-copy-button', 'copied');
           button.setAttribute('aria-label', 'E-mailadres gekopieerd!');
+          button.nextElementSibling!.textContent = 'E-mailadres gekopieerd';
+        }, () => {
+          window.location.href = `mailto:${email}`; // no clipboard access: at least open a mail
         });
       }
     };

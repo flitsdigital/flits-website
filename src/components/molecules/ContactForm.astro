@@ -13,13 +13,13 @@ import { contact } from '../../data/site';
 <form class="contact-form contact-steps" data-contact-form data-email={contact.email} data-title-prefix="cf" aria-labelledby="cf-title-0" novalidate>
   <input type="hidden" name="source" value="contact" />
   <!-- Spam trap: people never see or fill it; /api/contact drops requests where it is filled -->
-  <label class="visually-hidden" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="visually-hidden" aria-hidden="true" inert>Website <input name="website" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label>
   <StepIndicator steps={['Start', '01', '02', '03']} class="contact-form__steps" />
   <div class="contact-form__body">
     <section class="contact-steps__step contact-form__start" data-step="0">
       <div class="contact-form__intro">
         <Heading as="h3" size="36" id="cf-title-0">Om te beginnen</Heading>
-        <p>We zijn benieuwd naar wie je bent. En hebben wat contactinformatie nodig</p>
+        <p>We zijn benieuwd naar wie je bent. En hebben wat contactinformatie nodig.</p>
       </div>
       <ContactFields idPrefix="cf" class="contact-form__fields" />
     </section>

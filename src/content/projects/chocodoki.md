@@ -47,6 +47,8 @@ caseStudy:
     video:
       src: https://vz-c3a5e4d9-74d.b-cdn.net/b1953260-4b69-4a9f-89c5-2086829b0b5f/playlist.m3u8
       poster: https://vz-c3a5e4d9-74d.b-cdn.net/b1953260-4b69-4a9f-89c5-2086829b0b5f/thumbnail.jpg
+      title: De webshop van Chocodoki
+      uploaded: 2026-10-27T11:16:34Z # upload date at Bunny
   stats:
     title: De configurator in cijfers
     lead: Shopify verkoopt producten, geen doos die je zelf vult. Normaal los je dat op met apps. Dan ben je al snel 40 tot 60 euro per maand kwijt, en heb je het niet zelf in beheer. Daarom schreven we de configurator zelf. Een kleine aanpassing of een nieuwe feature is nu zo gedaan.

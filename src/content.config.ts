@@ -9,8 +9,8 @@ import { trackId } from './lib/spotify-ids';
 // Single entry point for content. Pages and sections only use getCollection()/getEntry(),
 // so swapping a loader (e.g. to Sanity) later does not touch components.
 
-/** Bunny Stream: HLS playlist + thumbnail. */
-const video = z.object({ src: z.url(), poster: z.url() });
+/** Bunny Stream: HLS playlist + thumbnail. With a title and upload date the case page also lists it for Google (VideoObject). */
+const video = z.object({ src: z.url(), poster: z.url(), title: z.string().optional(), uploaded: z.coerce.date().optional() });
 
 /** Case studies: one Markdown file per project. Add a new .md file to publish a case. */
 const projects = defineCollection({

@@ -18,8 +18,9 @@ import close from '../../assets/images/contact/close.svg';
 <dialog class="contact-modal" data-theme="surface" data-contact-modal aria-labelledby="cm-title-0">
   <form class="contact-modal__card contact-steps" data-email={contact.email} data-title-prefix="cm" novalidate>
     <input type="hidden" name="source" value="modal" />
-    <!-- Spam trap: people never see or fill it; /api/contact drops requests where it is filled -->
-    <label class="visually-hidden" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <!-- Spam trap: people never see or fill it; /api/contact drops requests where it is filled.
+         inert: showModal() would focus it as the first field, and typing there lost the lead. It is still submitted. -->
+    <label class="visually-hidden" aria-hidden="true" inert>Website <input name="website" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" /></label>
     <StepIndicator steps={['Start', '01', '02', '03']} class="contact-modal__steps" />
     <button type="button" class="contact-modal__close" data-contact-modal-close aria-label="Sluiten">
       <img src={close.src} width={close.width} height={close.height} alt="" />
@@ -28,7 +29,7 @@ import close from '../../assets/images/contact/close.svg';
     <div class="contact-modal__body">
       <section class="contact-steps__step contact-steps__step--intro" data-step="0">
         <Bolt class="contact-steps__bolt" width={15.6375} height={21} aria-hidden="true" />
-        <Heading as="h2" size="36" id="cm-title-0">Nieuw project?<br />Wij denken graag<br />met je mee</Heading>
+        <Heading as="h2" size="36" id="cm-title-0">Nieuw project? <br />Wij denken graag <br />met je mee</Heading>
         <p class="contact-steps__lead">
           Vul je naam en e-mail in en druk op “Volgende”. Liever een “normaal” contactformulier?{' '}
           <a href="/contact" data-no-modal>Klik dan hier</a>

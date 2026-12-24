@@ -8,9 +8,9 @@
 
 <div data-cursor-marquee-status="" class="cursor-marquee" aria-hidden="true">
   <div class="cursor-marquee__card">
-    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span">Hello world</span>
-    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span">Hello world</span>
-    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span is--duplicate">Hello world</span>
+    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span"></span>
+    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span"></span>
+    <span data-cursor-marquee-text-target="" class="cursor-marquee__text-span is--duplicate"></span>
   </div>
 </div>
 
@@ -92,6 +92,9 @@
       },
       { passive: true },
     );
+
+    // A page change swaps what was hovered; the pill itself stays, so put it away
+    document.addEventListener('flits:navigate', pauseLater);
 
     setTimeout(() => {
       cursor.setAttribute('data-cursor-marquee-status', 'not-active');

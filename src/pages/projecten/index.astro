@@ -10,7 +10,7 @@ const projects = await getProjects();
 const caseSlugs = await getCaseSlugs();
 const schema = [
   breadcrumbs([{ name: 'Projecten', path: '/projecten' }]),
-  itemList(projects.filter((p) => caseSlugs.includes(p.id)).map((p) => ({ name: p.data.client, path: `/projecten/${p.id}` }))),
+  itemList('/projecten', projects.filter((p) => caseSlugs.includes(p.id)).map((p) => ({ name: p.data.client, path: `/projecten/${p.id}` }))),
 ];
 ---
 

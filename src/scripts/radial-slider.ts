@@ -82,7 +82,9 @@ export function initRadialSliders(scope: PageScope) {
       // Centre of the circle, relative to the track's middle, so CSS can rotate the whole fan along
       // its own arc (entry variant 12): below for arch (∩), above for valley (∪).
       if (Number.isFinite(radius)) track.style.setProperty('--radial-arc-origin', `${shape === 'arch' ? radius : -radius}px`);
-      while (items.length * step < wrap.clientWidth + 4 * step) {
+      // Enough for the screen in either orientation: the video players start after this, so clones made later have dead buttons
+      const widest = Math.max(wrap.clientWidth, screen.width, screen.height);
+      while (items.length * step < widest + 4 * step) {
         originals.forEach((el) => {
           const clone = el.cloneNode(true) as HTMLElement;
           clone.setAttribute('aria-hidden', 'true');

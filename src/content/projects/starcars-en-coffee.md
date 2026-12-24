@@ -21,6 +21,8 @@ caseStudy:
     - video:
         src: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/playlist.m3u8
         poster: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/thumbnail.jpg
+        title: Starcars en Coffee 2026
+        uploaded: 2026-11-10T12:41:46Z # upload date at Bunny
 ---
 
 Starcars en Coffee is een evenement voor liefhebbers van mooie auto's.
