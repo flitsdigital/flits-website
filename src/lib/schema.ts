@@ -5,7 +5,7 @@ import { OFFICE_HOURS } from './time.ts';
 import team from '../content/team.json' with { type: 'json' };
 
 type Node = Record<string, unknown>;
-const SITE = 'https://flitsdigital.nl';
+const SITE = 'https://www.flitsdigital.nl'; // same host as `site` in astro.config.mjs
 // Same form as the canonical: no trailing slash (trailingSlash: 'never' in astro.config.mjs)
 const abs = (path: string) => new URL(path, SITE).href;
 export const orgId = `${SITE}/#organization`;
@@ -109,14 +109,14 @@ export function service(o: { path: string; name: string; description?: string; t
 }
 
 /** A case study: the work, who it was for and what we did. */
-export function caseStudy(o: { path: string; headline: string; description: string; image: string; date: Date; client: string; services: string[]; website?: string }): Node {
+export function caseStudy(o: { path: string; headline: string; description: string; image: string; client: string; services: string[]; website?: string }): Node {
   return {
     '@type': 'Article',
     '@id': `${abs(o.path)}#article`,
     headline: o.headline,
     description: o.description,
     image: abs(o.image),
-    datePublished: o.date.toISOString().slice(0, 10),
+    // No datePublished: front-matter dates are the month (or year) of the work, not a publication day
     inLanguage: 'nl-NL',
     author: { '@id': orgId },
     publisher: { '@id': orgId },

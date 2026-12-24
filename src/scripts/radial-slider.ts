@@ -163,6 +163,15 @@ export function initRadialSliders(scope: PageScope) {
     };
     wrap.querySelector('[data-radial-slider-prev]')?.addEventListener('click', () => go(-1));
     wrap.querySelector('[data-radial-slider-next]')?.addEventListener('click', () => go(1));
+    // Without hand buttons: the slider itself takes focus and the arrow keys move it
+    if (!wrap.querySelector('[data-radial-slider-prev]')) {
+      wrap.tabIndex = 0;
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        go(e.key === 'ArrowLeft' ? -1 : 1);
+      });
+    }
     scope.add(() => stepping?.kill());
 
     layout();

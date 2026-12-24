@@ -3,7 +3,7 @@ title: Privacybeleid
 description: Welke gegevens Flits Digital verzamelt via de website en het contactformulier, waarom, en wat jouw rechten zijn.
 ---
 
-Laatst bijgewerkt: 28 oktober 2026
+Laatst bijgewerkt: 24 december 2026
 
 Bij Flits Digital hechten we veel waarde aan de bescherming van jouw persoonsgegevens. In dit privacybeleid leggen we uit welke gegevens we verzamelen, waarom we dat doen, hoe we ze gebruiken en welke rechten jij hebt.
 
@@ -31,11 +31,25 @@ Wij verwerken persoonsgegevens voor de volgende doelen:
 
 ## 4. Delen wij gegevens met derden?
 
-We delen jouw gegevens alleen met derden als dat nodig is voor onze dienstverlening, bijvoorbeeld met hostingpartijen of e-mailsoftware, of als we daartoe wettelijk verplicht zijn. Met deze partijen sluiten we verwerkersovereenkomsten waarin staat dat zij jouw gegevens alleen namens ons mogen gebruiken.
+We delen jouw gegevens alleen met derden als dat nodig is voor onze dienstverlening, of als we daartoe wettelijk verplicht zijn. Met deze partijen sluiten we verwerkersovereenkomsten waarin staat dat zij jouw gegevens alleen namens ons mogen gebruiken.
+
+Dit zijn de partijen die met de website te maken hebben:
+
+- **Vercel** host de website en telt bezoeken (zie Cookies).
+- **n8n** ontvangt wat je in het contactformulier invult en stuurt het door.
+- **Resend** verstuurt de e-mails: je aanvraag naar ons, en de bevestiging naar jou.
+- **Impact**, ons eigen klantensysteem, bewaart je aanvraag zodat we die kunnen opvolgen.
+- **Bunny.net** levert de video's op de website. Bunny is een Europees bedrijf.
+- **Open-Meteo** levert het weerbericht in de weerwidget. Je browser haalt dat zelf op, dus Open-Meteo ziet je IP-adres.
+- **Spotify** speelt de muziek in de muziekwidget af, maar pas als je zelf op afspelen drukt.
 
 ## 5. Cookies
 
-Deze website plaatst geen tracking- of marketingcookies. Daarom vragen we je ook niet om toestemming bij je eerste bezoek. Sommige onderdelen, zoals video's, worden ingeladen vanaf de servers van een externe dienst; die ziet daarbij je IP-adres.
+Deze website plaatst geen cookies. Daarom vragen we je ook niet om toestemming bij je eerste bezoek.
+
+Om te zien hoe de website gebruikt wordt, gebruiken we Vercel Web Analytics. Dat telt bezoeken zonder cookies en zonder je te herkennen bij een volgend bezoek. Er worden geen persoonsgegevens opgeslagen.
+
+Video's en het weerbericht worden ingeladen vanaf de servers van Bunny.net en Open-Meteo; die zien daarbij je IP-adres.
 
 ## 6. Hoe lang bewaren wij jouw gegevens?
 

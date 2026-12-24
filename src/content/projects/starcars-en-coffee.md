@@ -1,7 +1,7 @@
 ---
 client: Starcars en Coffee
 title: Voor het tweede jaar op rij de video van Starcars en Coffee
-date: 2026-01-01 # placeholder: datum van de editie 2026
+date: 2026-01-01 # only the year is shown (sort order and the year pill)
 tags: [Video, Drone]
 types: [Video]
 sector: Evenementen

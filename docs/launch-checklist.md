@@ -52,7 +52,7 @@ Stand van 2026-12-05. Wat er nog moet gebeuren voordat de nieuwe site Webflow ve
 
 ## Bij de overstap (Hostnet, Vercel en n8n)
 
-1. [ ] In Vercel (`flits-website`): `flitsdigital.nl` toevoegen als hoofddomein, en `www.flitsdigital.nl` als 301 daarheen.
+1. [ ] In Vercel (`flits-website`): `www.flitsdigital.nl` toevoegen als hoofddomein, en `flitsdigital.nl` als 301 daarheen (zoals nu bij Webflow).
 2. [ ] DNS bij Hostnet:
    - `A @ 76.76.21.21`
    - `CNAME www cname.vercel-dns.com`
@@ -60,7 +60,7 @@ Stand van 2026-12-05. Wat er nog moet gebeuren voordat de nieuwe site Webflow ve
 3. [ ] De Vercel-env vars voor Production aanpassen:
    - `PUBLIC_FEEDBACK` verwijderen.
    - `GITHUB_FEEDBACK_TOKEN` verwijderen.
-   - `SITE_URL=https://flitsdigital.nl` zetten.
+   - `SITE_URL=https://www.flitsdigital.nl` zetten.
    - `PSI_API_KEY` zetten (een gratis Google-sleutel).
    - Daarna opnieuw deployen.
 4. [ ] Vercel Web Analytics aanzetten in het dashboard.
@@ -68,7 +68,7 @@ Stand van 2026-12-05. Wat er nog moet gebeuren voordat de nieuwe site Webflow ve
 6. [ ] In n8n de error workflow `5hrXRsNks0QxDFUe` koppelen aan "Flits Digital — Contactformulier". Dat kan alleen in de UI; zet de workflow eerst open voor MCP.
 7. [ ] Search Console:
    - Het domein verifiëren.
-   - `https://flitsdigital.nl/sitemap-index.xml` indienen.
+   - `https://www.flitsdigital.nl/sitemap-index.xml` indienen.
    - Een paar oude URL's laten controleren (`/cases`, `/case/groenmaat`).
 8. [ ] Het websiteadres in het Google-bedrijfsprofiel nakijken.
 9. [ ] Pas na een week zonder problemen het Webflow-hostingabonnement opzeggen.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flitsdigital.nl/sitemap-index.xml
+Sitemap: https://www.flitsdigital.nl/sitemap-index.xml

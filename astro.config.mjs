@@ -10,8 +10,8 @@ const draftLegal = readdirSync('src/content/legal')
   .map((f) => `/${f.replace(/\.md$/, '')}`);
 
 export default defineConfig({
-  // Used for canonical and Open Graph URLs. shortcut: assumed from info@flitsdigital.nl; change if the live domain differs.
-  site: 'https://flitsdigital.nl',
+  // Used for canonical and Open Graph URLs. www is the main host (as on the Webflow site); flitsdigital.nl redirects to it.
+  site: 'https://www.flitsdigital.nl',
   // One URL per page, without a trailing slash (as on the old Webflow site); Vercel redirects /x/ to /x.
   trailingSlash: 'never',
   // Pages stay prerendered; only routes with `export const prerender = false` (src/pages/api) run on Vercel.
@@ -19,6 +19,8 @@ export default defineConfig({
   adapter: vercel({ maxDuration: 30, webAnalytics: { enabled: true } }),
   // All CSS in the HTML: five small stylesheets were render-blocking requests (~340ms on PageSpeed mobile)
   build: { inlineStylesheets: 'always' },
+  // Spotify covers are downloaded at build and served from our own domain (src/lib/spotify.ts)
+  image: { remotePatterns: [{ protocol: 'https', hostname: '**.spotifycdn.com' }, { protocol: 'https', hostname: '**.scdn.co' }] },
   // /sitemap-index.xml for Google; review pages and the 404 (noindex) stay out
   integrations: [
     sitemap({
