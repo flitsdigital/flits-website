@@ -15,11 +15,24 @@ let hlsLoading: Promise<void> | undefined;
 const BASIC = '[data-bunny-player-init]:not([data-bunny-player-advanced])';
 
 export function loadHls() {
+  // iPhone and newer Safari play the stream themselves (the players choose that too): save them the download
+  if ('ManagedMediaSource' in window && document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) return Promise.resolve();
   hlsLoading ??= import('hls.js').then(
     (m) => { window.Hls = m.default; },
     () => { hlsLoading = undefined; }, // without hls.js the player falls back to a plain src; the next page view tries again
   );
   return hlsLoading;
+}
+
+/** Runs `start` once, when one of the players comes near the screen: the player code is heavy and most videos sit far down the page. */
+export function whenNear(selector, scope, start) {
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    start();
+  }, { rootMargin: '1200px 0px' });
+  document.querySelectorAll(selector).forEach((player) => io.observe(player));
+  scope.add(() => io.disconnect());
 }
 
 /** hls.js gave up (it retries network errors itself): repair a decoding error once, otherwise let the player stop. */
@@ -58,9 +71,9 @@ export function initBunnyPlayers(scope: PageScope) {
       if (player._hls) { try { player._hls.destroy(); } catch (_) {} player._hls = null; }
     });
   });
-  loadHls().then(() => {
+  whenNear(BASIC, scope, () => loadHls().then(() => {
     if (!scope.signal.aborted) initBunnyPlayerBasic(scope);
-  });
+  }));
 }
 
 /**

@@ -65,7 +65,7 @@ const schema = [
       {
         blocks.map((b) => (
           <article class="services-list__block">
-            <Image class="services-list__photo" src={b.image} alt="" widths={[640, 1200]} sizes="(max-width: 767px) 100vw, 400px" />
+            <Image class="services-list__photo" src={b.image} alt="" widths={[640, 800, 1200]} sizes="(max-width: 767px) 100vw, 400px" />
             <div class="services-list__text">
               <Heading as="h2" size="24">{b.title}</Heading>
               <Text size="l">{b.lead}</Text>

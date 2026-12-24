@@ -58,5 +58,8 @@ const centred = [...items.slice(1), ...items.slice(0, 1)];
     .bts {
       padding-bottom: 6.125rem;
     }
+    .bts :global(.bts__slider) {
+      height: min(33rem, 114vw + 2rem); /* follows the narrower polaroid */
+    }
   }
 </style>

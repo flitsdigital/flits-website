@@ -392,6 +392,26 @@ const { src, poster } = Astro.props;
     height: 1.5em;
   }
 
+  /* Touch: the icons stay small, the area around them reacts too (44px) */
+  @media (pointer: coarse) {
+    .bunny-player__toggle-playpause,
+    .bunny-player__toggle-mute,
+    .bunny-player__toggle-fullscreen {
+      position: relative;
+    }
+    .bunny-player__toggle-playpause::before,
+    .bunny-player__toggle-mute::before,
+    .bunny-player__toggle-fullscreen::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2.5rem;
+      height: 2.75rem;
+      translate: -50% -50%;
+    }
+  }
+
   .bunny-player__text {
     white-space: nowrap;
     margin-bottom: 0;

@@ -225,7 +225,8 @@ const servicePage = (image: ImageFunction) => {
         heroMedia: z
           .discriminatedUnion('type', [
             z.object({ type: z.literal('videoFan'), videos: z.array(video).min(1), overlap: z.number().default(24) }),
-            z.object({ type: z.literal('photoPhone'), photo: image(), screen: image(), overlap: z.number().default(106) }),
+            z.object({ type: z.literal('photoPhone'), photo: image(), alt: z.string().default(''), screen: image().optional(), overlap: z.number().default(106) }),
+            z.object({ type: z.literal('photoFan'), photos: z.array(image()).min(1), overlap: z.number().default(106) }),
           ])
           .optional(),
         blocks: z.array(block),

@@ -17,7 +17,7 @@ const { image, name, role, tagSide = 'left', class: className } = Astro.props;
 
 <figure class:list={['team-card', `team-card--tag-${tagSide}`, className]}>
   <!-- alt="" — the figcaption already names the person -->
-  <Image src={image} alt="" width={1000} widths={[500, 1000]} sizes="492px" />
+  <Image src={image} alt="" width={1000} widths={[500, 750, 1000]} sizes="(max-width: 767px) calc(100vw - 2.5rem), 492px" />
   <span class="team-card__role"><Icon name="bolt" size={8} />{role}</span>
   <figcaption class="team-card__name">{name}</figcaption>
 </figure>

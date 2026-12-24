@@ -15,9 +15,12 @@ interface Props {
   width: number;
   /** In a hero: load with the page instead of lazily. */
   eager?: boolean;
+  /** Real width on screen, when the parent scales the phone down (default: `width`). */
+  sizes?: string;
 }
 
-const { screen, device = 'right', x, y, width, eager = false } = Astro.props;
+const { screen, device = 'right', x, y, width, eager = false, sizes = `${width}px` } = Astro.props;
+const widths = [400, width, width * 2].map(Math.round);
 const loading = eager ? 'eager' : 'lazy';
 // Screen box inside each device frame (% of the frame box: top, left, width, height), measured in Figma.
 const devices = {
@@ -33,8 +36,8 @@ if (screen.width / screen.height > 0.72 !== (device === 'right')) {
 
 <!-- Figma "iPhone-16" + "Mockup" layers: the screen image sits on top of the device frame -->
 <div class="phone" style={`--x:${x}px;--y:${y}px;--w:${width}px;--s-top:${box[0]};--s-left:${box[1]};--s-w:${box[2]};--s-h:${box[3]};aspect-ratio:${frame.width}/${frame.height}`}>
-  <Image class="phone__frame" src={frame} alt="" width={Math.round(width * 2)} loading={loading} />
-  <Image class="phone__screen" src={screen} alt="" width={Math.round(width * 2)} loading={loading} />
+  <Image class="phone__frame" src={frame} alt="" width={Math.round(width * 2)} widths={widths} sizes={sizes} loading={loading} />
+  <Image class="phone__screen" src={screen} alt="" width={Math.round(width * 2)} widths={widths} sizes={sizes} loading={loading} />
 </div>
 
 <style>

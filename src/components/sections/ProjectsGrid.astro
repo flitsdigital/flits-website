@@ -14,7 +14,7 @@ interface Props {
 const { title, ticker, projects } = Astro.props;
 ---
 
-<Panel as="section" width="full" class="projects">
+<Panel as="section" class="projects">
   <SectionHeader title={title} ticker={ticker}>
     <Fragment slot="actions">
       <Button variant="secondary" href="/projecten">Bekijk al onze projecten</Button>

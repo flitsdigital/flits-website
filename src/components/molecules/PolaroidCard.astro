@@ -19,7 +19,7 @@ const { image, year, caption, tilt = 0 } = Astro.props;
 <div class="polaroid" style={`--tilt:${tilt}deg`}>
   <figure class="polaroid__card">
     <div class="polaroid__media">
-      <Image src={image} alt="" width={684} />
+      <Image src={image} alt="" width={684} widths={[560, 684]} sizes="(max-width: 767px) 70vw, 342px" />
       <Pill variant="solid" class="polaroid__year">{year}</Pill>
     </div>
     <figcaption>{caption}</figcaption>
@@ -49,6 +49,18 @@ const { image, year, caption, tilt = 0 } = Astro.props;
     position: absolute;
     top: var(--space-10);
     left: var(--space-10);
+  }
+  /* Phone: narrower than the screen, so the tilted card and its caption stay in view */
+  @media (max-width: 767px) {
+    .polaroid__card {
+      width: min(24rem, 78vw);
+      padding: 14px 14px 18px;
+      gap: 14px;
+    }
+    .polaroid__media :global(img) {
+      height: auto;
+      aspect-ratio: 342 / 445;
+    }
   }
   figcaption {
     font: var(--text-body);

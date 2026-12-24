@@ -21,7 +21,7 @@ const { title, lead, image, review, alt = '' } = Astro.props;
 <section class="case-testimonial">
   <SectionHeader title={title} lead={lead} span={8} align="start" spaced={false} />
   <div class="case-testimonial__row">
-    <Image class="case-testimonial__img" src={image} alt={alt} widths={[600, 1200]} sizes="(min-width: 1440px) 600px, (min-width: 768px) 45vw, 100vw" />
+    <Image class="case-testimonial__img" src={image} alt={alt} widths={[600, 800, 1200]} sizes="(min-width: 1440px) 600px, (min-width: 768px) 45vw, 100vw" />
     <ReviewCard {...review.data} class="case-testimonial__review" />
   </div>
 </section>

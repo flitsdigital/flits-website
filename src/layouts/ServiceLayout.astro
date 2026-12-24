@@ -6,6 +6,7 @@ import Button from '../components/atoms/Button.astro';
 import Eyebrow from '../components/molecules/Eyebrow.astro';
 import PhoneMockup from '../components/molecules/PhoneMockup.astro';
 import HeroPage from '../components/sections/HeroPage.astro';
+import ImageFan from '../components/sections/ImageFan.astro';
 import VideoFan from '../components/sections/VideoFan.astro';
 import PhotoPhone from '../components/sections/PhotoPhone.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
@@ -50,7 +51,8 @@ const schema = [
 <PageLayout title={`${page.metaTitle ?? label} — Flits`} description={page.description} schema={schema}>
   <HeroPage size="m" breadcrumb={crumbs} title={page.title} intro={page.intro} mediaOverlap={media?.overlap}>
     {media?.type === 'videoFan' && <VideoFan slot="media" videos={media.videos} />}
-    {media?.type === 'photoPhone' && <PhotoPhone slot="media" photo={media.photo} screen={media.screen} />}
+    {media?.type === 'photoPhone' && <PhotoPhone slot="media" photo={media.photo} alt={media.alt} screen={media.screen} />}
+    {media?.type === 'photoFan' && <ImageFan slot="media" images={media.photos} />}
   </HeroPage>
   {
     page.blocks.map((block) => {

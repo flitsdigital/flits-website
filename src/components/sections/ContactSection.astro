@@ -67,7 +67,7 @@ const { title, lead } = Astro.props;
     }
   }
   /* Phone: the form is what matters, so it comes straight after the title and lead; clock and
-     weather follow (the clock across, the weather on 2 columns) */
+     weather follow side by side, the wide widget across under them */
   @media (max-width: 767px) {
     .contact {
       grid-template-columns: minmax(0, 1fr);
@@ -84,14 +84,15 @@ const { title, lead } = Astro.props;
     }
     .contact__side :global(.contact__wide) {
       order: 4; /* after the form and the clock/weather row, like the other widgets */
+      margin-top: calc(var(--grid-gap) - var(--space-32)); /* the widgets keep one gap among themselves */
     }
     .contact__widgets {
       order: 3;
       margin-top: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .contact__widgets > :global(.clock) {
-      grid-column: 1 / -1;
+    .contact__widgets > :global(.slot) {
+      min-width: 0;
     }
   }
 </style>

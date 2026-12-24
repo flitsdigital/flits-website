@@ -20,9 +20,9 @@ const ratios = ['616/786', '616/476', '616/496', '616/803'];
 const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios[i % 4] })).filter((_, i) => i % 2 === col));
 ---
 
-<!-- Figma 1:3202: 1380px white block, ticker + title, two staggered photo columns -->
+<!-- Figma 1:3202: white block, ticker + title, two staggered photo columns -->
 <section class="case-gallery">
-  <Panel width="wide">
+  <Panel>
     <div class="case-gallery__inner">
       <header class="case-gallery__header">
         <Ticker items={ticker} class="case-gallery__ticker" />
@@ -32,7 +32,7 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
         {
           columns.map((col) => (
             <div class="case-gallery__col">
-              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 100vw" style={`aspect-ratio:${img.ratio}`} />)}
+              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 800, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 100vw" style={`aspect-ratio:${img.ratio}`} />)}
             </div>
           ))
         }

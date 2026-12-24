@@ -11,18 +11,44 @@ page:
   description: Bedrijfsvideo, fotoshoot of aftermovie laten maken? Flits uit Emmen bedenkt, filmt, fotografeert en bewerkt alles zelf, voor web, socials en groot scherm.
   intro:
     - Foto’s en video’s voor je website, je socials of een groot scherm. Wij bedenken het concept, filmen, fotograferen en bewerken alles zelf.
+  heroMedia:
+    type: photoFan
+    photos: # our own photos; the first one starts in the centre
+      - ../../assets/images/fan/flits-1.jpg
+      - ../../assets/images/fan/dsc04433.jpg
+      - ../../assets/images/fan/dsc05578.jpg
+      - ../../assets/images/fan/dsc07672.jpg
+      - ../../assets/images/fan/dsc06232.jpg
+      - ../../assets/images/fan/dsc01939.jpg
+      - ../../assets/images/fan/dsc06057.jpg
+      - ../../assets/images/fan/dsc07053.jpg
+      - ../../assets/images/fan/dsc04060.jpg
   blocks:
     - type: features
       title: Wat we voor je maken
       lead: Een foto van een telefoon en een van een goede camera zie je meteen uit elkaar. Wij regelen alles, van het idee tot de bestanden in het juiste formaat.
       variant: services
       items:
-        - { icon: checklist-search, title: Concept en ideeën, text: 'We bedenken wat we filmen en hoe, zodat de beelden jouw verhaal vertellen.' }
-        - { icon: brush, title: Fotografie, text: 'Foto’s van je producten, je werk en je zaak, voor je website en socials.' }
-        - { icon: bolt, title: Videografie, text: 'Bedrijfsfilms, aftermovies en korte video’s, ook met een drone.' }
-        - { icon: quote, title: Nabewerking, text: 'Montage, kleurcorrectie en retouche doen we zelf.' }
-        - { icon: arrow-up-right, title: Levering op maat, text: 'Alles in hoge kwaliteit, in de formaten die je nodig hebt: socials, website of groot scherm.' }
-        - { icon: home, title: Bij jou op locatie, text: 'We komen naar je toe met camera, licht en een plan.' }
+        - { icon: lightbulb, title: Concept en ideeën, text: 'We bedenken wat we filmen en hoe, zodat de beelden jouw verhaal vertellen.' }
+        - { icon: camera, title: Fotografie, text: 'Foto’s van je producten, je werk en je zaak, voor je website en socials.' }
+        - { icon: video, title: Videografie, text: 'Bedrijfsfilms, aftermovies en korte video’s, ook met een drone.' }
+        - { icon: scissors, title: Nabewerking, text: 'Montage, kleurcorrectie en retouche doen we zelf.' }
+        - { icon: download, title: Levering op maat, text: 'Alles in hoge kwaliteit, in de formaten die je nodig hebt: socials, website of groot scherm.' }
+        - { icon: pin, title: Bij jou op locatie, text: 'We komen naar je toe met camera, licht en een plan.' }
+    - type: logoFan
+      proof: '{clients} bedrijven gingen je al voor!' # {clients} = clients in data/site.ts
+      cta: { label: Plan een opnamedag, href: '#contact' }
+    - type: behindTheScenes
+      title: Een kijkje achter de schermen
+    - type: split
+      eyebrow: Alles zelf gemaakt
+      title: Waarom foto en video van je eigen zaak?
+      body:
+        - Klanten willen zien met wie ze te maken krijgen. Een stockfoto laat dat niet zien, beelden uit je eigen zaak wel.
+        - Een opnamedag levert vaak meer op dan één video. Uit dezelfde dag halen we foto’s voor je website en korte video’s voor je socials.
+      actions:
+        - { label: Ik heb interesse!, href: '#contact' }
+      photo: { image: ../../assets/images/services/filmen-bij-sportwagens.jpg, alt: Een van ons filmt sportwagens op locatie }
     - type: projects
       title: Foto en video die wij maakten
       ticker: [Foto & video]

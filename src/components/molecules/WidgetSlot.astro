@@ -93,7 +93,12 @@ const live = templates.length > 0;
     width: var(--span-2);
   }
   .slot--wide {
-    width: 21rem; /* 336px */
+    width: min(100%, 21rem); /* 336px; less on a small phone */
+  }
+  @media (max-width: 767px) {
+    .slot--wide {
+      width: 100%; /* lines up with the form above it */
+    }
   }
   .slot.slot > :global(*) {
     width: 100%; /* beats each widget's own fixed width */

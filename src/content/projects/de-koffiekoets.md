@@ -37,7 +37,7 @@ caseStudy:
       - We filmden de koffiewagen, de koffie en Thijs zelf. Zo zie je meteen wie er met de koffie voor je klaarstaat.
     image: ../../assets/images/gallery/koffiekoets-4.jpg
   testimonial:
-    title: Wat zegt Thijs over onze samenwerking?
+    title: "Wat zegt Thijs over onze samen\u00ADwerking?" # soft hyphen: only breaks where the word doesn't fit (small phones)
     lead: We namen drie bedrijfsvideo’s op en namen Thijs in elke stap mee. Dit schreef hij er daarna over.
     image: ../../assets/images/gallery/koffiekoets-3.jpg
     review: de-koffiekoets

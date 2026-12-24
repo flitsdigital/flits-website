@@ -5,7 +5,7 @@
  * and it starts per page view from app.ts (Swup) with a cleanup: every document/window listener hangs on the
  * page scope's signal, observers disconnect, playback stops and hls is destroyed.
  */
-import { loadHls, onHlsFail, pauseOthers, labelPlayButtons } from './bunny-player';
+import { loadHls, whenNear, onHlsFail, pauseOthers, labelPlayButtons } from './bunny-player';
 import type { PageScope } from './page-scope';
 
 const SELECTOR = '[data-bunny-player-init][data-bunny-player-advanced]';
@@ -18,9 +18,9 @@ export function initBunnyPlayersAdvanced(scope: PageScope) {
       if (player._hls) { try { player._hls.destroy(); } catch (_) {} player._hls = null; }
     });
   });
-  loadHls().then(() => {
+  whenNear(SELECTOR, scope, () => loadHls().then(() => {
     if (!scope.signal.aborted) initBunnyPlayer(scope);
-  });
+  }));
 }
 
 function initBunnyPlayer(scope) {
