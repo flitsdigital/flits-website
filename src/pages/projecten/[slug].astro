@@ -33,7 +33,7 @@ const videoNodes = videos.flatMap((v, i) =>
 );
 const schema = [
   breadcrumbs([{ name: 'Projecten', path: '/projecten' }, { name: project.data.client, path }]),
-  caseStudy({ path, headline: cs.heroTitle, description, image: share.src, date: project.data.date, client: project.data.client, services: cs.intro.services, website: cs.website }),
+  caseStudy({ path, headline: cs.heroTitle, description, image: share.src, client: project.data.client, services: cs.intro.services, website: cs.website }),
   ...videoNodes,
 ];
 ---

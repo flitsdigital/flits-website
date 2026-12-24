@@ -50,7 +50,7 @@ export const clockAngles = ({ h, m, s }: { h: number; m: number; s: number }) =>
 /** Seconds from `prev` to `now` on a 0–59 dial (59 → 0 is 1; a 30 s pause is 30). */
 export const secondsSince = (prev: number, now: number) => (now - prev + 60) % 60;
 
-/** shortcut: office hours assumed ma–vr 9:00–17:00, change here if they differ (map widget and JSON-LD). */
+/** Office hours ma–vr 9:00–17:00 (confirmed 2026-12-24): the map widget and the JSON-LD read them here. */
 export const OFFICE_HOURS = { opens: 9, closes: 17 };
 
 /**

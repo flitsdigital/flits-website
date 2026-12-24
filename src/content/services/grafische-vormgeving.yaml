@@ -1,18 +1,25 @@
-# Grafische vormgeving: no Figma page yet. Inferred layout from the designed service pages
-# (hero, projects, way of working, FAQ, contact) with placeholder copy — replace when designed.
+# Grafische vormgeving: no Figma page yet. Layout from the designed service pages; copy from the old Webflow page /diensten/branding.
 order: 3
 label: Grafische vormgeving
 summary: Logo, huisstijl en drukwerk, ontworpen door de mensen die ook je website bouwen.
 page:
   breadcrumb: Grafische vormgeving
-  title: Grafische vormgeving
+  title: Logo & huisstijl laten maken
   metaTitle: Logo en huisstijl laten ontwerpen in Emmen
-  description: Logo, huisstijl en drukwerk die bij je bedrijf passen, ontworpen door Flits in Emmen.
+  description: Logo of huisstijl laten maken? Flits uit Emmen ontwerpt je logo, huisstijl, drukwerk en social posts, zodat je overal herkenbaar bent.
   intro:
-    - Een logo, huisstijl of drukwerk dat meteen laat zien wie je bent. Ontworpen door dezelfde mensen die je website en content maken.
+    - Of je nu net begint of al jaren bezig bent, wij ontwerpen een logo, huisstijl en drukwerk die laten zien wie je bent. Door dezelfde mensen die je website en content maken.
   blocks:
+    - type: features
+      title: Wat we voor je ontwerpen
+      lead: Je uitstraling bepaalt of klanten je onthouden en vertrouwen. Daarom ziet alles wat ze van je zien er hetzelfde uit, online en op papier.
+      variant: services
+      items:
+        - { icon: brush, title: Logo en huisstijl, text: 'Je logo, kleuren en lettertypes, vastgelegd zodat iedereen ze op dezelfde manier gebruikt.' }
+        - { icon: quote, title: Drukwerk, text: 'Visitekaartjes, flyers, posters, brochures en menukaarten die bij de rest van je merk passen.' }
+        - { icon: instagram, title: Digitale content, text: 'Social posts en advertenties in je eigen stijl, voor elk platform.' }
     - type: projects
-      title: Huisstijlen die wij maakten
+      title: Ontwerpen die wij maakten
       ticker: [Grafische vormgeving]
       projectType: Websites # no case is tagged as branding yet; the website cases show their own identity
     - type: steps

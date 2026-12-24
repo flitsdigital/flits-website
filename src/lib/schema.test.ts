@@ -11,12 +11,12 @@ test('business details come out in schema.org form', () => {
   );
   assert.equal(org.aggregateRating, undefined);
   assert.deepEqual([org.openingHoursSpecification.opens, org.openingHoursSpecification.closes], ['09:00', '17:00']);
-  assert.deepEqual(org.founder.map((f: any) => f['@id']), ['https://flitsdigital.nl/#joery', 'https://flitsdigital.nl/#jordi']);
+  assert.deepEqual(org.founder.map((f: any) => f['@id']), ['https://www.flitsdigital.nl/#joery', 'https://www.flitsdigital.nl/#jordi']);
 });
 
 test('breadcrumbs start at home with absolute urls', () => {
   const list = breadcrumbs([{ name: 'Projecten', path: '/projecten' }]) as any;
-  assert.deepEqual(list.itemListElement.map((i: any) => [i.position, i.item]), [[1, 'https://flitsdigital.nl/'], [2, 'https://flitsdigital.nl/projecten']]);
+  assert.deepEqual(list.itemListElement.map((i: any) => [i.position, i.item]), [[1, 'https://www.flitsdigital.nl/'], [2, 'https://www.flitsdigital.nl/projecten']]);
 });
 
 test('text can never close the script tag', () => {

@@ -1,16 +1,26 @@
-# Foto & video: no Figma page yet. Inferred layout from the designed service pages
-# (hero, projects, way of working, FAQ, contact) with placeholder copy — replace when designed.
+# Foto & video: no Figma page yet. Layout from the designed service pages; copy from the old Webflow page /diensten/foto-video.
 order: 4
 label: Foto & video
 summary: Bedrijfsvideo, fotoshoot of aftermovie, ook met drone.
 page:
   breadcrumb: Foto & video
-  title: Foto & video
+  title: Foto & video die je verhaal vertellen
   metaTitle: Bedrijfsvideo en fotografie in Emmen
-  description: Fotografie en video voor je website, social media en advertenties, gemaakt door Flits in Emmen.
+  description: Bedrijfsvideo, fotoshoot of aftermovie laten maken? Flits uit Emmen bedenkt, filmt, fotografeert en bewerkt alles zelf, voor web, socials en groot scherm.
   intro:
-    - Foto's en video's voor je website, socials en advertenties. Wij plannen de opnames, filmen en monteren.
+    - Foto’s en video’s voor je website, je socials of een groot scherm. Wij bedenken het concept, filmen, fotograferen en bewerken alles zelf.
   blocks:
+    - type: features
+      title: Wat we voor je maken
+      lead: Een foto van een telefoon en een van een goede camera zie je meteen uit elkaar. Wij regelen alles, van het idee tot de bestanden in het juiste formaat.
+      variant: services
+      items:
+        - { icon: checklist-search, title: Concept en ideeën, text: 'We bedenken wat we filmen en hoe, zodat de beelden jouw verhaal vertellen.' }
+        - { icon: brush, title: Fotografie, text: 'Foto’s van je team, je werk en je zaak, voor je website en socials.' }
+        - { icon: bolt, title: Videografie, text: 'Bedrijfsfilms, aftermovies en korte video’s, ook met een drone.' }
+        - { icon: quote, title: Nabewerking, text: 'Montage, kleurcorrectie en retouche doen we zelf.' }
+        - { icon: arrow-up-right, title: Levering op maat, text: 'Alles in hoge kwaliteit, in de formaten die je nodig hebt: socials, website of groot scherm.' }
+        - { icon: home, title: Bij jou op locatie, text: 'We komen naar je toe met camera, licht en een plan.' }
     - type: projects
       title: Foto en video die wij maakten
       ticker: [Foto & video]

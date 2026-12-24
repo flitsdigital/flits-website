@@ -1,7 +1,7 @@
 ---
 client: Starcars en Coffee
 title: De grootste Mercedes-meeting van Nederland in 36 seconden
-date: 2025-01-01 # placeholder: datum van de editie 2025
+date: 2025-01-01 # only the year is shown (sort order and the year pill)
 tags: [Video, Drone]
 types: [Video]
 sector: Evenementen
