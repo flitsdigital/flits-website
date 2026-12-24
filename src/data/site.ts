@@ -3,6 +3,7 @@
 export const nav = [
   { label: 'Over ons', href: '/over-ons' },
   { label: 'Projecten', href: '/projecten' },
+  { label: 'Diensten', href: '/diensten' },
 ];
 
 export const contact = {

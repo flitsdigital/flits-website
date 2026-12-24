@@ -1,5 +1,5 @@
 # Grafische vormgeving: no Figma page yet. Layout from the designed service pages; copy from the old Webflow page /diensten/branding.
-order: 3
+order: 4
 label: Grafische vormgeving
 summary: Logo, huisstijl en drukwerk, ontworpen door de mensen die ook je website bouwen.
 page:
@@ -27,7 +27,7 @@ page:
       lead: Van eerste schets tot bestanden die je overal kunt gebruiken, met een persoonlijke en duidelijke aanpak.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: Waar staat je bedrijf in de markt en hoe onderscheid je je? }
+        - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: Waar staat je bedrijf in de markt en hoe onderscheid je je? }
         - { image: ../../assets/steps/ontwerp.jpg, title: Ontwerp, text: We werken een paar richtingen uit en kiezen samen. }
     - type: faq
       title: Vragen die we vaak krijgen

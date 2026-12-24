@@ -41,15 +41,15 @@ const fan = [fan_lamborghini, fan_dsc04433, fan_still_0717, fan_gesprek, fan_con
 
 <PageLayout
   title="Flits — Marketingbureau in Emmen"
-  description="Flits maakt websites, webshops, social content en advertenties voor ondernemers in Drenthe. Je praat altijd met degene die het maakt."
+  description="Flits maakt websites, webshops en content voor social media, voor ondernemers in Drenthe. Je praat altijd met degene die het maakt."
 >
   <HeroHome
     eyebrow="Marketingbureau Emmen"
     avatars={founders}
     title="Wij maken"
     highlight="Impact"
-    rotatingWords={['Impact', 'Websites', 'Content', "Foto's", "Video's"]}
-    intro={['Websites, webshops, social content en advertenties voor ondernemers in Drenthe.']}
+    rotatingWords={['Impact', 'Websites', "Video's", 'Webshops', 'Content']}
+    intro={['Websites en social media voor ondernemers in Drenthe.', 'Jordi bouwt je site, Joery maakt je video’s.']}
   >
     <ImageFan slot="media" images={fan} />
   </HeroHome>
@@ -62,7 +62,12 @@ const fan = [fan_lamborghini, fan_dsc04433, fan_still_0717, fan_gesprek, fan_con
   />
   <ProjectsGrid title="Een verzameling aan projecten" ticker={serviceTicker} projects={featured(projects)} />
   <ReviewsCarousel title="Waarom klanten met ons samenwerken" reviews={reviews} />
-  <ServicesTeaser title="Waar kunnen we je mee helpen?" ticker={serviceTicker} services={services} />
+  <ServicesTeaser
+    title="Waar kunnen we je mee helpen?"
+    ticker={serviceTicker}
+    lead="Social media zorgt dat mensen je zien. Je website zorgt dat ze klant worden."
+    services={services}
+  />
   <TeamSection
     title="Wie zijn wij?"
     lead="Je praat altijd met degene die filmt, ontwerpt en bouwt. Zonder accountmanager of doorgeefluik ertussen. Sinds 2024 werken we vanuit Emmen voor ondernemers in heel Drenthe."

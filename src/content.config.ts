@@ -150,11 +150,13 @@ const team = defineCollection({
       role: z.string(),
       photo: image(),
       avatar: image(),
+      /** In his own words, next to the photo on /over-ons. Without it: name and role. */
+      story: z.object({ title: z.string(), text: z.array(z.string()).min(1) }).optional(),
     }),
 });
 
 /**
- * Services: one YAML file per service in src/content/services. Feeds the nav dropdown, footer,
+ * Services: one YAML file per service in src/content/services. Feeds
  * home teaser and the page /diensten/<file name>. The page is a hero plus an ordered list of
  * blocks; each block type maps to one section component (see pages/diensten/[slug].astro).
  */
@@ -180,6 +182,8 @@ const servicePage = (image: ImageFunction) => {
       z.object({ type: z.literal('behindTheScenes'), title: z.string() }),
       z.object({
         type: z.literal('split'),
+        /** Anchor, for a link straight to this block (the buttons on /diensten). */
+        id: z.string().optional(),
         title: z.string(),
         body: z.array(z.string()),
         /** Text next to the founders' avatars above the title… */
@@ -188,7 +192,9 @@ const servicePage = (image: ImageFunction) => {
         badge: z.object({ image: image(), alt: z.string() }).optional(),
         actions: z.array(action).default([]),
         mediaSide: z.enum(['right', 'left']).default('right'),
-        phones: z.array(phone).min(1),
+        /** In the media block: phones on the dark background, or one photo filling it. */
+        phones: z.array(phone).default([]),
+        photo: z.object({ image: image(), alt: z.string() }).optional(),
       }),
       z.object({
         type: z.literal('steps'),
@@ -235,8 +241,9 @@ const services = defineCollection({
       /** One line under the label on /diensten. */
       summary: z.string(),
       teaserLabel: z.string().optional(),
+      /** The photo of its block, on /diensten and in the home teaser. */
       teaserImage: image().optional(),
-      /** Position in the home teaser (left → right); omit to leave it out. */
+      /** Main services only: position of the block on home and /diensten (left → right). */
       teaserOrder: z.number().optional(),
       page: servicePage(image),
     }),

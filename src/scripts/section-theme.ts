@@ -1,9 +1,12 @@
 import type { PageScope } from './page-scope';
+import { mobileNav } from './media';
+import { updateNavContrast, type Theme } from './nav-contrast';
 
 /**
  * Osmo "Check Section Theme on Scroll", unchanged except: typed, started per page view from app.ts
  * (Swup: new sections every page) with a cleanup, and a fallback: where no [data-theme-section]
  * is under the nav, the theme is "light" (the page background), so only dark sections need marking.
+ * On top of that every part of the menu looks at the photo or block right under it (nav-contrast.ts).
  */
 export function initCheckSectionThemeScroll(scope: PageScope) {
   let ticking = false;
@@ -15,6 +18,7 @@ export function initCheckSectionThemeScroll(scope: PageScope) {
 
   const themeSections = document.querySelectorAll('[data-theme-section]');
   const themeNavElements = document.querySelectorAll('[data-theme-nav]');
+  const navParts = document.querySelectorAll<HTMLElement>('[data-nav-part]');
 
   function updateElements(elements: NodeListOf<Element>, attribute: string, value: string) {
     elements.forEach((el) => {
@@ -48,6 +52,9 @@ export function initCheckSectionThemeScroll(scope: PageScope) {
       currentTheme = 'light';
     }
 
+    // Phones and tablets: the bar has its own dark background
+    if (!mobileNav().matches) updateNavContrast(navParts, currentTheme as Theme);
+
     ticking = false;
   }
 
@@ -59,6 +66,7 @@ export function initCheckSectionThemeScroll(scope: PageScope) {
   };
   window.addEventListener('scroll', onChange, { passive: true, signal: scope.signal });
   window.addEventListener('resize', onChange, { signal: scope.signal });
+  document.addEventListener('load', onChange, { capture: true, signal: scope.signal }); // a photo that arrives under the menu
 
   checkThemeSection();
 }

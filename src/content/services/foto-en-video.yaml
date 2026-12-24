@@ -1,7 +1,9 @@
 # Foto & video: no Figma page yet. Layout from the designed service pages; copy from the old Webflow page /diensten/foto-video.
-order: 4
+order: 1
 label: Foto & video
 summary: Bedrijfsvideo, fotoshoot of aftermovie, ook met drone.
+teaserImage: ../../assets/images/services/filmen-bij-sportwagens.jpg
+teaserOrder: 1
 page:
   breadcrumb: Foto & video
   title: Foto & video die je verhaal vertellen
@@ -16,7 +18,7 @@ page:
       variant: services
       items:
         - { icon: checklist-search, title: Concept en ideeën, text: 'We bedenken wat we filmen en hoe, zodat de beelden jouw verhaal vertellen.' }
-        - { icon: brush, title: Fotografie, text: 'Foto’s van je team, je werk en je zaak, voor je website en socials.' }
+        - { icon: brush, title: Fotografie, text: 'Foto’s van je producten, je werk en je zaak, voor je website en socials.' }
         - { icon: bolt, title: Videografie, text: 'Bedrijfsfilms, aftermovies en korte video’s, ook met een drone.' }
         - { icon: quote, title: Nabewerking, text: 'Montage, kleurcorrectie en retouche doen we zelf.' }
         - { icon: arrow-up-right, title: Levering op maat, text: 'Alles in hoge kwaliteit, in de formaten die je nodig hebt: socials, website of groot scherm.' }
@@ -25,6 +27,27 @@ page:
       title: Foto en video die wij maakten
       ticker: [Foto & video]
       projectType: Video
+    - type: split
+      id: foto
+      title: Foto’s van je producten, je werk en je zaak
+      body:
+        - Geen stockfoto’s, maar je eigen spullen en je eigen zaak. We komen bij je langs en fotograferen wat jij maakt of verkoopt.
+        - Je gebruikt de foto’s op je website, in je webshop en op je socials.
+      actions:
+        - { label: Ik wil foto’s, href: '#contact' }
+        - { label: Bekijk Kaasloods28, href: '/projecten/kaasloods28', variant: secondary }
+      photo: { image: ../../assets/images/case/kaasloods28/foto-DSC01593.jpg, alt: Bierpakket van Othmar op een tafel in de winkel van Kaasloods28 }
+    - type: split
+      id: video
+      title: Video’s van je bedrijf of evenement
+      body:
+        - Een bedrijfsvideo, een aftermovie of korte video’s. Wij bedenken wat we filmen, komen langs en monteren alles zelf.
+        - Filmen kan ook met een drone. Bij Starcars en Coffee zie je zo in één keer het hele terrein vol Mercedessen.
+      actions:
+        - { label: Ik wil een video, href: '#contact' }
+        - { label: Bekijk Starcars en Coffee, href: '/projecten/starcars-en-coffee-2025', variant: secondary }
+      mediaSide: left
+      photo: { image: ../../assets/images/case/starcars-2025/luchtfoto.jpg, alt: Dronebeeld van een weiland vol geparkeerde Mercedessen en bezoekers }
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van idee tot montage, met een persoonlijke en duidelijke aanpak.

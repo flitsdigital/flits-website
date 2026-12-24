@@ -1,19 +1,48 @@
 ---
-import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
 import HeroPage from '../../components/sections/HeroPage.astro';
 import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import Heading from '../../components/atoms/Heading.astro';
+import Icon from '../../components/atoms/Icon.astro';
 import Text from '../../components/atoms/Text.astro';
-import ArrowTile from '../../components/atoms/ArrowTile.astro';
+import Button from '../../components/atoms/Button.astro';
+import OtherProjectNote from '../../components/molecules/OtherProjectNote.astro';
 import { serviceTicker } from '../../data/site';
 import { featured } from '../../lib/projects';
 import { breadcrumbs, itemList } from '../../lib/schema';
-import { getServices, getProjects, serviceHref } from '../../lib/content';
+import { getServices, getTeaserServices, getProjects, serviceHref } from '../../lib/content';
 
-// Diensten overview: no Figma page. The page hero, one card per service, the landing pages and the latest projects.
+// Diensten overview: no Figma page. Three blocks, one per main service (the same three as on home), each with
+// what it includes and two buttons, to a page or to its own part of one. Everything else is one line under them, then the latest projects.
 const services = await getServices();
-const landings = (await getCollection('landings')).sort((a, b) => a.id.localeCompare(b.id));
+const about: Record<string, { lead: string; includes: string[]; pages: { label: string; href: string }[] }> = {
+  'social-media': {
+    lead: 'Steeds nieuwe video’s en posts. Wij bedenken, maken en plaatsen ze.',
+    includes: ['Korte video’s, van idee tot montage', 'Posts met foto’s of ontwerp', 'Plaatsen en beheren', 'Advertenties'],
+    pages: [
+      { label: 'Beheer', href: serviceHref('social-media') },
+      { label: 'Advertenties', href: `${serviceHref('social-media')}#advertenties` },
+    ],
+  },
+  'foto-en-video': {
+    lead: 'Eén keer goed vastgelegd: een bedrijfsvideo, fotoshoot of aftermovie.',
+    includes: ['Bedrijfsvideo’s en -foto’s', 'Evenementen', 'Productfoto’s', 'Automotive', 'Dronebeelden'],
+    pages: [
+      { label: 'Foto', href: `${serviceHref('foto-en-video')}#foto` },
+      { label: 'Video', href: `${serviceHref('foto-en-video')}#video` },
+    ],
+  },
+  'website-laten-maken': {
+    lead: 'Een site of webshop die past bij wat je doet, en die je zelf kunt aanpassen.',
+    includes: ['Ontwerp op maat', 'Vindbaar in Google', 'Hosting en onderhoud', 'Slimme automatiseringen'],
+    pages: [
+      { label: 'Websites', href: serviceHref('website-laten-maken') },
+      { label: 'Webshops', href: '/webshop-laten-maken' },
+    ],
+  },
+};
+const blocks = (await getTeaserServices()).map((s) => ({ title: s.data.teaserLabel ?? s.data.label, image: s.data.teaserImage!, ...about[s.id] }));
 const schema = [
   breadcrumbs([{ name: 'Diensten', path: '/diensten' }]),
   itemList('/diensten', services.map((s) => ({ name: s.data.label, path: serviceHref(s.id) }))),
@@ -23,31 +52,35 @@ const schema = [
 <PageLayout
   pageType="CollectionPage"
   schema={schema}
-  title="Diensten: websites, social media, video en huisstijl — Flits"
-  description="Wat Flits uit Emmen voor je maakt: websites en webshops, social media, foto en video, en logo en huisstijl. Je werkt altijd met Joery of Jordi."
+  title="Diensten: social media, video, websites en webshops — Flits"
+  description="Wat Flits uit Emmen voor je maakt: social media, foto en video, websites en webshops. Je werkt altijd met Joery of Jordi."
 >
   <HeroPage
     breadcrumb={[{ label: 'Diensten' }]}
     title="Onze diensten"
-    intro={['Website, social media, video of huisstijl: je werkt altijd met de twee mensen die het ook maken.']}
+    intro={['Social media zorgt dat mensen je zien. Je website zorgt dat ze klant worden.']}
   />
   <section class="services-list">
-    <ul role="list">
+    <div class="services-list__blocks">
       {
-        services.map((s) => (
-          <li>
-            <a class="services-list__card" href={serviceHref(s.id)}>
-              <Heading as="h2" size="36">{s.data.label}</Heading>
-              <Text size="desc">{s.data.summary}</Text>
-              <ArrowTile class="services-list__arrow" />
-            </a>
-          </li>
+        blocks.map((b) => (
+          <article class="services-list__block">
+            <Image class="services-list__photo" src={b.image} alt="" widths={[640, 1200]} sizes="(max-width: 767px) 100vw, 400px" />
+            <div class="services-list__text">
+              <Heading as="h2" size="24">{b.title}</Heading>
+              <Text size="l">{b.lead}</Text>
+              <ul class="services-list__includes" role="list">
+                {b.includes.map((item) => <li><Icon name="bolt" size={10} />{item}</li>)}
+              </ul>
+            </div>
+            <div class="services-list__pages">
+              {b.pages.map((p) => <Button href={p.href} icon="arrow-up-right" iconPosition="end">{p.label}</Button>)}
+            </div>
+          </article>
         ))
       }
-    </ul>
-    <p class="services-list__more">
-      Ook: {landings.map((l, i) => <>{i > 0 && ' · '}<a href={`/${l.id}`} data-underline-link="alt">{l.data.label}</a></>)}
-    </p>
+    </div>
+    <OtherProjectNote class="services-list__note" />
   </section>
   <ProjectsGrid title="Een verzameling aan projecten" ticker={serviceTicker} projects={featured(await getProjects())} />
 </PageLayout>
@@ -58,47 +91,84 @@ const schema = [
     margin-inline: auto;
     padding-block: var(--section-space-m) var(--section-space-l);
   }
-  .services-list ul {
+  .services-list__blocks {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--grid-gap);
   }
-  .services-list__card {
-    position: relative;
-    display: grid;
-    align-content: end;
-    gap: var(--space-8);
-    min-height: 15rem;
-    height: 100%;
-    padding: var(--space-24);
-    padding-right: 4rem; /* room for the arrow */
+  .services-list__block {
+    display: flex; /* equally tall blocks, the links at the bottom */
+    flex-direction: column;
     border-radius: var(--radius-md);
+    overflow: hidden;
     background: var(--color-light-0);
     color: var(--color-dark-900);
-    transition: scale var(--duration-xs) var(--ease-out);
   }
-  .services-list__card:active {
-    scale: 0.98;
+  .services-list :global(.services-list__photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
   }
-  .services-list :global(.services-list__arrow) {
-    position: absolute;
-    top: var(--space-24);
-    right: var(--space-24);
+  .services-list__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-8);
+    padding: var(--space-28) var(--space-24) var(--space-24);
   }
-  .services-list__more {
-    margin-top: var(--space-24);
+  .services-list__includes {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
     font: var(--text-body);
-    color: var(--color-text-muted);
   }
-  .services-list__more a {
-    color: var(--color-text);
+  .services-list__includes li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-10);
   }
-  @media (max-width: 767px) {
-    .services-list ul {
+  .services-list__includes :global(.icon) {
+    flex-shrink: 0;
+  }
+  .services-list__pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* side by side, or stacked when a block gets narrow */
+    gap: var(--space-8);
+    margin-top: auto; /* the buttons sit on one line across the blocks */
+    padding: 0 var(--space-24) var(--space-24);
+  }
+  /* Bigger than a normal button: with one word in it, that reads as a label */
+  .services-list__pages :global(.btn) {
+    justify-content: space-between;
+    min-height: 3rem;
+    padding-inline: var(--space-16);
+    font: var(--text-body);
+  }
+  .services-list :global(.services-list__note) {
+    width: 100%;
+    margin-top: var(--space-36);
+  }
+  /* Tablet: stacked, the photo beside the text and links */
+  @media (max-width: 991px) {
+    .services-list__blocks {
       grid-template-columns: minmax(0, 1fr);
     }
-    .services-list__card {
-      min-height: 0;
+    .services-list__block {
+      display: grid;
+      grid-template: auto 1fr / 2fr 3fr;
+    }
+    .services-list :global(.services-list__photo) {
+      grid-row: 1 / -1;
+      height: 100%;
+    }
+  }
+  @media (max-width: 767px) {
+    .services-list__block {
+      display: flex;
+    }
+    .services-list :global(.services-list__photo) {
+      height: auto;
     }
   }
 </style>

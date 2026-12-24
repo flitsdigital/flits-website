@@ -17,8 +17,9 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
 
 <!-- Figma 1:1738 + 1:1770: team photo under a 50% dark-800 veil, bolts, title at the bottom -->
 <section class="hero-photo" data-theme="dark" data-theme-section="dark">
-  <PhotoBackdrop image={image} veil="brand" bleed />
-  <BgShapes />
+  <PhotoBackdrop image={image} veil="brand" />
+  <!-- right bolt 34px further out than Figma: its tip stays clear of the face -->
+  <BgShapes rightX={300} />
   <div class="hero-photo__title">
     <Bolt class="hero-photo__bolt" width={44} height={59} aria-hidden="true" />
     <Heading as="h1" size="116">{title}</Heading>
@@ -37,17 +38,38 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
   .hero-photo :global(.photo-backdrop img) {
     object-position: 50% 0;
   }
+  /* Phones: a photo as tall as the hero would crop both faces off the sides. So it's sized to the
+     width (both faces fit), starts under the menu and fades into the section colour. */
+  @media (max-width: 767px) {
+    .hero-photo :global(.photo-backdrop img) {
+      position: absolute;
+      top: 2.5rem;
+      left: 0;
+      height: min(100%, 123vw);
+      mask-image: linear-gradient(transparent, #000 12%, #000 65%, transparent);
+    }
+  }
   .hero-photo__title {
     position: absolute;
-    top: 29.5rem; /* bolt at 472px */
+    --title-bottom: 47.75rem; /* Figma: bolt at 472px, two lines under it */
+    top: 0;
     left: 50%;
     translate: -50% 0;
     display: grid;
+    align-content: end;
+    /* On a low screen the title moves up to the ProgressiveBlur: only its bottom edge is in the first, light band,
+       but never so far that it covers the faces (they end at 25vw; two lines are 13rem) */
+    height: min(var(--title-bottom), max(100svh - 5.75rem, 25vw + 13rem));
     justify-items: center;
     gap: 30px;
     width: var(--span-6); /* still wraps after "ZIJN" */
     text-align: center;
     color: var(--color-light-100);
+  }
+  @media (max-width: 991px) {
+    .hero-photo__title {
+      --title-bottom: 41.25rem; /* smaller title: the bolt stays at about 472px */
+    }
   }
   .hero-photo__bolt {
     color: var(--color-brand-500);

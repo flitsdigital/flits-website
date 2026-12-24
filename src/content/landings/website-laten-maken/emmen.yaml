@@ -9,7 +9,7 @@ page:
     - Wij zitten zelf in Emmen. Je website wordt ontworpen en gebouwd door de twee mensen met wie je aan tafel zit.
   heroMedia:
     type: photoPhone
-    photo: ../../../assets/website/photo.jpg
+    photo: ../../../assets/website/aan-tafel-met-klant.jpg
     screen: ../../../assets/website/screen-1.png
   blocks:
     - type: split

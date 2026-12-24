@@ -2,20 +2,22 @@
 import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '../molecules/SectionHeader.astro';
 import ServiceCard from '../molecules/ServiceCard.astro';
+import OtherProjectNote from '../molecules/OtherProjectNote.astro';
 import { serviceHref } from '../../lib/content';
 
 interface Props {
   title: string;
   ticker?: string[];
+  lead?: string;
   /** Services that have a teaser image (see getTeaserServices). */
   services: CollectionEntry<'services'>[];
 }
 
-const { title, ticker, services } = Astro.props;
+const { title, ticker, lead, services } = Astro.props;
 ---
 
 <section class="services">
-  <SectionHeader title={title} ticker={ticker} span={8} gap={28} />
+  <SectionHeader title={title} ticker={ticker} lead={lead} span={8} gap={28} />
   <div class="services__grid">
     {
       services.map((s) => (
@@ -23,6 +25,7 @@ const { title, ticker, services } = Astro.props;
       ))
     }
   </div>
+  <OtherProjectNote class="services__note" />
 </section>
 
 <style>
@@ -31,16 +34,18 @@ const { title, ticker, services } = Astro.props;
   }
   .services__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap); /* two cards of 6 columns */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap); /* three cards of 4 columns */
     width: var(--grid-width);
     margin-inline: auto; /* not tucked into the header's padding: the boxes would overlap */
   }
+  .services :global(.services__note) {
+    margin-top: var(--space-28);
+  }
 
-  @media (max-width: 767px) {
+  @media (max-width: 991px) {
     .services__grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--grid-gap);
     }
   }
 </style>

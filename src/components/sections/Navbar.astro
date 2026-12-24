@@ -3,7 +3,6 @@ import Logo from '../atoms/Logo.astro';
 import Button from '../atoms/Button.astro';
 import { nav, contact } from '../../data/site';
 import Icon from '../atoms/Icon.astro';
-import { getServices, serviceHref } from '../../lib/content';
 
 interface Props {
   /** Centred "back" link in the bar (case pages: "Terug naar projecten", Figma 1:3153). */
@@ -11,12 +10,11 @@ interface Props {
 }
 
 const { backLink } = Astro.props;
-const services = await getServices();
 ---
 
 <!-- Structure + data-attributes from the Osmo responsive navigation (Webflow export);
-     visuals from Figma (frames 1:1334, 6:852). Desktop ≥992px: inline bar with hover dropdown.
-     Below: hamburger, collapsible panel and accordion dropdown. -->
+     visuals from Figma (frames 1:1334, 6:852). Desktop ≥992px: inline bar.
+     Below: hamburger and collapsible panel. -->
 <header class="nav" data-nav-status="not-active">
   <button type="button" class="nav__dark-overlay" data-nav-control="close" aria-hidden="true" tabindex="-1"></button>
   <nav class="nav__main" aria-label="Hoofdmenu">
@@ -26,7 +24,7 @@ const services = await getServices();
         <div id="nav-back" class="nav__back-slot">
           {
             backLink && (
-              <a class="nav__back" href={backLink.href}>
+              <a class="nav__back" href={backLink.href} data-nav-part="">
                 <Icon name="chevron-small" size={9} class="nav__back-icon" />
                 {backLink.label}
               </a>
@@ -34,7 +32,7 @@ const services = await getServices();
           }
         </div>
         <div class="nav__start">
-          <a href="/" class="nav__logo" aria-label="Flits — home">
+          <a href="/" class="nav__logo" data-nav-part="" data-nav-group="menu" aria-label="Flits — home">
             <!-- The bolt from logo.svg as a separate, blurred layer, so the bolt itself stays sharp; class logo = it flickers along -->
             <svg class="logo nav__bolt-shadow" width="80" height="21" viewBox="0 0 80 21" aria-hidden="true"><path d="M45.1531 8.02384C45.1531 8.02384 42.5539 13.5039 40.9241 21H35.4868L36.9199 12.9897H29.5156C29.5156 12.9897 32.1008 7.50967 33.7446 0H39.1819L37.7489 8.02384H45.1531Z" /></svg>
             <Logo />
@@ -57,29 +55,10 @@ const services = await getServices();
         <div class="nav__end">
           <div class="nav__end-inner">
             <ul class="nav__list" id="nav-list" data-nav-list role="list">
-              {nav.map((item) => <li class="nav__item"><a class="nav__link" href={item.href}>{item.label}</a></li>)}
-              <li class="nav__item" data-nav-sub-status="not-active">
-                <button
-                  type="button"
-                  class="nav__link"
-                  data-nav-sub-control="toggle"
-                  aria-controls="nav-dropdown-diensten"
-                  aria-expanded="false"
-                >
-                  <span>Diensten</span>
-                  <span class="nav__link-chevron" aria-hidden="true">+</span>
-                </button>
-                <div class="nav__dropdown">
-                  <div class="nav__dropdown-inner">
-                    <ul class="nav__dropdown-list" id="nav-dropdown-diensten" role="list">
-                      {services.map((s) => <li><a class="nav__dropdown-link" href={serviceHref(s.id)}>{s.data.label}</a></li>)}
-                    </ul>
-                  </div>
-                </div>
-              </li>
+              {nav.map((item) => <li class="nav__item"><a class="nav__link" href={item.href} data-nav-part="" data-nav-group="menu">{item.label}</a></li>)}
             </ul>
             <div class="nav__btn-wrap">
-              <Button variant="outline" icon="whatsapp" href={contact.whatsapp}>Stuur een appje</Button>
+              <Button variant="outline" icon="whatsapp" href={contact.whatsapp} data-nav-part="">Stuur een appje</Button>
               <Button href="/contact">Start een project</Button>
             </div>
           </div>
@@ -107,39 +86,6 @@ const services = await getServices();
     toggle.addEventListener('click', () => setNav(header.dataset.navStatus !== 'active'));
     header.querySelectorAll('[data-nav-control="close"]').forEach((el) => el.addEventListener('click', () => setNav(false)));
 
-    // Sub-dropdowns: hover opens on desktop (mouse); click/tap/Enter toggles; Escape closes.
-    header.querySelectorAll<HTMLElement>('[data-nav-sub-status]').forEach((item) => {
-      const control = item.querySelector<HTMLButtonElement>('[data-nav-sub-control="toggle"]')!;
-      const setSub = (open: boolean) => {
-        item.dataset.navSubStatus = open ? 'active' : 'not-active';
-        control.setAttribute('aria-expanded', String(open));
-      };
-      item.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && !mobile.matches && setSub(true));
-      item.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !mobile.matches && setSub(false));
-      let pointer = '';
-      control.addEventListener('pointerdown', (e) => (pointer = e.pointerType));
-      control.addEventListener('click', (e) => {
-        // On desktop a mouse click lands on a menu that hover already opened (detail 0 = keyboard).
-        // The type comes from pointerdown: not every Safari puts it on the click.
-        if (!mobile.matches && e.detail && pointer === 'mouse') return;
-        setSub(item.dataset.navSubStatus !== 'active');
-      });
-      item.addEventListener('focusout', (e) => {
-        if (!mobile.matches && !item.contains(e.relatedTarget as Node)) setSub(false);
-      });
-      // iPad: a tap elsewhere moves no focus, so focusout alone leaves it open
-      document.addEventListener('pointerdown', (e) => !mobile.matches && !item.contains(e.target as Node) && setSub(false));
-      item.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && item.dataset.navSubStatus === 'active') {
-          e.stopPropagation();
-          setSub(false);
-          control.focus();
-        }
-      });
-      // An accordion opened on mobile must not stay open as a desktop dropdown (and vice versa)
-      mobile.addEventListener('change', () => setSub(false));
-    });
-
     header.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && header.dataset.navStatus === 'active') {
         setNav(false);
@@ -148,14 +94,8 @@ const services = await getServices();
     });
     // Crossing the breakpoint closes the panel so desktop never shows a stale state.
     mobile.addEventListener('change', () => setNav(false));
-    // Page transition (src/scripts/app.ts): close the mobile panel and any dropdown.
-    document.addEventListener('flits:navigate', () => {
-      setNav(false);
-      header.querySelectorAll<HTMLElement>('[data-nav-sub-status]').forEach((item) => {
-        item.dataset.navSubStatus = 'not-active';
-        item.querySelector('[data-nav-sub-control]')?.setAttribute('aria-expanded', 'false');
-      });
-    });
+    // Page transition (src/scripts/app.ts): close the mobile panel.
+    document.addEventListener('flits:navigate', () => setNav(false));
   }
 </script>
 
@@ -188,16 +128,37 @@ const services = await getServices();
     transition: color var(--duration-m) var(--ease-out);
   }
   /* Desktop: the bar stays see-through and takes the theme of the section under it (data-theme-nav,
-     set by scripts/section-theme.ts). Phones keep the dark bar, which is also the menu's background. */
+     set by scripts/section-theme.ts); its parts follow the photo or block right under them (data-nav-part). Phones keep the dark bar, which is also the menu's background. */
   @media (min-width: 992px) {
-    .nav__bar[data-theme-nav='light'] {
+    .nav__bar[data-theme-nav='light'],
+    .nav__bar :global([data-nav-part='light']) {
       --color-bg: var(--color-light-100); /* the outline button's hover label colour */
       --color-text: var(--color-dark-900);
       --color-border: var(--color-border-subtle);
       --color-focus: var(--color-dark-800-60);
     }
+    .nav__bar :global([data-nav-part='dark']) {
+      --color-bg: var(--color-dark-900);
+      --color-text: var(--color-light-0);
+      --color-border: var(--color-border-on-dark);
+      --color-focus: var(--color-accent);
+    }
+    .nav__logo,
+    .nav__back,
+    .nav__item > .nav__link {
+      color: var(--color-text);
+      transition: color var(--duration-m) var(--ease-out), opacity var(--duration-xs) var(--ease-out);
+    }
+    /* On a photo the text needs its full strength */
+    .nav__link[data-nav-photo],
+    .nav__bar :global(.btn[data-nav-photo] .btn__label) {
+      opacity: 1;
+    }
+    .nav__bar :global([data-nav-photo][data-nav-part='dark']) {
+      filter: drop-shadow(0 0 5px rgb(20 2 24 / 0.7)); /* dark-900: white text on a busy photo */
+    }
     /* Yellow on white has no contrast: a soft shadow lifts the bolt off the page */
-    .nav__bar[data-theme-nav='light'] .nav__bolt-shadow {
+    .nav__logo[data-nav-part='light'] .nav__bolt-shadow {
       opacity: 0.63;
     }
   }
@@ -272,52 +233,17 @@ const services = await getServices();
   }
   .nav__link {
     display: flex;
-    gap: var(--space-4);
     opacity: 0.6;
     font: inherit;
     line-height: inherit;
     transition: opacity var(--duration-xs) var(--ease-out);
   }
-  .nav__link:active,
-  [data-nav-sub-status='active'] > .nav__link {
+  .nav__link:active {
     opacity: 1;
   }
   @media (hover: hover) and (pointer: fine) {
     .nav__link:is(:hover, :focus-visible) {
       opacity: 1;
-    }
-  }
-  /* Figma 6:886: panel sits 25px below the trigger's top, 16px left of it.
-     The padding bridges the gap so hover survives the move down. */
-  .nav__dropdown {
-    position: absolute;
-    top: 100%;
-    left: calc(-1 * var(--space-16));
-    padding-top: calc(25px - 0.9em);
-    visibility: hidden;
-    opacity: 0;
-    translate: 0 -4px;
-    /* Quick in, quicker out: it opens on hover, so it must not lag behind the pointer */
-    transition: opacity var(--duration-xs) var(--ease-out), translate var(--duration-xs) var(--ease-out), visibility var(--duration-xs);
-  }
-  [data-nav-sub-status='active'] > .nav__dropdown {
-    visibility: visible;
-    opacity: 1;
-    translate: 0 0;
-    transition-duration: var(--duration-s);
-  }
-  .nav__dropdown-list {
-    display: grid;
-    gap: var(--space-16);
-    margin: 0;
-    padding: var(--space-16);
-    border-radius: var(--radius-sm);
-    background: var(--color-light-0);
-    color: var(--color-dark-800);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .nav__dropdown-link:is(:hover, :focus-visible) {
-      text-decoration: underline;
     }
   }
   .nav__btn-wrap {
@@ -443,42 +369,8 @@ const services = await getServices();
       font: var(--text-body-l);
     }
     .nav__link {
-      justify-content: space-between;
       width: 100%;
       padding-block: var(--space-12); /* ~44px tap rows */
-    }
-    /* Accordion dropdown */
-    .nav__dropdown {
-      position: static;
-      display: grid;
-      grid-template-rows: 0fr;
-      padding: 0;
-      visibility: visible;
-      opacity: 1;
-      translate: none;
-      transition: grid-template-rows var(--duration-m) var(--ease-out);
-    }
-    [data-nav-sub-status='active'] > .nav__dropdown {
-      grid-template-rows: 1fr;
-    }
-    .nav__dropdown-inner {
-      min-height: 0;
-      overflow: hidden;
-      visibility: hidden;
-      transition: visibility var(--duration-m);
-    }
-    [data-nav-sub-status='active'] .nav__dropdown-inner {
-      visibility: visible;
-    }
-    .nav__dropdown-list {
-      gap: 0;
-      margin-block: 0 var(--space-4);
-      padding-block: 0;
-      font: var(--text-body-m);
-    }
-    .nav__dropdown-link {
-      display: block;
-      padding-block: var(--space-12);
     }
     .nav__btn-wrap {
       flex-wrap: wrap;

@@ -11,8 +11,8 @@ page:
     - Hardenberg ligt net over de provinciegrens, wij zitten in Emmen. Voor het gesprek en de foto’s komen we naar je toe.
   heroMedia:
     type: photoPhone
-    photo: ../../../assets/website/photo.jpg
-    screen: ../../../assets/website/screen-3.png
+    photo: ../../../assets/website/overleg-bij-laptop.jpg
+    screen: ../../../assets/website/screen-kaasloods28.png
   blocks:
     - type: split
       eyebrow: Vanuit Emmen naar Hardenberg

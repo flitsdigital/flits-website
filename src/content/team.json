@@ -1,4 +1,13 @@
 [
-  {"id": "joery", "name": "Joery Jonkeren", "order": 2, "role": "Socials & Content", "photo": "../assets/images/team/joery.jpg", "avatar": "../assets/images/avatars/joery.png"},
-  {"id": "jordi", "name": "Jordi Klavers", "order": 1, "role": "Technisch & Websites", "photo": "../assets/images/team/jordi.jpg", "avatar": "../assets/images/avatars/jordi.png"}
+  {"id": "joery", "name": "Joery Jonkeren", "order": 2, "role": "Socials & Content", "photo": "../assets/images/team/joery-portret.jpg", "avatar": "../assets/images/avatars/joery.png",
+    "story": {
+      "title": "Hey, ik ben Joery",
+      "text": [
+        "Mijn achtergrond ligt in video en grafisch ontwerp, en bij Flits komt dat mooi samen. Ik ben daarin wel een perfectionist. Dat is niet altijd handig, maar je ziet het terug in wat we maken.",
+        "Eerder bouwde ik een eigen Instagram-account op tot 23.000 volgers, zonder er ooit advertentiegeld in te stoppen. Daar heb ik veel van geleerd over hoe je online opvalt en de juiste mensen bereikt. Dat gebruik ik nu voor onze klanten.",
+        "In het werk vind ik het belangrijk dat je op elkaar kunt rekenen. Ik doe altijd mijn best om afspraken na te komen, en werk graag samen met mensen die daar hetzelfde in staan.",
+        "In mijn vrije tijd ben ik een echte autoliefhebber, met Koenigsegg als lievelingsmerk. Ook vind ik koken leuk, en dan het liefst pasta."
+      ]
+    }},
+  {"id": "jordi", "name": "Jordi Klavers", "order": 1, "role": "Technisch & Websites", "photo": "../assets/images/team/jordi-staand.jpg", "avatar": "../assets/images/avatars/jordi.png"}
 ]

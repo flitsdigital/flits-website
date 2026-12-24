@@ -10,8 +10,8 @@ page:
     - Je verkoopt iets wat niet in een standaard webshop past, of je wilt gewoon een shop die je zelf kunt bijhouden. Wij bouwen hem in Shopify.
   heroMedia:
     type: photoPhone
-    photo: ../../assets/website/photo.jpg
-    screen: ../../assets/website/screen-3.png
+    photo: ../../assets/website/samen-achter-laptop.jpg
+    screen: ../../assets/website/screen-chocodoki-home.png
   blocks:
     - type: split
       badge: { image: ../../assets/website/shopify-badge.svg, alt: Shopify }

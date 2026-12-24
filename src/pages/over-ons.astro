@@ -6,13 +6,13 @@ import HeroPhoto from '../components/sections/HeroPhoto.astro';
 import ImageFan from '../components/sections/ImageFan.astro';
 import TextBlock from '../components/sections/TextBlock.astro';
 import StatsPanel from '../components/sections/StatsPanel.astro';
-import TeamSection from '../components/sections/TeamSection.astro';
+import TeamStories from '../components/sections/TeamStories.astro';
 import ClientLogoGrid from '../components/sections/ClientLogoGrid.astro';
 import BehindTheScenes from '../components/sections/BehindTheScenes.astro';
 import ReviewsCarousel from '../components/sections/ReviewsCarousel.astro';
 import { serviceTicker, clients } from '../data/site';
 import { breadcrumbs, person } from '../lib/schema';
-import heroTeam from '../assets/images/about/hero-team.jpg';
+import heroTeam from '../assets/images/about/hero-flits-team.jpg';
 import fan_lamborghini from '../assets/images/fan/lamborghini-95.jpg';
 import fan_kaasloods from '../assets/images/case/kaasloods28/foto-winkel-rik.jpg';
 import fan_wijn from '../assets/images/fan/wijnflessen.jpg';
@@ -60,7 +60,7 @@ const attention = 'Je concurreert niet met die ene zaak verderop. Je concurreert
       { label: 'Actief in marketing sinds', value: '2019', note: 'Eerst met onze eigen bedrijven, sinds 2024 samen als Flits Digital.' },
     ]}
   />
-  <TeamSection title="Wie zijn wij?" lead="Joery maakt de video’s en de socials, Jordi de websites en de techniek." members={[joery, jordi]} theme="light" />
+  <TeamStories title="Wie zijn wij?" lead="Joery maakt de video’s en de socials, Jordi de websites en de techniek." members={[joery, jordi]} />
   <ClientLogoGrid
     title="Wij werken samen met te gekke bedrijven"
     logos={logos}

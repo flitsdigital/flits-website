@@ -25,6 +25,10 @@ const devices = {
   left: { frame: tiltLeft, screen: ['-0.46%', '4.18%', '96.28%', '99.92%'] },
 };
 const { frame, screen: box } = devices[device];
+// Each screen is skewed for one device; on the other it lies crooked in the frame. The shapes tell them apart (0.81 right, 0.63 left).
+if (screen.width / screen.height > 0.72 !== (device === 'right')) {
+  throw new Error(`PhoneMockup: ${screen.src} is not made for the phone that leans ${device}`);
+}
 ---
 
 <!-- Figma "iPhone-16" + "Mockup" layers: the screen image sits on top of the device frame -->

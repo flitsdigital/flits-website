@@ -1,10 +1,10 @@
 # Website laten maken (Figma 1:2884).
-order: 1
+order: 3
 label: Website laten maken
 summary: Een website op maat, in Webflow of Astro, die je zelf kunt aanpassen.
-teaserLabel: Websites & shops
-teaserImage: ../../assets/images/services/websites-shops.jpg
-teaserOrder: 2
+teaserLabel: Websites & webshops
+teaserImage: ../../assets/steps/bouwen.jpg
+teaserOrder: 3
 page:
   breadcrumb: Websites
   title: Website laten maken?
@@ -14,8 +14,8 @@ page:
     - Wij ontwerpen en bouwen je website helemaal op maat, met de hand en zonder template of AI. Hosting, onderhoud en aanpassingen regelen we ook.
   heroMedia:
     type: photoPhone
-    photo: ../../assets/website/photo.jpg
-    screen: ../../assets/website/screen-1.png
+    photo: ../../assets/website/joery-en-jordi-laptop.jpg
+    screen: ../../assets/website/screen-kaasloods28.png
   blocks:
     - type: split
       eyebrow: Website laten maken?
@@ -60,7 +60,7 @@ page:
       lead: Van het eerste gesprek tot een site die live staat. En daarna blijven we je aanspreekpunt.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
+        - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ontwerp.jpg, title: Ontwerp, text: 'We ontwerpen je website met de hand. Je ziet het ontwerp voordat we gaan bouwen.' }
         - { image: ../../assets/steps/bouwen.jpg, title: Bouwen, text: We bouwen je website en testen alles op mobiel en desktop. }
     - type: faq

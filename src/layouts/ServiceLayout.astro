@@ -63,7 +63,7 @@ const schema = [
           return <BehindTheScenes title={block.title} items={moments} />;
         case 'split':
           return (
-            <SplitMedia title={block.title} body={block.body} mediaSide={block.mediaSide}>
+            <SplitMedia id={block.id} title={block.title} body={block.body} mediaSide={block.mediaSide} photo={block.photo}>
               {block.eyebrow && <Eyebrow slot="eyebrow" avatars={founders} size="s">{block.eyebrow}</Eyebrow>}
               {block.badge && <img slot="eyebrow" src={block.badge.image.src} width={block.badge.image.width} height={block.badge.image.height} alt={block.badge.alt} />}
               {block.actions.length > 0 && (
