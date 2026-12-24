@@ -19,8 +19,8 @@ export const contact = {
 /** Google rating shown above the reviews. */
 export const rating = { score: '4,9', count: '30' }; // Dutch notation; shortcut: typed from the Google profile, update by hand
 
-/** The one client count on the site (over ons, logo fan): the Google reviews make it checkable. */
-export const clients = `${rating.count}+`;
+/** The one client count on the site (over ons, logo fan on the service pages). More clients than Google reviews; update by hand. */
+export const clients = '40+';
 
 export const socials = [
   { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wijzijnflits/' },

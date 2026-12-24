@@ -79,10 +79,10 @@ const centred = [...reviews.slice(1), ...reviews.slice(0, 1)];
   /* Phone (inferred): the hands sit underneath the card (RadialSlider belowOnPhone) */
   @media (max-width: 767px) {
     .reviews {
-      padding-bottom: calc(6rem + var(--section-space-xs)); /* the hands hang ~94px below the stage */
+      padding-bottom: calc(4.125rem + var(--section-space-xs)); /* the hands hang 64px below the stage */
     }
     .reviews :global(.reviews__stage) {
-      height: 36rem;
+      height: var(--radial-slider-item-height, 39rem); /* as tall as the longest review, so the hands stay clear of it */
       margin-top: 0;
     }
   }

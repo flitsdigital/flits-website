@@ -1,14 +1,15 @@
 ---
 client: RPM Edelmetaal
-title: Een Goudtour door heel Nederland, voor € 0,20 per klik
+title: Een Goudtour door heel Nederland, voor € 0,20 per klik
 date: 2026-10-01
 tags: [Website, Advertenties]
 types: [Websites, Advertenties]
 sector: Retail
 related: [website-laten-maken]
-cover: ../../assets/images/projects/rpm-edelmetaal.jpg
+cover: ../../assets/images/projects/rpm-edelmetaal-goud.jpg
 caseStudy:
-  heroTitle: Een Goudtour door heel Nederland, voor € 0,20 per klik
+  heroTitle: Een Goudtour door heel Nederland, voor € 0,20 per klik
+  seoTitle: Een Goudtour door Nederland voor € 0,20 per klik
   alts:
     d01-hero-home: Homepage van rpmedelmetaal.nl met live metaalprijzen bovenaan
     m01-goudtour-mobiel: Mobiele Goudtour-pagina met de kop Goud verkopen, bij jou in de buurt
@@ -24,7 +25,7 @@ caseStudy:
     d04-bento: Onderdelen van het ontwerp, zoals navigatie, elementtegels en een tourstop
     d05-footer-home: Footer van rpmedelmetaal.nl met pagina-overzicht en openingstijden
     rpm-edelmetaal: Zwart-gouden aanhanger van RPM Edelmetaal op een parkeerplaats
-  hero: ../../assets/images/case/rpm-edelmetaal/tour-wide.jpg
+  hero: ../../assets/images/projects/rpm-edelmetaal-goud.jpg
   website: https://rpmedelmetaal.nl
   intro:
     title: Live goudprijs, touragenda en B2B-portaal in één eigen website
@@ -53,7 +54,7 @@ caseStudy:
   results:
     title: Wat het oplevert
     body:
-      - Een klik op de Goudtour-advertenties kost € 0,20. Dat betaalt RPM om iemand naar de stop bij hen in de buurt te krijgen. Hoeveel taxaties daaruit komen, meten we per tourstop.
+      - Een klik op de Goudtour-advertenties kost € 0,20. Dat betaalt RPM om iemand naar de stop bij hen in de buurt te krijgen. Hoeveel taxaties daaruit komen, meten we per tourstop.
       - De prijzen op de site verversen drie keer per dag, zonder dat iemand bij RPM iets hoeft te doen. De 4,9 op Google en 20 jaar vakmanschap bouwde RPM zelf op. De site laat dat nu direct zien.
     image: ../../assets/images/projects/rpm-edelmetaal.jpg
   stats:

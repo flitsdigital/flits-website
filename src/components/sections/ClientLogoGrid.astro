@@ -7,7 +7,7 @@ interface Props {
   title: string;
   logos: CollectionEntry<'logowall'>[];
   /** Yellow call-to-action tile and the grid cell it takes. */
-  cta: { text: string; row: number; column: number };
+  cta: { text: string; href: string; row: number; column: number };
 }
 
 const { title, logos, cta } = Astro.props;
@@ -24,8 +24,8 @@ const { title, logos, cta } = Astro.props;
         </li>
       ))
     }
-    <li style={`grid-area:${cta.row}/${cta.column}`}>
-      <LogoTile>{cta.text}</LogoTile>
+    <li class="logo-grid__cta" style={`grid-area:${cta.row}/${cta.column}`}>
+      <LogoTile href={cta.href}>{cta.text}</LogoTile>
     </li>
   </ul>
 </section>
@@ -43,15 +43,39 @@ const { title, logos, cta } = Astro.props;
   }
   .logo-grid__tiles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 3 columns each */
-    gap: var(--grid-gap);
+    grid-template-columns: repeat(4, var(--span-3));
+    gap: calc(var(--grid-gap) / 2); /* half the page grid: the tiles keep their size, the wall gets smaller */
+    justify-content: center;
     width: var(--grid-width);
     margin-inline: auto;
   }
-  /* Tablet and phone: the four tiles take one column each, centred */
+  /* Tablet and phone: four tiles across cut the logos off, so three without the gaps and the call to action underneath */
   @media (max-width: 991px) {
     .logo-grid__tiles {
-      width: var(--span-4);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-8);
+      width: var(--grid-width);
+    }
+    .logo-grid__tiles li {
+      grid-area: auto !important; /* beats the inline desktop cell */
+    }
+    .logo-grid__tiles .logo-grid__cta {
+      grid-column: 1 / -1 !important;
+    }
+    .logo-grid__tiles :global(.logo-tile) {
+      position: relative;
+    }
+    /* Taken out of the flow, so a tall logo shrinks to the tile instead of being cut off */
+    .logo-grid__tiles li :global(.logo-tile img) { /* li: beats the height: auto in LogoTile */
+      position: absolute;
+      inset: var(--space-16);
+      width: calc(100% - 2 * var(--space-16));
+      height: calc(100% - 2 * var(--space-16));
+      object-fit: contain;
+    }
+    .logo-grid__cta :global(.logo-tile) {
+      aspect-ratio: auto;
+      padding-block: var(--space-28);
     }
   }
 </style>

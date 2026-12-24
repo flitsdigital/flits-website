@@ -2,13 +2,20 @@
   { "id": "menges-de-vries", "name": "Menges & De Vries", "logo": "../assets/logos/menges-de-vries.svg", "row": 1, "column": 1 },
   { "id": "groenmaat", "name": "Groenmaat", "logo": "../assets/logos/groenmaat.svg", "row": 1, "column": 2 },
   { "id": "dvs", "name": "Drentse Vloerverwarming Specialist", "logo": "../assets/logos/drentse-vloerverwarming-specialist.svg", "row": 1, "column": 3 },
-  { "id": "jh-automotive", "name": "JH Automotive", "logo": "../assets/logos/jh-automotive.svg", "row": 2, "column": 1 },
+  { "id": "jh-automotive", "name": "JHL Automotive", "logo": "../assets/logos/jh-automotive.svg", "row": 2, "column": 1 },
   { "id": "auto-van-dijk", "name": "Auto van Dijk", "logo": "../assets/logos/auto-van-dijk.svg", "row": 2, "column": 3 },
   { "id": "premiumcars", "name": "PremiumCars.nl", "logo": "../assets/logos/premiumcars.svg", "row": 2, "column": 4 },
   { "id": "plus", "name": "PLUS", "logo": "../assets/logos/plus.svg", "row": 3, "column": 1 },
   { "id": "nnet-energy", "name": "nnet energy", "logo": "../assets/logos/nnet-energy.svg", "row": 3, "column": 2 },
   { "id": "chocodoki", "name": "Chocodoki", "logo": "../assets/logos/chocodoki.svg", "row": 3, "column": 4 },
   { "id": "cr-noord", "name": "Car Rally Noord", "logo": "../assets/logos/cr-noord.svg", "row": 4, "column": 2 },
-  { "id": "menges-de-vries-2", "name": "Menges & De Vries", "logo": "../assets/logos/menges-de-vries.svg", "row": 4, "column": 3 },
-  { "id": "jh-automotive-2", "name": "JH Automotive", "logo": "../assets/logos/jh-automotive.svg", "row": 4, "column": 4 }
+  { "id": "kaasloods28", "name": "Kaasloods28", "logo": "../assets/logos/kaasloods-mono.svg", "row": 4, "column": 3 },
+  { "id": "de-huyskamer", "name": "De Huyskamer", "logo": "../assets/logos/de-huyskamer.svg", "row": 4, "column": 4 },
+  { "id": "bioaktief", "name": "Bioaktief", "logo": "../assets/logos/bioaktief-mono.svg" },
+  { "id": "chaos-in-de-venen", "name": "Chaos in de Venen", "logo": "../assets/logos/chaos-in-de-venen.png" },
+  { "id": "de-koffiekoets", "name": "De Koffiekoets", "logo": "../assets/logos/koffiekoets-mono.png" },
+  { "id": "oldenziel", "name": "Oldenziel Koelen en Verwarmen", "logo": "../assets/logos/oldenziel-mono.svg" },
+  { "id": "raycruiting", "name": "Raycruiting", "logo": "../assets/logos/raycruiting-mono.png" },
+  { "id": "tjoba", "name": "Tjoba Klazienaveen", "logo": "../assets/logos/tjoba.svg" },
+  { "id": "uw-glazenwassers", "name": "Uw Glazenwassers Emmen", "logo": "../assets/logos/uw-glazenwassers-mono.svg" }
 ]

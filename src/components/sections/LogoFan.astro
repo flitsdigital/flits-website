@@ -14,13 +14,14 @@ interface Props {
 const { proof, cta, logos } = Astro.props;
 ---
 
-<!-- Figma 1:2576–1:2697: proof line + button, then logo tiles drifting on a ∪ arc (18° per tile) -->
+<!-- Figma 1:2576–1:2697: proof line + button, then logo tiles drifting on a ∪ arc. Calmer than Figma: smaller tiles,
+     closer together, 6° per tile like the video fan (feedback 2026-12-24) -->
 <section class="logo-fan">
   <div class="logo-fan__cta">
     <p>{proof}</p>
     <Button href={cta.href}>{cta.label}</Button>
   </div>
-  <RadialSlider label="Klanten die je voorgingen" speed={40} shape="valley" angle={18} class="logo-fan__slider">
+  <RadialSlider label="Klanten die je voorgingen" speed={40} shape="valley" angle={6} class="logo-fan__slider">
     {logos.map((l) => <LogoTile logo={l.data.logo} name={l.data.name} class="logo-fan__tile" />)}
   </RadialSlider>
 </section>
@@ -45,13 +46,19 @@ const { proof, cta, logos } = Astro.props;
   .logo-fan__cta > p {
     justify-self: stretch; /* the line spans the 4 columns, centred */
   }
-  /* Slider box = one tile. Figma: 94px under the button; +40px so the rising outer tiles
-     stay clear of the CTA (feedback 2026-10-24). */
+  /* Slider box = one tile */
   .logo-fan :global(.logo-fan__slider) {
-    height: 13.5rem; /* 216px */
-    margin-top: var(--section-space-xl);
+    --radial-slider-gap: 32;
+    height: 10.75rem; /* 172px */
+    margin-top: var(--section-space-s);
   }
   .logo-fan :global(.logo-fan__tile) {
-    width: 17.25rem; /* 276px */
+    width: 13.75rem; /* 220px */
+  }
+  /* Class twice: has to beat LogoTile's own max-width, whatever order the CSS loads in */
+  .logo-fan :global(.logo-fan__tile.logo-fan__tile img) {
+    max-width: 9.875rem; /* 158px; a % would follow the logo's own width here */
+    max-height: 6.25rem;
+    object-fit: contain;
   }
 </style>

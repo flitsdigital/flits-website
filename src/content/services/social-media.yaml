@@ -35,12 +35,9 @@ page:
       title: Misschien herken je dit wel...
       lead: De meeste ondernemers weten dat ze iets met social media moeten. Het lukt alleen zelden om het vol te houden.
       items:
-        - { icon: quote, title: 'Je weet dat je iets moet, maar niet precies wat', text: 'Iedereen roept iets anders. Dus wacht je, en gebeurt er niks.' }
-        - { icon: quote, title: 'Iemand zou het doen, maar het komt er nooit van', text: 'Een collega zou de socials erbij doen. Maar er is altijd iets wat voorgaat.' }
         - { icon: quote, title: Je hebt geen tijd voor social media, text: Klanten en offertes gaan voor. Filmen schiet er altijd bij in. }
         - { icon: quote, title: 'Je post wel eens iets, maar er gebeurt niks', text: 'Drie likes, waarvan één van je moeder.' }
-        - { icon: quote, title: Je staat niet graag voor de camera, text: 'Zodra de camera loopt, klinkt het ineens stijf.' }
-        - { icon: quote, title: Je betaalde al eens voor content die niks opleverde, text: 'Mooie beelden, maar geen enkele nieuwe klant.' }
+        - { icon: quote, title: Je bedrijf heeft online nog geen gezicht, text: 'Klanten zien je producten voorbijkomen, maar niet wie erachter zit.' }
     - type: logoFan
       proof: '{clients} bedrijven gingen je al voor!' # {clients} = clients in data/site.ts
       cta: { label: 'Ja, ik herken mezelf hierin...', href: '#contact' }
@@ -51,6 +48,7 @@ page:
       title: Korte video's die mensen laten stoppen met scrollen
       body:
         - Je concurreert online niet met de zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto's van iemands neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe. Daarom maken wij staande video's van 15 tot 60 seconden die in de eerste seconde laten zien waarom iemand moet blijven kijken.
+        - Het liefst zetten we jou als eigenaar voor de camera, want mensen kopen graag van iemand die ze kennen. Wil je dat liever niet? Dan presenteert een van je medewerkers.
       actions:
         - { label: Ik heb interesse!, href: '#contact' }
       phones:

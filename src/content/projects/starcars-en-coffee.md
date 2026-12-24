@@ -9,6 +9,7 @@ related: [foto-en-video]
 cover: ../../assets/images/projects/starcars-en-coffee.jpg
 caseStudy:
   heroTitle: Voor het tweede jaar op rij de video van Starcars en Coffee
+  seoTitle: De video van Starcars en Coffee 2026
   hero: ../../assets/images/projects/starcars-en-coffee.jpg
   intro:
     title: Vanaf de grond en uit de lucht

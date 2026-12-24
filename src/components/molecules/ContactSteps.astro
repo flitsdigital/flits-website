@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { idPrefix: p } = Astro.props;
-const services = ['Website', 'Webshop', 'Foto & video', 'Social media'];
+// The same four, in the same order, as the Diensten menu
+const services = ['Website & webshop', 'Social media', 'Grafische vormgeving', 'Foto & video'];
 ---
 
 <!-- Steps 01–03 and the closing step of "Start een project" (Figma 15:1767 / 15:2222), shared by the
@@ -172,7 +173,7 @@ const services = ['Website', 'Webshop', 'Foto & video', 'Social media'];
     display: grid;
     place-items: center;
     height: 5.3125rem; /* 85px */
-    padding: var(--space-16) var(--space-24);
+    padding: var(--space-8);
     border-radius: var(--radius-sm);
     background: var(--color-light-200);
     font: var(--text-display-20);
@@ -193,6 +194,13 @@ const services = ['Website', 'Webshop', 'Foto & video', 'Social media'];
   .contact-steps__tile:has(input:focus-visible) {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
+  }
+
+  /* Tablet: the page form is a narrow column, and "vormgeving" has to fit its tile */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .contact-steps__tile {
+      font-size: clamp(0.875rem, 1.9vw, 1.25rem);
+    }
   }
 
   .contact-steps__field {

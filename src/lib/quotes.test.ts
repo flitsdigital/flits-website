@@ -4,8 +4,8 @@ import { shortQuote, firstName } from './quotes.ts';
 
 test('first sentence of the first paragraph', () => {
   assert.equal(
-    shortQuote(['De mannen van Flits hebben een super mooie site voor mijn winkel Kaasloods 28 gebouwd. Super blij mee.']),
-    'De mannen van Flits hebben een super mooie site voor mijn winkel Kaasloods 28 gebouwd.',
+    shortQuote(['De mannen van Flits hebben een supermooie site voor mijn winkel Kaasloods 28 gebouwd. Super blij mee.']),
+    'De mannen van Flits hebben een supermooie site voor mijn winkel Kaasloods 28 gebouwd.',
   );
 });
 

@@ -18,11 +18,11 @@ const { direction, tone = 'dark', label, class: className, ...rest } = Astro.pro
 </button>
 
 <style>
-  /* Figma: 123px circle with a 42px 👉; 👈 is the same asset mirrored */
+  /* 40% smaller than Figma's 123px circle, with a little less room around the 👉; 👈 is the same asset mirrored */
   .hand-btn {
     display: grid;
     place-items: center;
-    width: 7.6875rem;
+    width: 4.625rem; /* 74px */
     aspect-ratio: 1;
     border-radius: 50%;
     transition: scale var(--duration-s) var(--ease-out);
@@ -40,6 +40,10 @@ const { direction, tone = 'dark', label, class: className, ...rest } = Astro.pro
   }
   .hand-btn--light {
     background: var(--color-light-100);
+  }
+  .hand-btn img {
+    width: 40%;
+    height: auto;
   }
   .hand-btn--prev img {
     scale: -1 1;

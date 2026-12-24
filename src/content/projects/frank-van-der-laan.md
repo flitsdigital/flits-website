@@ -9,6 +9,7 @@ related: [website-laten-maken, foto-en-video, social-media]
 cover: ../../assets/images/projects/frank-van-der-laan.jpg
 caseStudy:
   heroTitle: Een website en short form content voor een truckwerkplaats in Emmen
+  seoTitle: Website en video’s voor Frank van der Laan in Emmen
   alts:
     website-team: Homepage van Truck en Trailer Services met ernaast het socialmediaprofiel op een telefoon
     fotos-team: Twee monteurs aan het werk en een medewerker achter de balie

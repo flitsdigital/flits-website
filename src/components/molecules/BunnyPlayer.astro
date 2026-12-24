@@ -21,6 +21,7 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
   data-player-activated="false"
   data-player-autoplay={String(autoplay)}
   data-player-hover="idle"
+  data-player-muted={String(autoplay)}
   data-player-src={src}
   data-player-status="idle"
   data-player-update-size={cover ? 'cover' : 'false'}
@@ -44,6 +45,10 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
           fill="currentColor"></path></svg
       >
     </div>
+  </button>
+  <button type="button" data-player-control="mute" class="bunny-player__mute" aria-label={autoplay ? 'Geluid aanzetten' : 'Geluid uitzetten'}>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="bunny-player__sound-on"><path d="M3 8.99998V15H7L12 20V3.99998L7 8.99998H3ZM16.5 12C16.5 10.23 15.48 8.70998 14 7.96998V16.02C15.48 15.29 16.5 13.77 16.5 12ZM14 3.22998V5.28998C16.89 6.14998 19 8.82998 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.71998 18.01 4.13998 14 3.22998Z"></path></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="bunny-player__sound-off"><path d="M16.5 12C16.5 10.23 15.48 8.71 14 7.97V10.18L16.45 12.63C16.48 12.43 16.5 12.22 16.5 12ZM19 12C19 12.94 18.8 13.82 18.46 14.64L19.97 16.15C20.63 14.91 21 13.5 21 12C21 7.72 18.01 4.14 14 3.23V5.29C16.89 6.15 19 8.83 19 12ZM4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.45 14 18.7V20.76C15.38 20.45 16.63 19.81 17.69 18.95L19.73 21L21 19.73L12 10.73L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z"></path></svg>
   </button>
   <div class="bunny-player__loading">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" class="bunny-player__loading-svg" fill="none"
@@ -218,6 +223,47 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
     }
   }
 
+  /* Sound on/off: always there, bottom right, above the play button that covers the whole player */
+  .bunny-player__mute {
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    z-index: 1;
+    right: var(--space-16);
+    bottom: var(--space-16);
+    display: grid;
+    place-items: center;
+    width: 2.75rem; /* 44px: a thumb */
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-overlay-light-10);
+    border-radius: 50%;
+    background-color: var(--color-overlay-dark-40);
+    -webkit-backdrop-filter: blur(1em);
+    backdrop-filter: blur(1em);
+    color: inherit;
+    transition: scale var(--duration-xs) var(--ease-out);
+  }
+  .bunny-player__mute:active {
+    scale: 0.92;
+  }
+  .bunny-player__mute:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  .bunny-player__mute svg {
+    grid-area: 1 / 1;
+    width: 1.25rem;
+  }
+  [data-player-muted='true'] .bunny-player__sound-on,
+  [data-player-muted='false'] .bunny-player__sound-off {
+    display: none;
+  }
+  /* While the video plays in the corner card, that card has the button */
+  [data-player-docked] .bunny-player__mute {
+    visibility: hidden;
+  }
+
   /* Loading */
   .bunny-player__loading {
     opacity: 0;
@@ -322,7 +368,17 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
     width: 2.25rem;
     height: 2.25rem;
   }
-  .bunny-dock__toggle svg {
+  .bunny-dock__mute {
+    right: var(--space-8);
+    bottom: var(--space-8);
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .bunny-dock[data-muted] .bunny-dock__sound-on,
+  .bunny-dock:not([data-muted]) .bunny-dock__sound-off {
+    display: none;
+  }
+  .bunny-dock :is(.bunny-dock__toggle, .bunny-dock__mute) svg {
     grid-area: 1 / 1;
     width: 0.875rem;
   }

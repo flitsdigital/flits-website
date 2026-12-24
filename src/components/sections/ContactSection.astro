@@ -56,12 +56,13 @@ const { title, lead } = Astro.props;
   .contact__widgets > :global(.slot) {
     align-self: stretch; /* as tall as the clock next to it */
   }
-  /* Tablet: the side column is 3 columns → clock 2 + weather 1 */
+  /* Tablet: the side column is 3 columns; one column is too narrow for a widget, so clock and widget share it */
   @media (max-width: 991px) {
     .contact__widgets {
-      grid-template-columns: var(--span-2) var(--span-1);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .contact__widgets > :global(*) {
+    /* Class twice: has to beat the clock's and the slot's own width, whatever order the CSS loads in */
+    .contact__widgets.contact__widgets > :global(*) {
       width: 100%;
     }
   }

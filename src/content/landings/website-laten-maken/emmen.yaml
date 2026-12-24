@@ -40,7 +40,7 @@ page:
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
       items:
         - { question: Kan ik bij jullie langskomen in Emmen?, answer: 'Ja. Ons kantoor staat aan De Bukakkers 20. Bel of app even vooraf, dan weet je zeker dat we er zijn en niet ergens aan het filmen.' }
-        - { question: Werken jullie alleen voor bedrijven in Emmen?, answer: 'Nee. De meeste klanten zitten in Emmen en de rest van Drenthe, maar we bouwden ook de site van RPM Edelmetaal in Sneek.' }
+        - { question: Werken jullie alleen voor bedrijven in Emmen?, answer: 'Nee. De meeste klanten zitten in Emmen en de rest van Drenthe, maar we bouwden bijvoorbeeld ook een website voor een bedrijf in Sneek.' }
         - { question: Voor wat voor bedrijven in Emmen werken jullie?, answer: 'Heel verschillend. Een truckwerkplaats, een sociale chocolaterie en een stichting die een jaarmarkt organiseert. De vraag is steeds dezelfde: wat moet een bezoeker hier als eerste kunnen vinden?' }
         - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en van wat de site moet kunnen. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
     - type: contact

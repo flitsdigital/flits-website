@@ -9,6 +9,7 @@ related: [website-laten-maken]
 cover: ../../assets/images/case/chaos-in-de-venen/00-hero-markt.jpg
 caseStudy:
   heroTitle: 1.112 mensen tegelijk op de site van de jaarmarkt in Nieuw-Dordrecht
+  seoTitle: 1.112 mensen tegelijk op de site van de jaarmarkt
   alts:
     02-site-op-sfeerfoto: Homepage van chaos-indevenen.nl met marktfoto en oranje cijferbalk
     10-mobiel-hero: Mobiele homepage van chaos-indevenen.nl met datum en parkeerinformatie

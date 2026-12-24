@@ -43,7 +43,7 @@ page:
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
       items:
         - { question: Komen jullie naar Hardenberg voor een gesprek?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je toe. Overleg tussendoor gaat meestal per app of mail.' }
-        - { question: Werken jullie ook buiten Drenthe?, answer: 'Ja. We werken het meest in Drenthe, maar bouwden ook de site van RPM Edelmetaal in Sneek en filmden in het Friese Surhuisterveen.' }
+        - { question: Werken jullie ook buiten Drenthe?, answer: 'Ja. We werken het meest in Drenthe, maar bouwden ook een website voor een bedrijf in Sneek en filmden in Surhuisterveen.' }
         - { question: Welk systeem raden jullie aan?, answer: 'Dat hangt af van wat je zelf wilt kunnen. Wil je zelf pagina’s aanpassen, dan Webflow. Heeft de site koppelingen nodig, dan Astro. Wil je verkopen, dan Shopify.' }
         - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en van het systeem. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
     - type: contact

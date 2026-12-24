@@ -44,7 +44,7 @@ page:
       phones:
         - { screen: ../../assets/website/screen-1.png, x: 130, y: 136, width: 435 }
     - type: projects
-      title: Webshops die wij hebben gemaakt
+      title: Chocodoki en ander werk van ons
       ticker: [Webshop laten maken]
       projectType: Webshops
     - type: faq
@@ -52,7 +52,7 @@ page:
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
       items:
         - { question: Kan ik zelf producten toevoegen?, answer: 'Ja. In het beheer van Shopify voeg je producten toe en pas je prijzen, foto’s en voorraad aan.' }
-        - { question: Kunnen jullie iets bouwen wat Shopify standaard niet kan?, answer: 'Ja. Voor Chocodoki schreven we een eigen configurator van ruim 5.000 regels code, waarmee je zelf een bonbondoos samenstelt.' }
+        - { question: Kunnen jullie iets bouwen wat Shopify standaard niet kan?, answer: 'Ja. We schreven bijvoorbeeld een eigen configurator van ruim 5.000 regels code, waarmee klanten zelf een bonbondoos samenstellen.' }
         - { question: Wat kost een webshop?, answer: 'Dat hangt af van het aantal producten en van wat de shop moet kunnen. Naast het bouwen betaal je een maandelijks abonnement aan Shopify. Na het eerste gesprek krijg je een duidelijke offerte.' }
         - { question: Ik heb al een webshop. Kunnen jullie die overnemen?, answer: 'Dat bekijken we per shop. Vertel op welk systeem hij draait en wat je mist, dan zeggen we of verbeteren of opnieuw bouwen verstandiger is.' }
     - type: contact

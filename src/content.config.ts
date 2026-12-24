@@ -42,6 +42,8 @@ const projects = defineCollection({
           /** Draft: the page only builds in `astro dev`; in production the project stays a card. */
           draft: z.boolean().default(false),
           heroTitle: z.string(),
+          /** Shorter title for Google and the browser tab, when heroTitle runs past about 50 characters. */
+          seoTitle: z.string().optional(),
           hero: image(),
           /** Alt text per photo, keyed by file name without extension ("foto-rik-toonbank"); photos without one are decorative. */
           alts: z.record(z.string(), z.string()).default({}),
@@ -112,15 +114,16 @@ const reviews = defineCollection({
     }),
 });
 
-/** Logo wall on /over-ons: each logo sits in a cell of the 4-column grid (empty cells are intentional). */
+/** Client logos. With row + column: a cell of the 4-column wall on /over-ons (empty cells are intentional) and the
+ *  home logo wall. Without: only in the logo slider on the service pages, which shows them all. */
 const logowall = defineCollection({
   loader: file('./src/content/logowall.json'),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
       logo: image(),
-      row: z.number().int().min(1),
-      column: z.number().int().min(1).max(4),
+      row: z.number().int().min(1).optional(),
+      column: z.number().int().min(1).max(4).optional(),
     }),
 });
 

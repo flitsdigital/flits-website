@@ -51,8 +51,8 @@ export function initRotatingImageTrail(scope: PageScope) {
 
       clone.setAttribute('data-trail-item', 'visible');
 
-      later(() => clone.setAttribute('data-trail-item', 'transition-out'), 1200); // Osmo 400: stays longer
-      later(() => clone.remove(), 1800);
+      later(() => clone.setAttribute('data-trail-item', 'transition-out'), 2200); // Osmo 400: stays longer
+      later(() => clone.remove(), 2800);
 
       index = (index + 1) % items.length;
       lastCloneX = x;

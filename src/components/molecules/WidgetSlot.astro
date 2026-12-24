@@ -89,6 +89,7 @@ const live = templates.length > 0;
   /* Square slots sit on the grid like the weather card always did (2 columns = 168px at 1440) */
   .slot {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* a stretched square widget would otherwise widen the slot to its height */
     width: var(--span-2);
   }
   .slot--wide {

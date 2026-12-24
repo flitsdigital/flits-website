@@ -10,16 +10,16 @@ interface Props {
 
 const { images } = Astro.props;
 // The loop copies are in the HTML, not cloned by the slider script: a copy made by the JS was a new, tilted
-// (so bigger) photo and became a late LCP. ~9 photos fill screens up to ~2300px; wider ones still clone in JS.
-const sets = [...Array(Math.ceil(9 / images.length)).keys()];
+// (so bigger) photo and became a late LCP. ~10 photos fill screens up to ~2300px; wider ones still clone in JS.
+const sets = [...Array(Math.ceil(10 / images.length)).keys()];
 // Eager only near the centre at load: the first few to the right, the last few that wrap round to the left
 const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
 ---
 
 <!-- Figma: three photos 352×253, tilted 10° per neighbour. Made into a slowly
-     drifting radial slider (pauses on hover/focus, off-screen and with reduced motion). -->
+     drifting radial slider that you can also drag along. -->
 <div class="fan">
-  <RadialSlider label="Foto's van ons werk" speed={40} scroll={6} angle={10} class="fan__slider">
+  <RadialSlider label="Foto's van ons werk" speed={40} scroll={6} angle={10} drag class="fan__slider">
     {
       sets.map((set) =>
         images.map((src, i) => (
@@ -32,7 +32,6 @@ const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
             loading={nearCentre(i) ? 'eager' : 'lazy'}
             fetchpriority={set === 0 && i === 0 ? 'high' : undefined}
             aria-hidden={set > 0 ? 'true' : undefined}
-            inert={set > 0}
           />
         )),
       )
@@ -49,6 +48,7 @@ const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
   /* Slider box = the centre photo's height, so its centre lands where Figma has it (y=126.5) */
   .fan :global(.fan__slider) {
     height: 15.8125rem; /* 253px */
+    --radial-slider-gap: 32px; /* photos sit closer together than the site-wide 96px (feedback 2026-12-24) */
   }
   .fan :global(.fan__photo) {
     width: 22rem; /* 352px */
@@ -71,7 +71,6 @@ const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
     }
     .fan :global(.fan__slider) {
       height: 11rem;
-      --radial-slider-gap: 32px; /* tighter than the site-wide 96px on phones */
     }
     .fan :global(.fan__photo) {
       width: 15.3rem;

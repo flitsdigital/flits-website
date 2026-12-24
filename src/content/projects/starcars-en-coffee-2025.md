@@ -9,6 +9,7 @@ related: [foto-en-video]
 cover: ../../assets/images/case/starcars-2025/gullwing.jpg
 caseStudy:
   heroTitle: De grootste Mercedes-meeting van Nederland in 36 seconden
+  seoTitle: De video van Starcars en Coffee 2025
   alts:
     klassieker: Man en vrouw op een terras voor een groene klassieke Mercedes
     amg-gt: Gele Mercedes-AMG GT Roadster met bezoekers op het terrein
