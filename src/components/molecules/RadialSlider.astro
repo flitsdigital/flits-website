@@ -15,11 +15,13 @@ interface Props {
   /** 👈 👉 buttons in the gaps beside the centre item; `item` names one slide ("review" → "Vorige review").
    *  belowOnPhone: phones have no room in that gap, so they sit smaller under the centre item. */
   hands?: { item: string; tone?: 'dark' | 'light'; belowOnPhone?: boolean };
+  /** Grab the items with the mouse or a finger and pull them along (for items without links or controls). */
+  drag?: boolean;
   label: string;
   class?: string;
 }
 
-const { speed = 0, scroll, angle = 10, shape = 'arch', equalHeight = false, hands, label, class: className } = Astro.props;
+const { speed = 0, scroll, angle = 10, shape = 'arch', equalHeight = false, hands, drag = false, label, class: className } = Astro.props;
 ---
 
 <!-- Items are the direct children of the default slot; the first one starts in the centre.
@@ -32,6 +34,7 @@ const { speed = 0, scroll, angle = 10, shape = 'arch', equalHeight = false, hand
   data-radial-slider-angle={angle}
   data-radial-slider-shape={shape}
   data-radial-slider-equal={equalHeight || undefined}
+  data-radial-slider-drag={drag || undefined}
   role="region"
   aria-roledescription="carousel"
   aria-label={label}
@@ -70,6 +73,16 @@ const { speed = 0, scroll, angle = 10, shape = 'arch', equalHeight = false, hand
     top: 50%;
     will-change: transform;
   }
+  /* pan-y: a finger moves the slider sideways, up and down still scrolls the page */
+  .radial-slider[data-radial-slider-drag] {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .radial-slider[data-radial-slider-dragging] {
+    cursor: grabbing;
+  }
   /* Before the script runs, only the centre item shows (no flash of a stacked pile). */
   .radial-slider:not([data-radial-slider-ready]) .radial-slider__track > :global(*) {
     translate: -50% -50%;
@@ -94,17 +107,17 @@ const { speed = 0, scroll, angle = 10, shape = 'arch', equalHeight = false, hand
   .radial-slider:not([data-radial-slider-ready]) :global(.radial-slider__hand) {
     visibility: hidden;
   }
-  /* Two classes: stays above HandButton's own :active scale on a tap */
+  /* 44px: the smallest comfortable size for a thumb. Two classes: beats HandButton's own width */
   @media (max-width: 767px) {
     .radial-slider.radial-slider--hands-below :global(.radial-slider__hand) {
-      top: calc(100% + 3.5rem);
-      scale: 0.6;
+      top: calc(100% + 2.625rem);
+      width: 2.75rem;
     }
     .radial-slider.radial-slider--hands-below :global(.radial-slider__hand--prev) {
-      margin-left: -2.75rem;
+      margin-left: -1.875rem;
     }
     .radial-slider.radial-slider--hands-below :global(.radial-slider__hand--next) {
-      margin-left: 2.75rem;
+      margin-left: 1.875rem;
     }
   }
 </style>

@@ -91,6 +91,11 @@ const typeCount = (type: (typeof PROJECT_TYPES)[number]) => projects.filter((p) 
     font: var(--text-ui-medium);
     cursor: pointer;
   }
+  @media (pointer: coarse) {
+    select {
+      min-height: 2.75rem;
+    }
+  }
   .archive__select :global(.icon) {
     position: absolute;
     right: var(--space-12);

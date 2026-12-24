@@ -4,9 +4,11 @@ import Heading from '../atoms/Heading.astro';
 interface Props {
   label: string;
   value: string;
+  /** Small line under the number */
+  note?: string;
 }
 
-const { label, value } = Astro.props;
+const { label, value, note } = Astro.props;
 ---
 
 <!-- Figma 1:1761 / 1:3247: grey→white card, label on top, big number 64px lower.
@@ -18,13 +20,13 @@ const { label, value } = Astro.props;
     <span class="visually-hidden">{value}</span>
     <Heading as="span" size="64"><span data-odometer-element aria-hidden="true">{value}</span></Heading>
   </dd>
+  {note && <dd class="stat-card__note">{note}</dd>}
 </div>
 
 <style>
   .stat-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-64);
     padding: var(--space-24);
     border-radius: var(--radius-sm);
     background: var(--gradient-card);
@@ -35,8 +37,21 @@ const { label, value } = Astro.props;
     opacity: 0.8;
   }
   dd {
-    margin-top: auto; /* numbers line up along the bottom when a neighbour's label wraps to two lines */
+    margin-top: var(--space-64);
     color: var(--color-dark-900);
+  }
+  .stat-card__note {
+    margin-top: var(--space-16);
+    font: var(--text-body-m-medium);
+    color: var(--color-dark-800);
+  }
+  /* Side by side: label, number and note share their rows with the neighbours, so the numbers line up however the text wraps */
+  @media (min-width: 768px) {
+    .stat-card {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
   }
   /* Osmo "Number Odometer" CSS; global because the script builds these spans */
   :global([data-odometer-element]) {

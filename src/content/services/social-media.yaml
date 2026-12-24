@@ -2,9 +2,9 @@
 order: 2
 label: Social media beheer
 summary: Korte video’s voor TikTok, Instagram en Facebook. Wij filmen, monteren en plaatsen.
-teaserLabel: Content & social
-teaserImage: ../../assets/images/services/content-social.jpg
-teaserOrder: 1
+teaserLabel: Social media
+teaserImage: ../../assets/images/services/fotos-kiezen-op-laptop.jpg
+teaserOrder: 2
 page:
   breadcrumb: Socials
   title: Social media beheer
@@ -35,12 +35,9 @@ page:
       title: Misschien herken je dit wel...
       lead: De meeste ondernemers weten dat ze iets met social media moeten. Het lukt alleen zelden om het vol te houden.
       items:
-        - { icon: quote, title: 'Je weet dat je iets moet, maar niet precies wat', text: 'Iedereen roept iets anders. Dus wacht je, en gebeurt er niks.' }
-        - { icon: quote, title: 'Iemand zou het doen, maar het komt er nooit van', text: 'Een collega zou de socials erbij doen. Maar er is altijd iets wat voorgaat.' }
         - { icon: quote, title: Je hebt geen tijd voor social media, text: Klanten en offertes gaan voor. Filmen schiet er altijd bij in. }
         - { icon: quote, title: 'Je post wel eens iets, maar er gebeurt niks', text: 'Drie likes, waarvan één van je moeder.' }
-        - { icon: quote, title: Je staat niet graag voor de camera, text: 'Zodra de camera loopt, klinkt het ineens stijf.' }
-        - { icon: quote, title: Je betaalde al eens voor content die niks opleverde, text: 'Mooie beelden, maar geen enkele nieuwe klant.' }
+        - { icon: quote, title: Je bedrijf heeft online nog geen gezicht, text: 'Klanten zien je producten voorbijkomen, maar niet wie erachter zit.' }
     - type: logoFan
       proof: '{clients} bedrijven gingen je al voor!' # {clients} = clients in data/site.ts
       cta: { label: 'Ja, ik herken mezelf hierin...', href: '#contact' }
@@ -51,6 +48,7 @@ page:
       title: Korte video's die mensen laten stoppen met scrollen
       body:
         - Je concurreert online niet met de zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto's van iemands neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe. Daarom maken wij staande video's van 15 tot 60 seconden die in de eerste seconde laten zien waarom iemand moet blijven kijken.
+        - Het liefst zetten we jou als eigenaar voor de camera, want mensen kopen graag van iemand die ze kennen. Wil je dat liever niet? Dan presenteert een van je medewerkers.
       actions:
         - { label: Ik heb interesse!, href: '#contact' }
       phones:
@@ -61,20 +59,30 @@ page:
       variant: services
       items:
         - { icon: checklist-search, title: Strategie en advies, text: 'We bepalen samen voor wie je post, op welk kanaal en hoe vaak. Zo weet je vooraf waarom elke video er is.' }
-        - { icon: brush, title: Content maken, text: 'Staande video’s en posts, inclusief montage en grafisch ontwerp. Gefilmd bij jou op de zaak, met je eigen team.' }
-        - { icon: instagram, title: Plaatsen en beheren, text: 'We plaatsen de berichten op het juiste moment en houden je accounts actief. Als je wilt, met een kort maandrapport.' }
+        - { icon: video, title: Content maken, text: 'Staande video’s en posts, inclusief montage en grafisch ontwerp. Gefilmd bij jou op de zaak, met je eigen team.' }
+        - { icon: calendar, title: Plaatsen en beheren, text: 'We plaatsen de berichten op het juiste moment en houden je accounts actief. Als je wilt, met een kort maandrapport.' }
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van het eerste gesprek tot de eerste video online. Daarna komen we terug voor een nieuwe opnamedag, zo vaak als bij jou past.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
+        - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: 'We schrijven de ideeën en scripts uit en bespreken ze met je, voordat we gaan filmen.' }
         - { image: ../../assets/steps/opnamedag.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
     - type: projects
       title: Short form content
       ticker: [Short form content]
       projectType: Video
+    - type: split
+      id: advertenties
+      title: Advertenties voor mensen die je nog niet kennen
+      body:
+        - Een gewone post zien vooral je volgers. Met een advertentie bereik je ook nieuwe mensen, in de plaatsen die jij kiest.
+        - Voor RPM Edelmetaal maakten we advertenties voor de Goudtour. Een klik kost daar € 0,20.
+      actions:
+        - { label: Ik wil adverteren, href: '#contact' }
+        - { label: Bekijk RPM Edelmetaal, href: '/projecten/rpm-edelmetaal', variant: secondary }
+      photo: { image: ../../assets/images/projects/rpm-edelmetaal-goud.jpg, alt: Goudbaren en een platinabaar op een zwarte ondergrond }
     - type: faq
       title: Vragen die we vaak krijgen
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.

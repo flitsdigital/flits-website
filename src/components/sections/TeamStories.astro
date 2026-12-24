@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BgShapes from '../atoms/BgShapes.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import TeamCard from '../molecules/TeamCard.astro';
+import WidgetSlot from '../molecules/WidgetSlot.astro';
+import ClockWidget from '../molecules/ClockWidget.astro';
+import MapWidget from '../molecules/MapWidget.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  /** Top to bottom. The first has the photo on the left, the last on the right with the widgets under the story. */
+  members: [CollectionEntry<'team'>, CollectionEntry<'team'>];
+}
+
+const { title, lead, members } = Astro.props;
+---
+
+<!-- Over ons: a large portrait per founder with his own story next to it (team.json `story`; without one: name and role) -->
+<section class="stories-team" data-theme="light">
+  <BgShapes tone="light" leftTop={343} rightTop={-461} leftX={-885} rightX={195.5} />
+  <div class="stories-team__grid">
+    <SectionHeader title={title} lead={lead} softLead span={8} spaced={false} />
+    {
+      members.map(({ data: m }, i) => {
+        const last = i === members.length - 1;
+        return (
+          <article class:list={['stories-team__member', { 'stories-team__member--last': last }]}>
+            <TeamCard class="stories-team__photo" image={m.photo} name={m.name} role={m.role} tagSide={last ? 'right' : 'left'} />
+            <div class="stories-team__story">
+              <Heading as="h3" size="48">{m.story?.title ?? m.name}</Heading>
+              {(m.story?.text ?? [m.role]).map((p) => <Text size="l" tone="secondary">{p}</Text>)}
+            </div>
+            {last && (
+              <div class="stories-team__widgets">
+                <WidgetSlot id="team" size="square" fallback="weather" />
+                <ClockWidget />
+                <MapWidget />
+              </div>
+            )}
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .stories-team {
+    position: relative;
+    padding-block: var(--section-space-xl) var(--section-space-l);
+  }
+  .stories-team__grid {
+    position: relative; /* above the bolts */
+    display: grid;
+    gap: var(--space-84);
+    width: var(--grid-width);
+    margin-inline: auto;
+  }
+  .stories-team__member {
+    display: grid;
+    grid-template: 'photo story' / var(--span-5) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-48) var(--grid-gap);
+  }
+  .stories-team__member--last {
+    grid-template: 'story photo' 1fr 'widgets photo' auto / minmax(0, 1fr) var(--span-5);
+  }
+  .stories-team :global(.stories-team__photo) {
+    grid-area: photo;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+  }
+  .stories-team__story {
+    grid-area: story;
+    display: grid;
+    gap: var(--space-20);
+    max-width: var(--span-6);
+  }
+  .stories-team__member:not(.stories-team__member--last) .stories-team__story {
+    margin-left: auto; /* one column of air between the photo and the text */
+  }
+  .stories-team__widgets {
+    grid-area: widgets;
+    display: grid;
+    grid-template-columns: var(--span-2) var(--span-2) minmax(0, 1fr);
+    gap: var(--grid-gap);
+  }
+  /* The column sets the width, the tallest widget the height (each widget has its own fixed size) */
+  .stories-team__widgets > :global(.slot),
+  .stories-team__widgets > :global(.clock),
+  .stories-team__widgets > :global(.map) {
+    width: 100%;
+  }
+  .stories-team__widgets > :global(.clock) {
+    height: auto;
+    min-height: 12.5625rem;
+  }
+  .stories-team__widgets > :global(.map) {
+    height: auto;
+    min-height: 10.5rem;
+  }
+
+  /* Tablet and small laptops: the photo as tall as the story, the widgets in one row under it
+     (own breakpoint on purpose: under 1200 two columns are too narrow for the clock) */
+  @media (max-width: 1199px) {
+    .stories-team__grid {
+      gap: var(--space-64);
+    }
+    .stories-team__member {
+      grid-template-columns: 2fr 3fr;
+      gap: var(--space-28) var(--grid-gap);
+    }
+    .stories-team__member--last {
+      grid-template: 'story photo' auto 'widgets widgets' auto / 3fr 2fr;
+    }
+    .stories-team :global(.stories-team__photo) {
+      align-self: stretch;
+      height: 100%;
+    }
+    .stories-team__widgets {
+      grid-template-columns: 1fr 1fr 2fr;
+    }
+  }
+  /* Phone: photo, story, then the widgets */
+  @media (max-width: 767px) {
+    .stories-team__member {
+      grid-template: 'photo' 'story' / minmax(0, 1fr);
+    }
+    .stories-team__member--last {
+      grid-template: 'photo' 'story' 'widgets' / minmax(0, 1fr);
+    }
+    .stories-team :global(.stories-team__photo) {
+      height: auto;
+    }
+    .stories-team__story {
+      max-width: none;
+    }
+    .stories-team__widgets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-team__widgets > :global(.map) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

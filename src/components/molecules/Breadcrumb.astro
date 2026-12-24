@@ -56,6 +56,37 @@ const { items, class: className } = Astro.props;
       margin-block: calc(-1 * var(--space-12));
     }
   }
+  /* Phone: one line. A long trail keeps its first two steps and the page itself; a very long name ends in … */
+  @media (max-width: 767px) {
+    .breadcrumb {
+      font: var(--text-body-desc);
+      line-height: 1.2;
+    }
+    .breadcrumb > :global(.icon) {
+      flex: none;
+    }
+    ol {
+      flex-wrap: nowrap;
+      min-width: 0;
+      gap: var(--space-8);
+    }
+    li {
+      flex: none;
+      gap: var(--space-8);
+    }
+    li:nth-child(n + 3):not(:last-child) {
+      display: none;
+    }
+    li:last-child {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    li:last-child > [aria-current] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
   a:active {
     color: var(--color-light-0);
   }

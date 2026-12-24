@@ -34,7 +34,11 @@ const { title, lead, steps } = Astro.props;
 <style>
   .steps {
     position: relative;
-    margin-bottom: var(--space-48); /* panels below sit 48px lower (Figma 49px) */
+    margin-bottom: var(--gutter-panel); /* the panel gap (Figma 49px) */
+  }
+  /* the panel sits inside this section, so .panel + .panel can't keep the two apart */
+  :global(.panel) + .steps {
+    margin-top: var(--gutter-panel);
   }
   .steps__inner {
     padding-block: var(--section-space-l) var(--section-space-m);
@@ -54,16 +58,16 @@ const { title, lead, steps } = Astro.props;
   .steps__track > li {
     scroll-snap-align: start;
   }
-  /* Figma: the hand hangs 45px over the panel's edge, 86px below the top of the photos.
+  /* The hand hangs a good third over the panel's edge, as in Figma.
      The 👈 mirrors it on the left (not in Figma; feedback 2026-10-24). */
   .steps :global(.steps__nav) {
     position: absolute;
-    top: 27.6875rem; /* 443px */
+    top: 29.25rem; /* centre stays where Figma has it */
   }
   .steps :global(.steps__nav--next) {
-    right: max(0px, (100% - var(--width-panel)) / 2 - 45px); /* never past the screen edge */
+    right: max(0px, (100% - var(--width-panel)) / 2 - 27px); /* never past the screen edge */
   }
   .steps :global(.steps__nav--prev) {
-    left: max(0px, (100% - var(--width-panel)) / 2 - 45px);
+    left: max(0px, (100% - var(--width-panel)) / 2 - 27px);
   }
 </style>

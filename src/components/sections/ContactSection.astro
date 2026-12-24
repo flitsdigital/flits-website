@@ -56,17 +56,18 @@ const { title, lead } = Astro.props;
   .contact__widgets > :global(.slot) {
     align-self: stretch; /* as tall as the clock next to it */
   }
-  /* Tablet: the side column is 3 columns → clock 2 + weather 1 */
+  /* Tablet: the side column is 3 columns; one column is too narrow for a widget, so clock and widget share it */
   @media (max-width: 991px) {
     .contact__widgets {
-      grid-template-columns: var(--span-2) var(--span-1);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .contact__widgets > :global(*) {
+    /* Class twice: has to beat the clock's and the slot's own width, whatever order the CSS loads in */
+    .contact__widgets.contact__widgets > :global(*) {
       width: 100%;
     }
   }
   /* Phone: the form is what matters, so it comes straight after the title and lead; clock and
-     weather follow (the clock across, the weather on 2 columns) */
+     weather follow side by side, the wide widget across under them */
   @media (max-width: 767px) {
     .contact {
       grid-template-columns: minmax(0, 1fr);
@@ -83,14 +84,15 @@ const { title, lead } = Astro.props;
     }
     .contact__side :global(.contact__wide) {
       order: 4; /* after the form and the clock/weather row, like the other widgets */
+      margin-top: calc(var(--grid-gap) - var(--space-32)); /* the widgets keep one gap among themselves */
     }
     .contact__widgets {
       order: 3;
       margin-top: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .contact__widgets > :global(.clock) {
-      grid-column: 1 / -1;
+    .contact__widgets > :global(.slot) {
+      min-width: 0;
     }
   }
 </style>

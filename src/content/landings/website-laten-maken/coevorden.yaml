@@ -11,7 +11,7 @@ page:
   heroMedia:
     type: photoPhone
     photo: ../../../assets/images/case/kaasloods28/foto-rik-toonbank.jpg
-    screen: ../../../assets/website/screen-1.png
+    alt: Rik Helmich achter de toonbank van Kaasloods28
   blocks:
     - type: split
       eyebrow: Kaasloods28, Friesestraat 28
@@ -22,30 +22,28 @@ page:
       actions:
         - { label: Bekijk de case, href: '/projecten/kaasloods28' }
         - { label: Plan een gesprek, href: '/contact', variant: secondary }
-      phones:
-        - { screen: ../../../assets/website/screen-2.png, x: 130, y: 136, width: 435 }
+      photo: { image: ../../../assets/images/case/kaasloods28/foto-DSC00955.jpg, alt: 'Aangesneden punten kaas op een kaaswiel in de winkel' }
     - type: features
       title: Wat een winkel aan zijn website heeft
       lead: Drie dingen uit het werk voor Kaasloods28 die voor elke winkel of horecazaak in Coevorden gelden.
       variant: services
       items:
-        - { icon: brush, title: 'Foto’s uit je eigen zaak', text: 'Mensen komen voor wat ze zien. Daarom fotograferen we bij jou, en gebruiken we geen stockfoto’s.' }
-        - { icon: quote, title: Iets wat elke maand wisselt, text: 'De kaas van de maand is een vast blok op de site. Er komt elke maand een nieuwe kaas in, zonder dat de pagina opnieuw gebouwd wordt.' }
-        - { icon: checklist-search, title: Adres en route bovenaan, text: 'Wie je zoekt, wil weten waar je zit en wanneer je open bent. Dat staat op de eerste pagina, niet verstopt onder Contact.' }
+        - { icon: camera, title: 'Foto’s uit je eigen zaak', text: 'Mensen komen voor wat ze zien. Daarom fotograferen we bij jou, en gebruiken we geen stockfoto’s.' }
+        - { icon: calendar, title: Iets wat elke maand wisselt, text: 'De kaas van de maand is een vast blok op de site. Er komt elke maand een nieuwe kaas in, zonder dat de pagina opnieuw gebouwd wordt.' }
+        - { icon: pin, title: Adres en route bovenaan, text: 'Wie je zoekt, wil weten waar je zit en wanneer je open bent. Dat staat op de eerste pagina, niet verstopt onder Contact.' }
     - type: split
       title: Wat we je niet beloven
       body:
         - Een plek bovenaan in Google kan niemand garanderen, ook wij niet. Wat we wel doen is een snelle site bouwen waarop duidelijk staat wat je verkoopt en waar je zit. Daar begint lokale vindbaarheid mee.
         - Cijfers over Kaasloods28 hebben we nog niet. De site staat live en Rik kreeg er veel leuke reacties op. Zodra we bezoekers en klikken op route en bellen kunnen laten zien, staan ze in de case.
       mediaSide: left
-      phones:
-        - { screen: ../../../assets/website/screen-4.png, x: 130, y: 136, width: 435 }
+      photo: { image: ../../../assets/images/case/kaasloods28/foto-DSC01457.jpg, alt: 'Stapel kaaswielen van Karakter en Stompetoren Grand Cru bij het winkelraam' }
     - type: faq
       title: Vragen uit Coevorden
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
       items:
-        - { question: Komen jullie naar Coevorden?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je zaak. Voor Kaasloods28 fotografeerden we in de winkel aan de Friesestraat.' }
-        - { question: Hebben jullie al voor een bedrijf in Coevorden gewerkt?, answer: 'Ja, voor Kaasloods28. We ontwierpen en bouwden de website en maakten de foto’s. De case staat bij onze projecten.' }
+        - { question: Komen jullie naar Coevorden?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je zaak. Zo zien bezoekers online hoe het er bij jou echt uitziet.' }
+        - { question: Hebben jullie al voor een bedrijf in Coevorden gewerkt?, answer: 'Ja. We ontwierpen en bouwden een website voor een winkel in Coevorden en maakten ook de foto’s. De case staat bij onze projecten.' }
         - { question: Kan ik zelf iets aanpassen op de site?, answer: 'Ja. Welk systeem daarvoor het handigst is, hangt af van hoe vaak je iets wijzigt. Dat bespreken we in het eerste gesprek.' }
         - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en of we ook de foto’s maken. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
     - type: contact

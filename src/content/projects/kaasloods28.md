@@ -6,9 +6,10 @@ tags: [Website, Webdesign, Fotografie]
 types: [Websites, Foto]
 sector: Retail
 related: [website-laten-maken, foto-en-video]
-cover: ../../assets/images/case/kaasloods28/foto-rik-toonbank.jpg
+cover: ../../assets/images/case/kaasloods28/foto-winkel-rik.jpg
 caseStudy:
   heroTitle: Een nieuwe kaaswinkel in Coevorden, vanaf dag één herkenbaar online
+  seoTitle: Website voor kaaswinkel Kaasloods28 in Coevorden
   alts:
     d02-site-op-sfeerfoto: Homepage van kaasloods28.nl met de kop De beste kaas van Coevorden
     foto-DSC01457: Stapel kaaswielen van Karakter en Stompetoren Grand Cru bij het winkelraam
@@ -25,8 +26,8 @@ caseStudy:
     v06-volledige-pagina: Drie delen van de homepage van kaasloods28.nl naast elkaar
     m02-twee-schermen: Mobiele weergave van kaasloods28.nl met het blok De kaas van de maand
     m03-mobiele-uitsnede: Mobiele kaart van Stompetoren Grand Cru met knoppen Vorige en Volgende
-    foto-winkel-rik: Interieur van Kaasloods28 met kaaswielen en Rik Helmich achter de toonbank
-  hero: ../../assets/images/case/kaasloods28/foto-rik-toonbank.jpg
+    foto-rik-portret: Rik Helmich lachend achter de toonbank van Kaasloods28, met kaaswielen op de planken
+  hero: ../../assets/images/case/kaasloods28/foto-winkel-rik.jpg
   share: ../../assets/images/case/kaasloods28/d02-site-op-sfeerfoto.jpg
   website: https://kaasloods28.nl/
   intro:
@@ -59,7 +60,7 @@ caseStudy:
     title: Live, met de eerste reacties binnen
     body:
       - 'De site staat live op kaasloods28.nl. Rik kreeg er veel leuke reacties op.'
-    image: ../../assets/images/case/kaasloods28/foto-winkel-rik.jpg
+    image: ../../assets/images/case/kaasloods28/foto-rik-portret.jpg
   stats:
     title: Van kennismaking tot fotoshoot in de winkel
     lead: Rik kwam via via bij ons, toen hij een kaaswinkel ging beginnen. We kwamen langs en fotografeerden de kaas, de schappen en Rik zelf. Zo zie je online wat je in de winkel krijgt.

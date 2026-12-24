@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Prose from '../atoms/Prose.astro';
 import Heading from '../atoms/Heading.astro';
 import shape from '../../assets/shapes/bolt-split.svg';
@@ -8,16 +10,20 @@ interface Props {
   body: string[];
   /** Side the dark media block bleeds to. */
   mediaSide?: 'right' | 'left';
+  /** One photo filling the media block, instead of phones in the slot. */
+  photo?: { image: ImageMetadata; alt: string };
+  /** Anchor, for a link straight to this section. */
+  id?: string;
   class?: string;
 }
 
-const { title, body, mediaSide = 'right', class: className } = Astro.props;
+const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.props;
 ---
 
 <!-- Figma 1:2754 + 1:2764 (social), 1:2956/1:2977 and 1:2962/1:3127 (website):
      600px text column + a 696×824 dark block running to the viewport edge, phones inside.
      Slots: eyebrow (avatars or a badge), actions (buttons), media (absolutely placed PhoneMockups). -->
-<section class:list={['split', `split--media-${mediaSide}`, className]}>
+<section id={id} class:list={['split', `split--media-${mediaSide}`, className]}>
   <div class="split__text">
     <slot name="eyebrow" />
     <div class="split__copy">
@@ -27,7 +33,13 @@ const { title, body, mediaSide = 'right', class: className } = Astro.props;
     {Astro.slots.has('actions') && <div class="split__actions"><slot name="actions" /></div>}
   </div>
   <div class="split__media" data-theme="dark">
-    <img class="split__shape" src={shape.src} width={shape.width} height={shape.height} alt="" />
+    {
+      photo ? (
+        <Image class="split__photo" src={photo.image} alt={photo.alt} widths={[640, 960, 1392]} sizes={`(max-width: 991px) max(100vw, ${Math.round((30 * photo.image.width) / photo.image.height)}rem), 50vw`} />
+      ) : (
+        <img class="split__shape" src={shape.src} width={shape.width} height={shape.height} alt="" />
+      )
+    }
     <slot name="media" />
   </div>
 </section>
@@ -38,8 +50,6 @@ const { title, body, mediaSide = 'right', class: className } = Astro.props;
     grid-template-columns: var(--span-6) minmax(0, 1fr); /* text on 6 columns · media from the 7th to the edge */
     align-items: center;
     column-gap: var(--grid-gap);
-    max-width: 90rem; /* the 1440 Figma frame: past it the section stays in one centred block */
-    margin-inline: auto;
     padding-block: var(--section-space-l);
   }
   .split__text {
@@ -62,6 +72,11 @@ const { title, body, mediaSide = 'right', class: className } = Astro.props;
     height: 51.5rem; /* 824px */
     overflow: hidden;
   }
+  .split__media :global(.split__photo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .split__shape {
     position: absolute;
     top: 307px;
@@ -72,7 +87,7 @@ const { title, body, mediaSide = 'right', class: className } = Astro.props;
   }
   /* Media right: text starts on the first column, block flush with the right edge */
   .split--media-right {
-    padding-left: calc((min(100%, 90rem) - var(--grid-width)) / 2); /* % is the page; the split stops at 1440 */
+    padding-left: calc((100% - var(--grid-width)) / 2);
   }
   .split--media-right .split__media {
     width: 100%;
@@ -81,21 +96,28 @@ const { title, body, mediaSide = 'right', class: className } = Astro.props;
   /* Media left: mirrored */
   .split--media-left {
     grid-template-columns: minmax(0, 1fr) var(--span-6);
-    padding-right: calc((min(100%, 90rem) - var(--grid-width)) / 2);
+    padding-right: calc((100% - var(--grid-width)) / 2);
   }
   .split--media-left .split__media {
     order: -1;
     width: 100%;
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
   }
-  /* Wider than the frame the block no longer reaches the screen edge, so it's rounded all round */
+  /* Wider than the Figma frame: both halves on the grid, so the block ends where the cards and photos do */
   @media (min-width: 1441px) {
+    .split--media-right,
+    .split--media-left {
+      padding-inline: calc((100% - var(--grid-width)) / 2);
+    }
     .split .split__media {
       border-radius: var(--radius-md);
     }
   }
   /* Tablet and phone: text above the media, both across the grid (3 columns is too narrow for the title) */
   @media (max-width: 991px) {
+    .split {
+      scroll-margin-top: var(--space-64); /* an anchor link stops below the floating menu bar */
+    }
     .split--media-right,
     .split--media-left {
       grid-template-columns: minmax(0, 1fr);

@@ -22,7 +22,7 @@ export const pools: Record<SlotSize, WidgetId[]> = {
 
 /** The slots on the site, for the overview on /widgets. */
 export const slots: { id: string; size: SlotSize; where: string }[] = [
-  { id: 'team', size: 'square', where: 'TeamSection (home, over ons), naast de eerste teamfoto' },
+  { id: 'team', size: 'square', where: 'TeamSection (home) naast de eerste teamfoto, TeamStories (over ons) onder het verhaal van Jordi' },
   { id: 'contact', size: 'square', where: 'ContactSection (contact, diensten), naast de klok' },
   { id: 'contact-wide', size: 'wide', where: 'ContactSection, onder de klok (kerst in seizoen, anders reviews, kantoor, stories of studio-post)' },
 ];

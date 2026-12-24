@@ -14,8 +14,8 @@ const { href, image, label, class: className } = Astro.props;
 ---
 
 <a class:list={['service-card', className]} href={href}>
-  <!-- A 3:2 photo in the 600×531 card is cropped on width, so it renders 531 × 1.5 ≈ 800px wide -->
-  <Image src={image} alt="" width={1600} widths={[800, 1600]} sizes="800px" />
+  <!-- A 3:2 photo in the square card is cropped on width, so it renders 1.5 × the card -->
+  <Image src={image} alt="" width={1600} widths={[800, 1200, 1600]} sizes="(max-width: 991px) 100vw, 600px" />
   <span class="service-card__label"><Heading as="span" size="24">{label}</Heading></span>
 </a>
 
@@ -23,7 +23,8 @@ const { href, image, label, class: className } = Astro.props;
   .service-card {
     position: relative;
     display: block;
-    aspect-ratio: 600 / 531;
+    container-type: inline-size; /* the label scales with the card */
+    aspect-ratio: 1;
     border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--color-light-0);
@@ -57,15 +58,28 @@ const { href, image, label, class: className } = Astro.props;
     bottom: 12px;
     display: grid;
     place-items: center;
-    padding: var(--space-24);
+    text-align: center;
+    padding: var(--space-24) var(--space-12);
     border-radius: var(--radius-sm);
     background: var(--color-light-0);
     color: var(--color-dark-900);
   }
 
+  .service-card__label :global(.heading) {
+    font-size: min(1.5rem, 6.2cqi); /* "Websites & webshops" stays on one line */
+  }
+
+  @media (max-width: 991px) {
+    .service-card {
+      aspect-ratio: 2 / 1; /* tablet: the cards are stacked, full width */
+    }
+  }
   @media (max-width: 767px) {
+    .service-card {
+      aspect-ratio: 600 / 531;
+    }
     .service-card__label {
-      padding: var(--space-16);
+      padding-block: var(--space-16);
     }
   }
 </style>

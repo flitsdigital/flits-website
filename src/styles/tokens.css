@@ -51,11 +51,12 @@
 
   /* @group Typografie — display (PP Right Grotesk Wide Black, naam = px in Figma)
      The larger sizes are fluid: the Figma size at 1440px, a mobile size (inferred) at 375px. */
-  --text-display-116: 900 clamp(3.25rem, 1.835rem + 6.036vw, 7.268rem)/0.9 var(--font-display); /* 116.284px */
-  --text-display-96: 900 clamp(2.875rem, 1.775rem + 4.695vw, 6rem)/0.9 var(--font-display);
-  --text-display-76: 900 clamp(2.5rem, 1.708rem + 3.38vw, 4.75rem)/0.9 var(--font-display);
-  --text-display-64: 900 clamp(2.25rem, 1.634rem + 2.629vw, 4rem)/0.9 var(--font-display);
-  --text-display-48: 900 clamp(2rem, 1.648rem + 1.502vw, 3rem)/0.9 var(--font-display); /* case results */
+  /* The vw term only wins under 375px (small phones): the titles shrink along, so one long word still fits */
+  --text-display-116: 900 min(15.6vw - 0.40625rem, clamp(3.25rem, 1.835rem + 6.036vw, 7.268rem))/0.9 var(--font-display); /* 116.284px */
+  --text-display-96: 900 min(13.8vw - 0.359375rem, clamp(2.875rem, 1.775rem + 4.695vw, 6rem))/0.9 var(--font-display);
+  --text-display-76: 900 min(12vw - 0.3125rem, clamp(2.5rem, 1.708rem + 3.38vw, 4.75rem))/0.9 var(--font-display);
+  --text-display-64: 900 min(10.8vw - 0.28125rem, clamp(2.25rem, 1.634rem + 2.629vw, 4rem))/0.9 var(--font-display);
+  --text-display-48: 900 min(9.6vw - 0.25rem, clamp(2rem, 1.648rem + 1.502vw, 3rem))/0.9 var(--font-display); /* case results */
   --text-display-36: 900 clamp(1.75rem, 1.574rem + 0.7512vw, 2.25rem)/1.1 var(--font-display);
   --text-display-30: 900 1.8619rem/0.9 var(--font-display); /* 29.79px logowall CTA */
   --text-display-24: 900 1.5rem/0.9 var(--font-display);
@@ -120,7 +121,6 @@
   /* @group Layout */
   --container-max: 78rem; /* 1248px */
   --container-narrow: 51.0625rem; /* 817px */
-  --panel-max: 84rem; /* 1344px */
   /* Fluid from 375px (mobile, inferred — Figma is desktop only) to 1440px (Figma) */
   --gutter: clamp(1.25rem, 7.136vw - 0.4225rem, 6rem);
   --gutter-panel: clamp(0.5rem, 3.756vw - 0.3803rem, 3rem);
@@ -149,7 +149,7 @@
   /* Ready-made widths: the one place the mobile phase changes gutters */
   --width-content: min(100% - 2 * var(--gutter), var(--container-max));
   --width-narrow: min(100% - 2 * var(--gutter), var(--container-narrow));
-  --width-panel: min(100% - 2 * var(--gutter-panel), var(--panel-max));
+  --width-panel: calc(100% - 2 * var(--gutter-panel)) /* every panel, on every screen; the content keeps the grid */;
   /* Content of the first section starts below the overlaying navbar (Figma: 152px) */
   --page-top: clamp(7rem, 6.12rem + 3.756vw, 9.5rem);
 

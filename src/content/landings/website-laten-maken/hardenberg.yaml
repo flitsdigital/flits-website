@@ -11,8 +11,8 @@ page:
     - Hardenberg ligt net over de provinciegrens, wij zitten in Emmen. Voor het gesprek en de foto’s komen we naar je toe.
   heroMedia:
     type: photoPhone
-    photo: ../../../assets/website/photo.jpg
-    screen: ../../../assets/website/screen-3.png
+    photo: ../../../assets/website/overleg-bij-laptop.jpg
+    screen: ../../../assets/website/screen-kaasloods28.png
   blocks:
     - type: split
       eyebrow: Vanuit Emmen naar Hardenberg
@@ -23,17 +23,15 @@ page:
       actions:
         - { label: Plan een gesprek, href: '/contact' }
         - { label: Meer over onze websites, href: '/diensten/website-laten-maken', variant: secondary }
-      phones:
-        - { screen: ../../../assets/website/screen-3.png, device: left, x: 71, y: 47, width: 325 }
-        - { screen: ../../../assets/website/screen-4.png, x: 256, y: 310, width: 370 }
+      photo: { image: ../../../assets/images/services/fotos-kiezen-op-laptop.jpg, alt: 'Twee mensen kiezen samen foto’s uit op een laptop' }
     - type: features
       title: Welke website past bij jouw bedrijf?
       lead: We bouwen in drie systemen. Welke het wordt, hangt af van wat je er na de oplevering zelf mee wilt doen.
       variant: services
       items:
-        - { icon: quote, title: 'Webflow: zelf pagina’s aanpassen', text: 'Voor wie vaak iets wijzigt. Bij Chaos in de Venen past het bestuur datum, teksten en foto’s zelf aan.' }
-        - { icon: checklist-search, title: 'Astro: snel en met koppelingen', text: 'Voor een site die gegevens ophaalt. Bij RPM Edelmetaal verversen de goudprijzen drie keer per dag vanzelf.' }
-        - { icon: brush, title: 'Shopify: verkopen', text: 'Voor een webshop. Bij Chocodoki stel je online je eigen bonbondoos samen.' }
+        - { icon: pencil, title: 'Webflow: zelf pagina’s aanpassen', text: 'Voor wie vaak iets wijzigt. Bij Chaos in de Venen past het bestuur datum, teksten en foto’s zelf aan.' }
+        - { icon: gauge, title: 'Astro: snel en met koppelingen', text: 'Voor een site die gegevens ophaalt. Bij RPM Edelmetaal verversen de goudprijzen drie keer per dag vanzelf.' }
+        - { icon: bag, title: 'Shopify: verkopen', text: 'Voor een webshop. Bij Chocodoki stel je online je eigen bonbondoos samen.' }
     - type: projects
       title: Websites die wij hebben gemaakt
       ticker: [Website laten maken in Hardenberg]
@@ -43,7 +41,7 @@ page:
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
       items:
         - { question: Komen jullie naar Hardenberg voor een gesprek?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je toe. Overleg tussendoor gaat meestal per app of mail.' }
-        - { question: Werken jullie ook buiten Drenthe?, answer: 'Ja. We werken het meest in Drenthe, maar bouwden ook de site van RPM Edelmetaal in Sneek en filmden in het Friese Surhuisterveen.' }
+        - { question: Werken jullie ook buiten Drenthe?, answer: 'Ja. We werken het meest in Drenthe, maar bouwden ook een website voor een bedrijf in Sneek en filmden in Surhuisterveen.' }
         - { question: Welk systeem raden jullie aan?, answer: 'Dat hangt af van wat je zelf wilt kunnen. Wil je zelf pagina’s aanpassen, dan Webflow. Heeft de site koppelingen nodig, dan Astro. Wil je verkopen, dan Shopify.' }
         - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en van het systeem. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
     - type: contact

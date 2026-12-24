@@ -121,7 +121,9 @@ const star = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9
   /* Touch: a taller, wider invisible hit area per dot (the dots stay 6px) */
   @media (pointer: coarse) {
     .reviews-w__dots {
-      gap: var(--space-12);
+      right: var(--space-12); /* all dots stay inside the card, however many reviews there are */
+      justify-content: space-between;
+      gap: 0;
     }
     .reviews-w__dots button {
       position: relative;
@@ -129,7 +131,7 @@ const star = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9
     .reviews-w__dots button::after {
       content: '';
       position: absolute;
-      inset: -1rem -0.375rem;
+      inset: -1rem -0.1875rem;
     }
   }
   .reviews-w__dots button:focus-visible {

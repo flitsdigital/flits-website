@@ -16,7 +16,9 @@ interface Props {
 }
 
 const { breadcrumb, title, intro, size = 'l', mediaOverlap = 106 } = Astro.props;
-const hasMedia = Astro.slots.has('media');
+// Not slots.has(): a page passes `{media && …}`, so the slot exists while it renders nothing
+const mediaHtml = (await Astro.slots.render('media'))?.trim();
+const hasMedia = Boolean(mediaHtml);
 ---
 
 <!-- Figma 1:2220 / 1:2885: dark 571px hero, breadcrumb + title + intro centred -->
@@ -30,7 +32,7 @@ const hasMedia = Astro.slots.has('media');
     </div>
   </div>
 </section>
-{hasMedia && <HeroMedia overlap={mediaOverlap}><slot name="media" /></HeroMedia>}
+{hasMedia && <HeroMedia overlap={mediaOverlap}><Fragment set:html={mediaHtml} /></HeroMedia>}
 
 <style>
   .hero-page {
@@ -45,6 +47,7 @@ const hasMedia = Astro.slots.has('media');
   .hero-page__content {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* a one-line breadcrumb shortens instead of widening the text */
     justify-items: center;
     gap: var(--space-24);
     width: var(--span-10);
@@ -58,6 +61,7 @@ const hasMedia = Astro.slots.has('media');
   .hero-page__intro {
     justify-self: center;
     width: var(--span-8);
+    text-wrap: balance;
     color: var(--color-light-100);
   }
   .hero-page--l .hero-page__intro {

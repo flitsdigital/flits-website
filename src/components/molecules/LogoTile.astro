@@ -5,16 +5,19 @@ interface Props {
   /** Omit logo + name for the yellow call-to-action tile (its text goes in the slot). */
   logo?: ImageMetadata;
   name?: string;
+  /** Makes the whole tile a link (call-to-action tile); /contact opens as a page, not the pop-up. */
+  href?: string;
   class?: string;
 }
 
-const { logo, name = '', class: className } = Astro.props;
+const { logo, name = '', href, class: className } = Astro.props;
+const Tag = href ? 'a' : 'div';
 ---
 
 <!-- Figma 1:1772: a logo centred in a 276×216 white rounded tile (logowall, logo fan) -->
-<div class:list={['logo-tile', { 'logo-tile--cta': !logo }, className]}>
+<Tag href={href} data-no-modal={href ? '' : undefined} class:list={['logo-tile', { 'logo-tile--cta': !logo }, className]}>
   {logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={name} loading="lazy" /> : <slot />}
-</div>
+</Tag>
 
 <style>
   .logo-tile {
@@ -38,5 +41,15 @@ const { logo, name = '', class: className } = Astro.props;
     letter-spacing: var(--tracking-display);
     text-align: center;
     text-transform: uppercase;
+    transition:
+      color var(--duration-s) var(--ease-out),
+      background-color var(--duration-s) var(--ease-out);
+  }
+  /* Same colour swap as the buttons */
+  @media (hover: hover) and (pointer: fine) {
+    a.logo-tile--cta:is(:hover, :focus-visible) {
+      background: var(--color-dark-900);
+      color: var(--color-brand-500);
+    }
   }
 </style>

@@ -22,6 +22,8 @@ export async function getStaticPaths() {
 const { project, caseStudy: cs, review, Content, related: more, year } = await getCase(Astro.params.slug);
 const founders = avatarsOf(await getFounders());
 const alt = photoAlt(cs.alts);
+// A webshop case also points to the webshop page, which is a landing and not a service
+const shop = project.data.types.includes('Webshops') ? [{ label: 'Webshop laten maken', href: '/webshop-laten-maken' }] : [];
 const related = (await getServices()).filter((s) => project.data.related.some((r) => r.id === s.id)).map((s) => ({ label: s.data.label, href: serviceHref(s.id) }));
 const share = await getImage({ src: cs.share ?? cs.hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const path = `/projecten/${project.id}`;
@@ -39,7 +41,7 @@ const schema = [
 ---
 
 <PageLayout
-  title={`${cs.heroTitle} — Flits`}
+  title={`${cs.seoTitle ?? cs.heroTitle} — Flits`}
   description={description}
   schema={schema}
   image={share.src}
@@ -48,7 +50,7 @@ const schema = [
   backLink={{ label: 'Terug naar projecten', href: '/projecten' }}
 >
   <CaseHero image={cs.hero} client={project.data.client} year={year} title={cs.heroTitle} />
-  <CaseIntro title={cs.intro.title} services={cs.intro.services} website={cs.website} related={related}><Content /></CaseIntro>
+  <CaseIntro title={cs.intro.title} services={cs.intro.services} website={cs.website} related={[...shop, ...related]}><Content /></CaseIntro>
   {cs.board.length > 0 && <CaseBoard blocks={cs.board} alt={alt} />}
   {cs.results && <CaseResults avatars={founders} eyebrow="De resultaten spreken voor zich" {...cs.results} alt={cs.results.image && alt(cs.results.image)} />}
   {cs.stats && <StatsPanel avatars={founders} eyebrow="Wat hebben we bereikt?" title={cs.stats.title} lead={cs.stats.lead} stats={cs.stats.items} />}

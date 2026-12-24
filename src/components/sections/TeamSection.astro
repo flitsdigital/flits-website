@@ -1,11 +1,11 @@
 ---
+import Button from '../atoms/Button.astro';
 import SectionHeader from '../molecules/SectionHeader.astro';
 import type { CollectionEntry } from 'astro:content';
 import TeamCard from '../molecules/TeamCard.astro';
 import WidgetSlot from '../molecules/WidgetSlot.astro';
 import ClockWidget from '../molecules/ClockWidget.astro';
 import MapWidget from '../molecules/MapWidget.astro';
-import BgShapes from '../atoms/BgShapes.astro';
 
 type Member = CollectionEntry<'team'>;
 
@@ -14,18 +14,17 @@ interface Props {
   lead: string;
   /** [left-column member, right-column member] */
   members: [Member, Member];
-  /** surface: home (grey block, rounded top) · light: over ons (page background, 2% bolts) */
-  theme?: 'surface' | 'light';
 }
 
-const { title, lead, members, theme = 'surface' } = Astro.props;
+const { title, lead, members } = Astro.props;
 ---
 
-<section class:list={['team', `team--${theme}`]} data-theme={theme}>
-  {theme === 'light' && <BgShapes tone="light" leftTop={343} rightTop={-461} leftX={-885} rightX={195.5} />}
+<section class="team" data-theme="surface">
   <div class="team__grid">
     <div class="team__col">
-      <SectionHeader title={title} lead={lead} softLead span={7} align="start" spaced={false} />
+      <SectionHeader title={title} lead={lead} softLead span={7} align="start" spaced={false}>
+        <Button slot="actions" href="/over-ons">Meer over ons</Button>
+      </SectionHeader>
       <div class="team__row team__row--top">
         <WidgetSlot id="team" size="square" fallback="weather" />
         <TeamCard image={members[0].data.photo} name={members[0].data.name} role={members[0].data.role} tagSide="right" />
@@ -43,15 +42,11 @@ const { title, lead, members, theme = 'surface' } = Astro.props;
 
 <style>
   .team {
-    position: relative;
     padding-block: var(--section-space-xl) var(--section-space-l);
-  }
-  .team--surface {
     border-radius: var(--radius-section) var(--radius-section) 0 0;
   }
   /* Figma collage (node 1:1177) on the grid: 7 + 5 columns; weather 2 + card 5; clock 2 + map 3 */
   .team__grid {
-    position: relative; /* above the bolts */
     display: grid;
     grid-template-columns: var(--span-7) var(--span-5);
     column-gap: var(--grid-gap);
@@ -62,13 +57,20 @@ const { title, lead, members, theme = 'surface' } = Astro.props;
     display: flex;
     flex-direction: column;
   }
+  .team__col :global(.section-header__actions) {
+    justify-content: flex-start;
+  }
+  .team__col > :global(.team-card) {
+    flex: 1 0 auto; /* grows along, so both columns end at the same height */
+  }
   .team__row {
     display: flex;
   }
   .team__row--top {
     gap: var(--grid-gap);
     align-items: flex-start;
-    margin-top: auto; /* card aligns to its 441px partner in the right column */
+    margin-top: auto; /* card aligns to its partner in the right column */
+    padding-top: var(--space-48);
   }
   .team__row--top > :global(.team-card) {
     flex: 1;

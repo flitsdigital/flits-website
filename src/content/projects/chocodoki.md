@@ -41,12 +41,12 @@ caseStudy:
     - ../../assets/images/case/chocodoki/allergenen.jpg
     - ../../assets/images/case/chocodoki/bonbon-kaarten.jpg
   results:
-    title: Live, en klaar voor de kerst
+    title: Live, en klaar om te bestellen
     body:
       - De webshop staat live. Je kiest een doos van 6, 12 of 15 bonbons, vult hem met je eigen smaken, kiest een wrapper en schrijft er een boodschap bij. Filter op chocoladesoort en allergenen, dan zie je meteen wat je kunt geven.
     video:
       src: https://vz-c3a5e4d9-74d.b-cdn.net/b1953260-4b69-4a9f-89c5-2086829b0b5f/playlist.m3u8
-      poster: https://vz-c3a5e4d9-74d.b-cdn.net/b1953260-4b69-4a9f-89c5-2086829b0b5f/thumbnail.jpg
+      poster: https://vz-c3a5e4d9-74d.b-cdn.net/b1953260-4b69-4a9f-89c5-2086829b0b5f/thumbnail_2.jpg
       title: De webshop van Chocodoki
       uploaded: 2026-10-27T11:16:34Z # upload date at Bunny
   stats:

@@ -1,5 +1,5 @@
 # Grafische vormgeving: no Figma page yet. Layout from the designed service pages; copy from the old Webflow page /diensten/branding.
-order: 3
+order: 4
 label: Grafische vormgeving
 summary: Logo, huisstijl en drukwerk, ontworpen door de mensen die ook je website bouwen.
 page:
@@ -9,25 +9,48 @@ page:
   description: Logo of huisstijl laten maken? Flits uit Emmen ontwerpt je logo, huisstijl, drukwerk en social posts, zodat je overal herkenbaar bent.
   intro:
     - Of je nu net begint of al jaren bezig bent, wij ontwerpen een logo, huisstijl en drukwerk die laten zien wie je bent. Door dezelfde mensen die je website en content maken.
+  heroMedia:
+    type: photoPhone
+    photo: ../../assets/images/services/branding/betterwork-gevelbord.jpg
+    alt: Gevelbord met het logo van BetterWork op een bakstenen muur
   blocks:
+    - type: split
+      eyebrow: Logo en huisstijl
+      title: Waarom een eigen huisstijl?
+      body:
+        - Je uitstraling bepaalt of klanten je onthouden en vertrouwen. Vaak zien ze je logo, je bus of je kaartje voordat ze jou spreken.
+        - Voor BetterWork ontwierpen we een huisstijl die overal terugkomt. Op het visitekaartje zie je hetzelfde oranje en hetzelfde beeldmerk als op de gevel.
+      actions:
+        - { label: Ik heb interesse!, href: '#contact' }
+      photo: { image: ../../assets/images/services/branding/betterwork-visitekaartje.jpg, alt: Oranje visitekaartje van BetterWork met een patroon van het beeldmerk }
     - type: features
       title: Wat we voor je ontwerpen
-      lead: Je uitstraling bepaalt of klanten je onthouden en vertrouwen. Daarom ziet alles wat ze van je zien er hetzelfde uit, online en op papier.
+      lead: Van een los logo tot alles waar je naam op staat. Zo ziet het er online en op papier hetzelfde uit.
       variant: services
       items:
         - { icon: brush, title: Logo en huisstijl, text: 'Je logo, kleuren en lettertypes, vastgelegd zodat iedereen ze op dezelfde manier gebruikt.' }
-        - { icon: quote, title: Drukwerk, text: 'Visitekaartjes, flyers, posters, brochures en menukaarten die bij de rest van je merk passen.' }
-        - { icon: instagram, title: Digitale content, text: 'Social posts en advertenties in je eigen stijl, voor elk platform.' }
+        - { icon: card, title: Drukwerk, text: 'Visitekaartjes, flyers, posters, brochures en menukaarten die bij de rest van je merk passen.' }
+        - { icon: phone, title: Digitale content, text: 'Social posts en advertenties in je eigen stijl, voor elk platform.' }
+    - type: split
+      eyebrow: Alles onder één dak
+      title: Dezelfde mensen maken ook je website
+      body:
+        - Laat je je logo hier maken en je website ergens anders, dan moet iemand het vertalen. Bij ons doen dezelfde mensen allebei.
+        - Je kleuren, lettertypes en beelden gaan zo door naar je website, je social posts en je drukwerk. Jij hebt één aanspreekpunt.
+      actions:
+        - { label: Bekijk onze websites, href: '/diensten/website-laten-maken' }
+      mediaSide: left
+      photo: { image: ../../assets/images/services/branding/samen-aan-tafel.jpg, alt: Joery en Jordi kijken samen naar een laptop aan een houten tafel }
     - type: projects
-      title: Ontwerpen die wij maakten
-      ticker: [Grafische vormgeving]
-      projectType: Websites # no case is tagged as branding yet; the website cases show their own identity
+      title: Merken waar we voor werken
+      ticker: [Onze projecten]
+      projectType: Websites # no case is tagged as branding yet
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van eerste schets tot bestanden die je overal kunt gebruiken, met een persoonlijke en duidelijke aanpak.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: Waar staat je bedrijf in de markt en hoe onderscheid je je? }
+        - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: Waar staat je bedrijf in de markt en hoe onderscheid je je? }
         - { image: ../../assets/steps/ontwerp.jpg, title: Ontwerp, text: We werken een paar richtingen uit en kiezen samen. }
     - type: faq
       title: Vragen die we vaak krijgen

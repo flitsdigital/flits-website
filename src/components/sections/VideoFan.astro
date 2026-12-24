@@ -10,10 +10,11 @@ interface Props {
 const { videos } = Astro.props;
 ---
 
-<!-- Figma 1:2564–1:2573 / 1:3172: 400×500 cards on a ∪ arc tilted 18°, sides dimmed 40%,
-     play button on the centre card (plays with sound, pauses once it leaves the centre), hands either side. -->
+<!-- Figma 1:2564–1:2573 / 1:3172, made calmer (feedback 2026-12-24): 320×400 cards on a ∪ arc tilted 6°, sides
+     dimmed 40%, a small play button at the bottom of the centre card (plays with sound, pauses once it leaves
+     the centre), hands either side. -->
 <div class="video-fan">
-  <RadialSlider label="Video's" shape="valley" angle={18} hands={{ item: 'video', belowOnPhone: true }} class="video-fan__slider">
+  <RadialSlider label="Video's" shape="valley" angle={6} hands={{ item: 'video', belowOnPhone: true }} class="video-fan__slider">
     {
       videos.map((video) => (
         <div class="video-fan__card">
@@ -31,16 +32,22 @@ const { videos } = Astro.props;
     overflow-x: clip;
   }
   .video-fan :global(.video-fan__slider) {
-    height: 31.25rem; /* 500px: one card */
+    height: 25rem; /* 400px: one card */
+  }
+  /* Phone: the hands hang under the card, so they need room above the next title */
+  @media (max-width: 767px) {
+    .video-fan {
+      padding-bottom: 7.125rem;
+    }
   }
   /* No position here: the slider makes each card absolute (also the containing block for the veil) */
   .video-fan__card {
-    width: 25rem; /* 400px */
-    height: 31.25rem;
-    border-radius: var(--radius-ml);
+    width: 20rem; /* 320px */
+    height: 25rem;
+    border-radius: var(--radius-md);
     overflow: hidden;
   }
-  /* Sides: 40% black veil and no play button; centre: clear */
+  /* Sides: 40% black veil and no buttons; centre: clear */
   .video-fan__card::after {
     content: '';
     position: absolute;
@@ -52,7 +59,22 @@ const { videos } = Astro.props;
   .video-fan__card[data-radial-slider-active]::after {
     opacity: 0;
   }
-  .video-fan__card:not([data-radial-slider-active]) :global(.bunny-player__playpause) {
+  .video-fan__card:not([data-radial-slider-active]) :global(:is(.bunny-player__playpause, .bunny-player__mute)) {
     visibility: hidden;
+  }
+  /* The middle of the picture holds the captions and the action, so the button and the loading ring sit at the
+     bottom. The whole card still takes the click. */
+  .video-fan__card :global(:is(.bunny-player__playpause, .bunny-player__loading)) {
+    align-items: flex-end;
+    padding-bottom: var(--space-16);
+  }
+  .video-fan__card :global(.bunny-player__big-btn) {
+    width: 3.5rem; /* 56px */
+    height: 3.5rem;
+    padding: 1.0625rem;
+    background-color: var(--color-overlay-dark-40); /* readable on a light shot too */
+  }
+  .video-fan__card :global(.bunny-player__loading-svg) {
+    width: 3.5rem;
   }
 </style>

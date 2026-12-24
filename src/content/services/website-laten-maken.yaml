@@ -1,10 +1,10 @@
 # Website laten maken (Figma 1:2884).
-order: 1
+order: 3
 label: Website laten maken
 summary: Een website op maat, in Webflow of Astro, die je zelf kunt aanpassen.
-teaserLabel: Websites & shops
-teaserImage: ../../assets/images/services/websites-shops.jpg
-teaserOrder: 2
+teaserLabel: Websites & webshops
+teaserImage: ../../assets/steps/bouwen.jpg
+teaserOrder: 3
 page:
   breadcrumb: Websites
   title: Website laten maken?
@@ -14,8 +14,8 @@ page:
     - Wij ontwerpen en bouwen je website helemaal op maat, met de hand en zonder template of AI. Hosting, onderhoud en aanpassingen regelen we ook.
   heroMedia:
     type: photoPhone
-    photo: ../../assets/website/photo.jpg
-    screen: ../../assets/website/screen-1.png
+    photo: ../../assets/website/joery-en-jordi-laptop.jpg
+    screen: ../../assets/website/screen-kaasloods28.png
   blocks:
     - type: split
       eyebrow: Website laten maken?
@@ -24,9 +24,8 @@ page:
         - Wie over je bedrijf hoort, zoekt je eerst even op. Wat er dan op je site staat, bepaalt of iemand belt of doorklikt naar de volgende.
         - Daarom ontwerpen we elke website zelf, met de hand. Geen template en geen ontwerp uit AI, maar een site die past bij hoe jij werkt en bij wat je klanten willen weten.
       actions:
-        - { label: Ik heb interesse!, href: '/contact' }
-      phones:
-        - { screen: ../../assets/website/screen-1.png, x: 130, y: 136, width: 435 }
+        - { label: Ik heb interesse!, href: '#contact' }
+      photo: { image: ../../assets/images/case/frank-van-der-laan/telefoon-hand.jpg, alt: 'Hand met telefoon waarop de mobiele homepage van Truck en Trailer Services staat' }
     - type: projects
       title: Websites die wij hebben gemaakt
       ticker: [Website laten maken?]
@@ -50,19 +49,22 @@ page:
       variant: services
       items:
         - { icon: brush, title: Ontwerp op maat, text: 'Met de hand ontworpen voor jouw bedrijf. Geen template, en geen ontwerp uit AI.' }
-        - { icon: checklist-search, title: Gebouwd om gevonden te worden, text: 'Snelle pagina’s, nette techniek en teksten die Google begrijpt.' }
-        - { icon: quote, title: Uitleg over het beheer, text: 'Je past teksten en foto’s zelf aan. We laten je zien hoe dat werkt.' }
-        - { icon: home, title: Hosting, text: 'Je website draait bij ons. Je hoeft zelf geen server te regelen.' }
-        - { icon: bolt, title: Onderhoud, text: 'We houden je site veilig en up-to-date, zodat hij blijft werken.' }
-        - { icon: arrow-up-right, title: Aanpassingen, text: 'Moet er iets veranderen, dan pakken wij het op. Je hoeft geen webbouwer meer te zoeken.' }
+        - { icon: search, title: Gebouwd om gevonden te worden, text: 'Snelle pagina’s, nette techniek en teksten die Google begrijpt.' }
+        - { icon: pencil, title: Uitleg over het beheer, text: 'Je past teksten en foto’s zelf aan. We laten je zien hoe dat werkt.' }
+        - { icon: server, title: Hosting, text: 'Je website draait bij ons. Je hoeft zelf geen server te regelen.' }
+        - { icon: shield, title: Onderhoud, text: 'We houden je site veilig en up-to-date, zodat hij blijft werken.' }
+        - { icon: wrench, title: Aanpassingen, text: 'Moet er iets veranderen, dan pakken wij het op. Je hoeft geen webbouwer meer te zoeken.' }
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van het eerste gesprek tot een site die live staat. En daarna blijven we je aanspreekpunt.
       items:
         - { image: ../../assets/steps/gesprek.jpg, title: Ontdekkingsgesprek, text: 'We kijken eerst naar wie jij bent, en wat je doet met je bedrijf.' }
-        - { image: ../../assets/steps/onderzoek.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
+        - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ontwerp.jpg, title: Ontwerp, text: 'We ontwerpen je website met de hand. Je ziet het ontwerp voordat we gaan bouwen.' }
         - { image: ../../assets/steps/bouwen.jpg, title: Bouwen, text: We bouwen je website en testen alles op mobiel en desktop. }
     - type: faq
       title: Vragen die we vaak krijgen
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+    - type: contact
+      title: Neem contact met ons op
+      lead: Vertel kort wat je zoekt, dan nemen we binnen een werkdag contact met je op.

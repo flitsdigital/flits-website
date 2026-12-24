@@ -42,7 +42,7 @@ for (const block of blocks) {
             Array.isArray(tile) ? (
               tile.map((half) =>
                 isImage(half) ? (
-                  <Image src={half} alt={alt(half)} widths={[720, 1440]} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <Image src={half} alt={alt(half)} widths={[800, 1440]} sizes="(min-width: 768px) 50vw, 100vw" />
                 ) : (
                   <div class="case-board__text case-board__text--half">
                     <Heading>{half.title}</Heading>

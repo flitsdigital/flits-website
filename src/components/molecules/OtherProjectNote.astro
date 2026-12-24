@@ -1,0 +1,25 @@
+---
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- One line under the three main services (home and /diensten), for everything else: branding, AI, one-off jobs -->
+<Text size="l" class:list={['other-project', className]}>
+  Heb je een ander plan? <a href="/contact" data-underline-link="alt">Kom maar op.</a>
+</Text>
+
+<style>
+  :global(.other-project) {
+    width: var(--grid-width);
+    margin-inline: auto;
+    text-align: center;
+  }
+  :global(.other-project) a {
+    display: inline-block; /* never split over two lines: the underline only follows the last one */
+  }
+</style>

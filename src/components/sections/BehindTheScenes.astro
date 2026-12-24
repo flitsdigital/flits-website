@@ -20,7 +20,7 @@ const centred = [...items.slice(1), ...items.slice(0, 1)];
 <section class="bts" data-theme="dark" data-theme-section="dark">
   <img class="bts__shape" src={shape.src} width={shape.width} height={shape.height} alt="" />
   <Heading class="bts__title">{title}</Heading>
-  <RadialSlider label="Foto's achter de schermen" speed={30} angle={0} hands={{ item: 'foto', tone: 'light' }} class="bts__slider">
+  <RadialSlider label="Foto's achter de schermen" speed={30} angle={0} hands={{ item: 'foto', tone: 'light', belowOnPhone: true }} class="bts__slider">
     {centred.map((item) => <PolaroidCard {...item} />)}
   </RadialSlider>
 </section>
@@ -52,5 +52,14 @@ const centred = [...items.slice(1), ...items.slice(0, 1)];
   .bts :global(.bts__slider) {
     height: 33rem;
     margin-top: var(--section-space-m);
+  }
+  /* Phone: the hands hang under the polaroid */
+  @media (max-width: 767px) {
+    .bts {
+      padding-bottom: 6.125rem;
+    }
+    .bts :global(.bts__slider) {
+      height: min(33rem, 114vw + 2rem); /* follows the narrower polaroid */
+    }
   }
 </style>
