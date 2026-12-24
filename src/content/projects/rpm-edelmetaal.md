@@ -5,9 +5,25 @@ date: 2026-10-01
 tags: [Website, Advertenties]
 types: [Websites, Advertenties]
 sector: Retail
+related: [website-laten-maken]
 cover: ../../assets/images/projects/rpm-edelmetaal.jpg
 caseStudy:
   heroTitle: Een Goudtour door heel Nederland, voor € 0,20 per klik
+  alts:
+    d01-hero-home: Homepage van rpmedelmetaal.nl met live metaalprijzen bovenaan
+    m01-goudtour-mobiel: Mobiele Goudtour-pagina met de kop Goud verkopen, bij jou in de buurt
+    v02-waaier-tourstops: 'Drie tourstops van de Goudtour: Koekange, Zeeland en Scheemda'
+    m03-tourstop-kaart: Kaart van de tourstop in Dongen, bij Café Zalencentrum De Viersprong
+    m02-weekagenda-mobiel: Mobiele weergave van de touragenda op rpmedelmetaal.nl voor week 44
+    d02-goudtour-sfeerfoto: Goudtour-pagina op rpmedelmetaal.nl met de aanhanger en de weekagenda
+    v05-inkoopprijzen: Inkoopprijzen per gram voor zes karaten, van 14 tot 24 karaat
+    v04-b2b-login: Inlogscherm voor zakelijke partners met velden voor e-mail en wachtwoord
+    d03-weekagenda: Weekagenda van de Goudtour met tourstops van maandag tot en met vrijdag
+    v03-element-tegels: 'Drie tegels uit het periodiek systeem: Ag 47, Au 79 en Pt 78'
+    v01-element-tegel: Zwarte tegel met Au 79, het symbool voor goud
+    d04-bento: Onderdelen van het ontwerp, zoals navigatie, elementtegels en een tourstop
+    d05-footer-home: Footer van rpmedelmetaal.nl met pagina-overzicht en openingstijden
+    rpm-edelmetaal: Zwart-gouden aanhanger van RPM Edelmetaal op een parkeerplaats
   hero: ../../assets/images/case/rpm-edelmetaal/tour-wide.jpg
   website: https://rpmedelmetaal.nl
   intro:

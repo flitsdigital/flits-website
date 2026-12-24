@@ -6,13 +6,11 @@ import CopyEmailButton from '../molecules/CopyEmailButton.astro';
 import Heading from '../atoms/Heading.astro';
 import SplitChars from '../atoms/SplitChars.astro';
 import { contact, legal, socials } from '../../data/site';
-import { getServices, serviceHref } from '../../lib/content';
 
-const [firstService] = await getServices();
 const pages = [
   { label: 'Home', href: '/' },
   { label: 'Projecten', href: '/projecten' },
-  { label: 'Diensten', href: serviceHref(firstService.id) },
+  { label: 'Diensten', href: '/diensten' },
   { label: 'Over ons', href: '/over-ons' },
   { label: 'Contact', href: '/contact' },
 ];

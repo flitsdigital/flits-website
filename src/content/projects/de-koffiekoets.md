@@ -5,10 +5,16 @@ date: 2026-03-01
 tags: [Videoadvertenties]
 types: [Video, Advertenties]
 sector: Horeca
+related: [social-media]
 cover: ../../assets/images/projects/koffiekoets.jpg
 caseStudy:
   draft: true # placeholder text and link: publish once the real case is written
   heroTitle: Hoe wij videoadvertenties maakten voor De Koffiekoets
+  alts:
+    koffiekoets-1: Turquoise koffiewagen van De Koffiekoets op het gras in een tuin
+    koffiekoets-3: Kaartje met het logo van De Koffiekoets op een houten plank
+    koffiekoets-2: Barista schenkt opgeschuimde melk in een kartonnen koffiebeker
+    koffiekoets-4: Barista bij de koffiewagen terwijl hij gefilmd wordt
   hero: ../../assets/images/case/koffiekoets-hero.jpg
   website: https://example.com # placeholder: vervang door de echte site van de klant
   intro:

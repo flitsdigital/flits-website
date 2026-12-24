@@ -4,8 +4,8 @@ import { contact, rating, socials } from '../data/site.ts';
 
 type Node = Record<string, unknown>;
 const SITE = 'https://flitsdigital.nl';
-// Page URLs end in a slash like the canonical (Astro's default); files (.jpg, .png) don't
-const abs = (path: string) => new URL(/\/$|\.\w+$/.test(path) ? path : `${path}/`, SITE).href;
+// Same form as the canonical: no trailing slash (trailingSlash: 'never' in astro.config.mjs)
+const abs = (path: string) => new URL(path, SITE).href;
 export const orgId = `${SITE}/#organization`;
 const websiteId = `${SITE}/#website`;
 

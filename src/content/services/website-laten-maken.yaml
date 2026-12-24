@@ -1,12 +1,14 @@
 # Website laten maken (Figma 1:2884). Copy is still the Figma placeholder copy.
 order: 1
 label: Website laten maken
+summary: Een website op maat, in Webflow of Astro, die je zelf kunt aanpassen.
 teaserLabel: Websites & shops
 teaserImage: ../../assets/images/services/websites-shops.jpg
 teaserOrder: 2
 page:
   breadcrumb: Websites
   title: Website laten maken?
+  metaTitle: Website laten maken op maat
   description: Een website of webshop op maat, gebouwd om gevonden te worden en klanten op te leveren. Zonder templates, met een systeem dat je zelf beheert.
   intro:
     - Wij creëren op maat gemaakte websites die precies passen bij jouw bedrijf. Geen kant-en-klare templates, maar een uniek ontwerp en functies die werken voor jou.
@@ -36,7 +38,7 @@ page:
         - Wil je een professionele webshop laten maken die scoort in Google en klanten oplevert? Wij bieden maatwerkoplossingen voor jouw ideale webshop!
         - Een webshop laten maken is dé manier om jouw bedrijf online te laten groeien. Of je nu een startende ondernemer bent of je fysieke winkel wilt uitbreiden naar een digitale omgeving, een goed ontworpen webshop is cruciaal.
       actions:
-        - { label: Meer lezen over webshops, href: '/contact' }
+        - { label: Meer lezen over webshops, href: '/webshop-laten-maken' }
         - { label: Bekijk onze webshops, href: '/projecten', variant: secondary }
       mediaSide: left
       phones:

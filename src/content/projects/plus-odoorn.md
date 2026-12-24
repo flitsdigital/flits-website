@@ -5,9 +5,15 @@ date: 2026-12-01
 tags: [Social media, Fotografie, Video]
 types: [Foto, Video]
 sector: Retail
+related: [social-media, foto-en-video]
 cover: ../../assets/images/case/plus-odoorn/hero-winkel.jpg
 caseStudy:
   heroTitle: Bijna 50.000 views op de eerste drie video's van Plus Odoorn
+  alts:
+    drie-fotos: Aardbeienyoghurt in het schap, het XL-statiegeldpunt en twee kommen soep
+    instagram-feed: Instagramprofiel van Plus Odoorn met drie reels van medewerkers
+    contentdag: Fotograaf legt een medewerker van Plus Odoorn vast in de winkel
+    luchtfoto: Luchtfoto van Plus Odoorn met zonnepanelen op het dak
   hero: ../../assets/images/case/plus-odoorn/hero-winkel.jpg
   intro:
     title: Van standaard Plus naar eigen uitstraling

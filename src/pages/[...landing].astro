@@ -1,0 +1,21 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { serviceHref } from '../lib/content';
+
+// Landing pages (src/content/landings): the file path is the URL, the page itself is a service page.
+export async function getStaticPaths() {
+  return (await getCollection('landings')).map((landing) => ({ params: { landing: landing.id }, props: { landing } }));
+}
+
+const { landing } = Astro.props;
+const service = (await getEntry(landing.data.service))!;
+---
+
+<ServiceLayout
+  serviceId={service.id}
+  label={landing.data.label}
+  page={landing.data.page}
+  path={`/${landing.id}`}
+  crumbs={[{ label: 'Diensten', href: '/diensten' }, { label: service.data.label, href: serviceHref(service.id) }, { label: landing.data.page.breadcrumb }]}
+/>

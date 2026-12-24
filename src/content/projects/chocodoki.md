@@ -5,9 +5,22 @@ date: 2026-02-01
 tags: [Webshop, Shopify]
 types: [Webshops]
 sector: Retail
+related: [website-laten-maken]
 cover: ../../assets/images/projects/chocodoki.jpg
 caseStudy:
   heroTitle: Een webshop waarin je zelf je bonbondoos samenstelt
+  alts:
+    website-home: Homepage van chocodoki.nl met medewerkers die bonbons inpakken
+    iphone-beton: Telefoon op beton met de pagina Maak je eigen bonbondoosje
+    doosje-zijbalk: Zijbalk van de configurator met drie van de zes bonbons gekozen
+    productpagina: Productpagina Maak je eigen bonbondoosje op chocodoki.nl met een doos van zes
+    mobiel-schermen: Twee mobiele schermen van de configurator met smaken en allergeniconen
+    doosje-states: Twee toestanden van het doosje, half gevuld en vol met zes bonbons
+    ui-bento: Onderdelen van de configurator, zoals bonbonkaart, stappenbalk en filters
+    social-post: Social post van Chocodoki met de tekst Maak je eigen bonbondoosje, vanaf €7,95
+    iphone-tafel: Telefoon op een tafel met het bonbonoverzicht van chocodoki.nl
+    allergenen: Drie allergeniconen uit de bonbonconfigurator
+    bonbon-kaarten: Bonbonkaarten van Kokos, Gianduja en marshmallow met allergeniconen
   hero: ../../assets/images/case/chocodoki/iphone-koffie.jpg
   website: https://www.chocodoki.nl
   intro:

@@ -5,9 +5,14 @@ date: 2025-01-01 # placeholder: datum van de editie 2025
 tags: [Video, Drone]
 types: [Video]
 sector: Evenementen
+related: [foto-en-video]
 cover: ../../assets/images/case/starcars-2025/gullwing.jpg
 caseStudy:
   heroTitle: De grootste Mercedes-meeting van Nederland in 36 seconden
+  alts:
+    klassieker: Man en vrouw op een terras voor een groene klassieke Mercedes
+    amg-gt: Gele Mercedes-AMG GT Roadster met bezoekers op het terrein
+    luchtfoto: Dronebeeld van een weiland vol geparkeerde Mercedessen en bezoekers
   hero: ../../assets/images/case/starcars-2025/gullwing.jpg
   intro:
     title: Elke Mercedes, van vooroorlogs tot nieuw

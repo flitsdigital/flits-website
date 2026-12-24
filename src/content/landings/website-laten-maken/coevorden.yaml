@@ -1,0 +1,53 @@
+# /website-laten-maken/coevorden (old Webflow URL). Angle: one real case in Coevorden, Kaasloods28.
+label: Website laten maken in Coevorden
+service: website-laten-maken
+page:
+  breadcrumb: Coevorden
+  title: Website laten maken in Coevorden
+  metaTitle: Website laten maken in Coevorden
+  description: Website laten maken in Coevorden? Flits bouwde de site van Kaasloods28 aan de Friesestraat, met eigen foto’s uit de winkel. Lees hoe dat ging.
+  intro:
+    - Een nieuwe zaak in Coevorden moet vanaf de eerste dag te vinden zijn. Voor Kaasloods28 aan de Friesestraat zorgden wij daarvoor.
+  heroMedia:
+    type: photoPhone
+    photo: ../../../assets/images/case/kaasloods28/foto-rik-toonbank.jpg
+    screen: ../../../assets/website/screen-1.png
+  blocks:
+    - type: split
+      eyebrow: Kaasloods28, Friesestraat 28
+      title: Een winkel die je online al moet kunnen proeven
+      body:
+        - Rik Helmich begon een kaaswinkel midden in Coevorden. Wie in de stad kaas zoekt, moest hem vanaf de opening kunnen vinden. En wie de site opent, moest meteen zien wat er op de plank ligt.
+        - Daarom kwamen we naar de winkel en fotografeerden we de kaas, de schappen en Rik zelf. Het ontwerp maakten we eromheen, donker met geel en een grote 28. Op de homepage staan nu veertien eigen foto’s.
+      actions:
+        - { label: Bekijk de case, href: '/projecten/kaasloods28' }
+        - { label: Plan een gesprek, href: '/contact', variant: secondary }
+      phones:
+        - { screen: ../../../assets/website/screen-2.png, x: 130, y: 136, width: 435 }
+    - type: features
+      title: Wat een winkel aan zijn website heeft
+      lead: Drie dingen uit het werk voor Kaasloods28 die voor elke winkel of horecazaak in Coevorden gelden.
+      variant: services
+      items:
+        - { icon: brush, title: 'Foto’s uit je eigen zaak', text: 'Mensen komen voor wat ze zien. Daarom fotograferen we bij jou, en gebruiken we geen stockfoto’s.' }
+        - { icon: quote, title: Iets wat elke maand wisselt, text: 'De kaas van de maand is een vast blok op de site. Er komt elke maand een nieuwe kaas in, zonder dat de pagina opnieuw gebouwd wordt.' }
+        - { icon: checklist-search, title: Adres en route bovenaan, text: 'Wie je zoekt, wil weten waar je zit en wanneer je open bent. Dat staat op de eerste pagina, niet verstopt onder Contact.' }
+    - type: split
+      title: Wat we je niet beloven
+      body:
+        - Een plek bovenaan in Google kan niemand garanderen, ook wij niet. Wat we wel doen is een snelle site bouwen waarop duidelijk staat wat je verkoopt en waar je zit. Daar begint lokale vindbaarheid mee.
+        - Cijfers over Kaasloods28 hebben we nog niet. De site staat live en Rik kreeg er veel leuke reacties op. Zodra we bezoekers en klikken op route en bellen kunnen laten zien, staan ze in de case.
+      mediaSide: left
+      phones:
+        - { screen: ../../../assets/website/screen-4.png, x: 130, y: 136, width: 435 }
+    - type: faq
+      title: Vragen uit Coevorden
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Komen jullie naar Coevorden?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je zaak. Voor Kaasloods28 fotografeerden we in de winkel aan de Friesestraat.' }
+        - { question: Hebben jullie al voor een bedrijf in Coevorden gewerkt?, answer: 'Ja, voor Kaasloods28. We ontwierpen en bouwden de website en maakten de foto’s. De case staat bij onze projecten.' }
+        - { question: Kan ik zelf iets aanpassen op de site?, answer: 'Ja. Welk systeem daarvoor het handigst is, hangt af van hoe vaak je iets wijzigt. Dat bespreken we in het eerste gesprek.' }
+        - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en of we ook de foto’s maken. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
+    - type: contact
+      title: Neem contact met ons op
+      lead: Vertel kort wat je zoekt. We nemen binnen een werkdag contact met je op en komen daarna graag bij je langs in Coevorden.

@@ -7,11 +7,13 @@ import { reviewPages } from './src/data/site.ts';
 // Legal pages still marked `draft: true` are noindex, so they stay out of the sitemap too
 const draftLegal = readdirSync('src/content/legal')
   .filter((f) => /^draft:\s*true/m.test(readFileSync(`src/content/legal/${f}`, 'utf8')))
-  .map((f) => `/${f.replace(/\.md$/, '')}/`);
+  .map((f) => `/${f.replace(/\.md$/, '')}`);
 
 export default defineConfig({
   // Used for canonical and Open Graph URLs. shortcut: assumed from info@flitsdigital.nl; change if the live domain differs.
   site: 'https://flitsdigital.nl',
+  // One URL per page, without a trailing slash (as on the old Webflow site); Vercel redirects /x/ to /x.
+  trailingSlash: 'never',
   // Pages stay prerendered; only routes with `export const prerender = false` (src/pages/api) run on Vercel.
   // Web Analytics is cookieless (no banner needed); turn it on in the Vercel project too.
   adapter: vercel({ maxDuration: 30, webAnalytics: { enabled: true } }),
@@ -22,7 +24,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return path !== '/404/' && !reviewPages.some((p) => path.startsWith(`${p}/`)) && !draftLegal.includes(path);
+        return path !== '/404' && !reviewPages.includes(path) && !draftLegal.includes(path);
       },
     }),
   ],
@@ -40,10 +42,6 @@ export default defineConfig({
     '/diensten/social-media-content': '/diensten/social-media',
     '/diensten/foto-video': '/diensten/foto-en-video',
     '/diensten/branding': '/diensten/grafische-vormgeving',
-    '/website-laten-maken/emmen': '/diensten/website-laten-maken',
-    '/website-laten-maken/hardenberg': '/diensten/website-laten-maken',
-    '/website-laten-maken/coevorden': '/diensten/website-laten-maken',
-    '/webshop-laten-maken': '/diensten/website-laten-maken',
     '/legal/algemene-voorwaarden': '/algemene-voorwaarden',
     '/legal/privacybeleid': '/privacybeleid',
   },

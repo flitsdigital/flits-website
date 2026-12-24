@@ -5,6 +5,7 @@ date: 2026-01-01 # placeholder: datum van de editie 2026
 tags: [Video, Drone]
 types: [Video]
 sector: Evenementen
+related: [foto-en-video]
 cover: ../../assets/images/projects/starcars-en-coffee.jpg
 caseStudy:
   heroTitle: Voor het tweede jaar op rij de video van Starcars en Coffee

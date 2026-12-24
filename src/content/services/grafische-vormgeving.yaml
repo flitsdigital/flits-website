@@ -2,9 +2,11 @@
 # (hero, projects, way of working, FAQ, contact) with placeholder copy — replace when designed.
 order: 3
 label: Grafische vormgeving
+summary: Logo, huisstijl en drukwerk, ontworpen door de mensen die ook je website bouwen.
 page:
   breadcrumb: Grafische vormgeving
   title: Grafische vormgeving
+  metaTitle: Logo en huisstijl laten ontwerpen in Emmen
   description: Logo, huisstijl en drukwerk die bij je bedrijf passen, ontworpen door Flits in Emmen.
   intro:
     - Een logo, huisstijl of drukwerk dat meteen laat zien wie je bent. Ontworpen door dezelfde mensen die je website en content maken.
@@ -12,6 +14,7 @@ page:
     - type: projects
       title: Huisstijlen die wij maakten
       ticker: [Grafische vormgeving]
+      projectType: Websites # no case is tagged as branding yet; the website cases show their own identity
     - type: steps
       title: Hoe gaan we te werk?
       lead: Van eerste schets tot bestanden die je overal kunt gebruiken, met een persoonlijke en duidelijke aanpak.

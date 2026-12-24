@@ -1,0 +1,51 @@
+# /website-laten-maken/hardenberg (old Webflow URL). Angle: which build fits which business, and how we work from Emmen.
+# No case in Hardenberg yet: add one here as soon as there is.
+label: Website laten maken in Hardenberg
+service: website-laten-maken
+page:
+  breadcrumb: Hardenberg
+  title: Website laten maken in Hardenberg
+  metaTitle: Website laten maken in Hardenberg
+  description: Website laten maken in Hardenberg? Flits uit Emmen komt naar je toe, maakt zelf de foto’s en bouwt in Webflow, Astro of Shopify. Lees welke bij je past.
+  intro:
+    - Hardenberg ligt net over de provinciegrens, wij zitten in Emmen. Voor het gesprek en de foto’s komen we naar je toe.
+  heroMedia:
+    type: photoPhone
+    photo: ../../../assets/website/photo.jpg
+    screen: ../../../assets/website/screen-3.png
+  blocks:
+    - type: split
+      eyebrow: Vanuit Emmen naar Hardenberg
+      title: Zo werken we samen als we niet om de hoek zitten
+      body:
+        - Het eerste gesprek voeren we bij jou op de zaak. Daar zien we wat je doet, wie je klanten zijn en wat er nu online staat. Daarna gaat het meeste per app of mail, en zie je het ontwerp eerst voordat we iets bouwen.
+        - Voor de foto’s komen we terug. Dat doen we zelf, met dezelfde twee mensen die je site ontwerpen en bouwen. Je hebt dus één aanspreekpunt, van het eerste gesprek tot de dag dat de site live gaat.
+      actions:
+        - { label: Plan een gesprek, href: '/contact' }
+        - { label: Meer over onze websites, href: '/diensten/website-laten-maken', variant: secondary }
+      phones:
+        - { screen: ../../../assets/website/screen-3.png, device: left, x: 71, y: 47, width: 325 }
+        - { screen: ../../../assets/website/screen-4.png, x: 256, y: 310, width: 370 }
+    - type: features
+      title: Welke website past bij jouw bedrijf?
+      lead: We bouwen in drie systemen. Welke het wordt, hangt af van wat je er na de oplevering zelf mee wilt doen.
+      variant: services
+      items:
+        - { icon: quote, title: 'Webflow: zelf pagina’s aanpassen', text: 'Voor wie vaak iets wijzigt. Bij Chaos in de Venen past het bestuur datum, teksten en foto’s zelf aan.' }
+        - { icon: checklist-search, title: 'Astro: snel en met koppelingen', text: 'Voor een site die gegevens ophaalt. Bij RPM Edelmetaal verversen de goudprijzen drie keer per dag vanzelf.' }
+        - { icon: brush, title: 'Shopify: verkopen', text: 'Voor een webshop. Bij Chocodoki stel je online je eigen bonbondoos samen.' }
+    - type: projects
+      title: Websites die wij hebben gemaakt
+      ticker: [Website laten maken in Hardenberg]
+      projectType: Websites
+    - type: faq
+      title: Vragen uit Hardenberg
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Komen jullie naar Hardenberg voor een gesprek?, answer: 'Ja. We zitten in Emmen en komen voor het eerste gesprek en voor de foto’s naar je toe. Overleg tussendoor gaat meestal per app of mail.' }
+        - { question: Werken jullie ook buiten Drenthe?, answer: 'Ja. We werken het meest in Drenthe, maar bouwden ook de site van RPM Edelmetaal in Sneek en filmden in het Friese Surhuisterveen.' }
+        - { question: Welk systeem raden jullie aan?, answer: 'Dat hangt af van wat je zelf wilt kunnen. Wil je zelf pagina’s aanpassen, dan Webflow. Heeft de site koppelingen nodig, dan Astro. Wil je verkopen, dan Shopify.' }
+        - { question: Wat kost een website?, answer: 'Dat hangt af van het aantal pagina’s en van het systeem. Na het eerste gesprek krijg je een duidelijke offerte, zonder verrassingen achteraf.' }
+    - type: contact
+      title: Neem contact met ons op
+      lead: Vertel kort wat je zoekt. We nemen binnen een werkdag contact met je op en plannen daarna een gesprek bij jou in Hardenberg.
