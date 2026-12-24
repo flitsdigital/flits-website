@@ -13,8 +13,14 @@ interface Props {
 }
 
 const { items, variant = 'brand', decorative = false, size = 's', class: className } = Astro.props;
-// Repeated twice so the CSS loop can translate exactly one copy without a gap.
-const loop = [...items, ...items];
+// One copy repeats the items until it is wider than the widest strip (~1400px at 18px), so a short ticker
+// ("Foto & video") no longer leaves the strip half empty. Then twice, so the loop moves exactly one copy.
+const MIN_CHARS = 180;
+const copy: string[] = [];
+while (copy.join('').length + copy.length * 3 < MIN_CHARS) copy.push(...items);
+const loop = [...copy, ...copy];
+// Same speed whatever the length (the old 24s for the six-item service ticker)
+const duration = `${(copy.join('').length + copy.length * 3) * 0.24}s`;
 ---
 
 <!-- spans, not divs: a ticker may sit inside a heading -->
@@ -23,6 +29,7 @@ const loop = [...items, ...items];
   role={decorative ? undefined : 'marquee'}
   aria-label={decorative ? undefined : items.join(', ')}
   aria-hidden={decorative ? 'true' : undefined}
+  style={`--ticker-duration:${duration}`}
 >
   <span class="ticker__track" aria-hidden="true">
     {
@@ -62,7 +69,7 @@ const loop = [...items, ...items];
     gap: var(--space-8);
     padding-inline-end: var(--space-8);
     white-space: nowrap;
-    animation: ticker 24s linear infinite;
+    animation: ticker var(--ticker-duration) linear infinite;
   }
   @keyframes ticker {
     to {
