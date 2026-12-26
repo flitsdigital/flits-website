@@ -17,7 +17,7 @@ import { createSound } from './photo-1010-sound';
  *    nothing sees it happen by itself.
  * 6. he gives in, finds the camera and wants to be in a photo himself, with your time under it. The polaroid lies on
  * the last page of the book and stays until you click it: he wakes up in there, and all the photos fly out again. Then the counter starts at 0.
- * The sound (photo-1010-sound.ts) only starts after a click in the game.
+ * The sound (photo-1010-sound.ts) starts with the rain, or with the first click if the browser does not allow it yet.
  * Until the polaroid is there the stop button, Esc or scrolling ends it at once (at first any click does).
  * image-trail.ts loads this file (with its CSS and drawings) shortly before photo 1010, so no page carries it.
  * Never more than three bright flashes a second: faster is dangerous for people with photosensitive epilepsy.
@@ -259,8 +259,10 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     const canvas = find<HTMLCanvasElement>('.storm__bolts');
     const pen = canvas.getContext('2d')!;
     // One canvas pixel per CSS pixel: light has no sharp edge, and a phone has a quarter of the work
-    const w = (canvas.width = innerWidth);
-    const h = (canvas.height = innerHeight);
+    // Its own size and not that of the window: a scroll bar takes room too, and then everything drawn would be beside him
+    const w = (canvas.width = canvas.clientWidth);
+    const h = (canvas.height = canvas.clientHeight);
+    const asked = innerWidth;
     const [yellow, night] = ['--color-brand-500', '--color-dark-900'].map((name) => getComputedStyle(area).getPropertyValue(name));
 
     // The photos lying there now: copies, because image-trail.ts clears its own away in the meantime
@@ -276,14 +278,25 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     const listening = new AbortController();
     const sound = createSound();
     let invited: HTMLElement | null = null; // what stays behind for a moment when all is over
+    /** The scroll bar is not ours to cover, but it can be dark as well. */
+    const darkBar = (on: boolean) => (document.documentElement.style.scrollbarColor = on ? '#3b1c4f #0c0111' : '');
+    /** On a phone on its side the last page of the book is smaller than the title under it. */
+    const hideTitle = (on: boolean) => {
+      const title = area.querySelector<HTMLElement>('.showreel__title');
+      if (title) title.style.visibility = on ? 'hidden' : '';
+    };
     const cleanup = () => {
       listening.abort();
+      darkBar(false);
+      hideTitle(false);
       sound.end();
       [storm, ...lying].forEach((el) => el.remove());
       if (!invited) style.remove();
       area.classList.remove('is-1010');
     };
     scope.add(cleanup); // also when someone clicks to another page halfway
+
+    let place = ''; // where the polaroid lies: the end of its transform
 
     // ---------------------------------------------------------------- moving
     /** With 1 as the duration it is there at once: 0, because in 1 ms the first picture would still show where it came from. */
@@ -355,15 +368,21 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       play(glow, [0, strength, strength * 0.3, strength * 0.75, 0].map((opacity) => ({ opacity })), 900, 'ease-in-out');
     };
     const calm = Math.min(1, Math.max(0.45, innerWidth / 1000)); // on a phone the same shake would show the edge
-    const shake = (el: Element, size: number, duration: number) =>
-      el.animate(
-        [0, -1, 0.8, -0.6, 0.5, -0.3, 0.15, 0].map((n, i) => ({ transform: `translate(${n * size * calm}px, ${(i % 2 ? 0.6 : -0.6) * n * size * calm}px)` })),
+    /** What fills the screen gets a little bigger meanwhile, or you would see its edge. */
+    const shake = (el: Element, size: number, duration: number) => {
+      const room = el === canvas || (el === scene && !place) ? 2 * size * calm * Math.max(1 / w, 0.6 / h) : 0;
+      return el.animate(
+        [0, -1, 0.8, -0.6, 0.5, -0.3, 0.15, 0].map((n, i) => ({
+          transform: `translate(${n * size * calm}px, ${(i % 2 ? 0.6 : -0.6) * n * size * calm}px) scale(${1 + Math.abs(n) * room})`,
+        })),
         { duration },
       );
+    };
 
     // ---------------------------------------------------------------- drawing: rain, lightning, splinters
     let bolts: Bolt[] = [];
     let shards: Shard[] = [];
+    let shocks: { x: number; y: number; turn: number; size: number; born: number }[] = []; // small ones, as in a comic, around a word in the book
     let rain = 0; // 0 … 1
     let wind = 0;
     let charge = 0; // when he started to load the bolt; 0 = not
@@ -385,6 +404,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     let pace = 1; // slow motion below 1
     let struck = 0; // until when the number crackles
     let heard = 0; // the rain as you hear it
+    let seen = 0; // … and as you see it: it does not start or stop all at once
+    let dry: [number, number, number, number] | null = null; // where the book is
     /** Something struck: the strips of the number jump, for a moment. */
     const crackle = (ms = 420) => {
       struck = clock + ms;
@@ -609,12 +630,21 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         number.classList.remove('is-struck');
       }
       if (heard !== rain) sound.rain((heard = rain));
-      if (rain > 0) {
+      seen += (rain - seen) * (1 - Math.exp(-dt * (rain > seen ? 2.5 : 10)));
+      if (seen > 0.004) {
+        pen.save();
+        if (dry) {
+          // Behind the book, not through what you are reading
+          pen.beginPath();
+          pen.rect(0, 0, w, h);
+          pen.rect(...dry);
+          pen.clip('evenodd');
+        }
         pen.globalAlpha = 0.4;
         pen.strokeStyle = '#d6c5e2';
         pen.lineWidth = 1.5;
         pen.beginPath();
-        for (const d of drops.slice(0, Math.round(drops.length * rain))) {
+        for (const d of drops.slice(0, Math.round(drops.length * seen))) {
           d.y += d.depth * 2.1 * dt;
           d.x -= d.depth * wind * dt;
           if (d.y > 1.05) [d.x, d.y] = [Math.random() * (1 + wind * 0.5), -0.1];
@@ -623,6 +653,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           pen.lineTo((d.x + (wind * length) / 2.1) * w, (d.y - length) * h);
         }
         pen.stroke();
+        pen.restore();
       }
       if (charge) {
         // Behind him, so that you see the bolt in his fist
@@ -748,6 +779,28 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           line(path, width, '#fff', Math.min(1, strength * 1.6));
         });
       }
+      shocks = shocks.filter((s) => now - s.born < 150);
+      if (shocks.length) {
+        // On paper light shows nothing: these are drawn in ink
+        pen.save();
+        pen.globalCompositeOperation = 'source-over';
+        pen.globalAlpha = 1;
+        pen.lineJoin = 'round';
+        for (const s of shocks) {
+          const out = Math.min(1, (now - s.born) / 60);
+          const long = s.size * (0.5 + 0.5 * out);
+          pen.setTransform(Math.cos(s.turn), Math.sin(s.turn), -Math.sin(s.turn), Math.cos(s.turn), s.x + Math.cos(s.turn) * s.size * 0.3 * out, s.y + Math.sin(s.turn) * s.size * 0.3 * out);
+          pen.beginPath();
+          for (const [x, y] of [[0, -0.2], [0.58, -0.24], [0.5, -0.05], [1, -0.02], [0.36, 0.3], [0.44, 0.08], [0, 0.1]]) pen.lineTo(x * long, y * long);
+          pen.closePath();
+          pen.lineWidth = s.size * 0.14;
+          pen.strokeStyle = '#2d1140';
+          pen.stroke();
+          pen.fillStyle = yellow;
+          pen.fill();
+        }
+        pen.restore();
+      }
       sparks = sparks.filter((s) => (s.left -= dt) > 0);
       for (const s of sparks) {
         const drag = 1 - 2.2 * dt * Math.min(1, s.fall);
@@ -812,17 +865,18 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     // The clock. `plan` puts steps on it, counted from now; it stands still while the polaroid lies there.
     let clock = 0;
     let turning = 0;
+    let ticked = 0; // the time of the last picture
     let steps: Step[] = [];
     const plan = (list: Step[]) => {
       steps = [...steps, ...list.map(([ms, step]): Step => [clock + ms, step])].sort((one, other) => one[0] - other[0]);
     };
     const start = () => {
       const id = ++turning;
-      let last = 0;
+      ticked = 0;
       const tick = (time: number) => {
         if (id !== turning) return;
-        const passed = (last ? time - last : 0) * pace;
-        last = time;
+        const passed = (ticked ? time - ticked : 0) * pace;
+        ticked = time;
         clock += passed;
         while (id === turning && steps.length && steps[0][0] <= clock) steps.shift()![1](clock);
         if (id !== turning) return;
@@ -835,6 +889,18 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       turning++;
       steps = [];
     };
+    /** Someone looks at another tab: everything waits, and goes on where it was. */
+    let waiting: Animation[] = [];
+    document.addEventListener('visibilitychange', () => {
+      ticked = 0;
+      if (document.hidden) {
+        waiting = [storm, ...lying].flatMap((el) => el.getAnimations({ subtree: true })).filter((a) => a.playState === 'running');
+        waiting.forEach((a) => a.pause());
+      } else {
+        waiting.forEach((a) => a.playState === 'paused' && a.play());
+        waiting = [];
+      }
+    }, { signal: listening.signal });
     const finish = () => {
       halt();
       cleanup();
@@ -884,31 +950,59 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     const LOW = '0 36%'; // the clouds in front, out of the way of the book
     /** What happens in the book is felt outside it. */
     const inBook = (event: BookEvent, page: number) => {
-      if (event === 'turn') sound.play((s) => (s.page(), s.lull(page)));
-      else if (event === 'open') spray([w / 2, h * 0.5], 70, small * 0.9, { life: 1.1, size: 3, fall: 0.5 });
-      else if (event === 'light') fade(dim, 0, 500);
+      if (event === 'turn' || event === 'back') sound.play((s) => (s.page(event === 'turn'), s.lyre(page)));
+      else if (event === 'up') sound.play((s) => (s.popup(3), page ? 0 : s.distant(0.5, -0.4)));
+      else if (event === 'zap') {
+        const { left, top, width, height } = book.live();
+        // Where there is no text: at both ends of the word, and under it
+        const spots = [[1.03, 0.2, -30], [1.05, 0.75, 14], [0.8, 1.02, 62], [0.45, 1.06, 95], [0.14, 1.02, 118], [-0.03, 0.3, 200]];
+        const jump = (now: number) => {
+          spots.sort(() => Math.random() - 0.5).slice(0, 3).forEach(([x, y, angle]) =>
+            shocks.push({ x: left + width * x, y: top + height * y, turn: ((angle + (Math.random() - 0.5) * 24) * Math.PI) / 180, size: height * (0.5 + Math.random() * 0.35), born: now }),
+          );
+          spray([left + width * (0.2 + Math.random() * 0.6), top + height], 6, small * 0.3, { life: 0.4, size: 2, fall: 0.9 });
+        };
+        sound.play((s) => s.spark());
+        jump(clock);
+        plan([[170, jump]]);
+      }
+      else if (event === 'fuse') {
+        sound.play((s) => s.fuse(page)); // here it is which of the four
+        sound.buzz(12);
+        shake(scene, 3 + page * 1.5, 200);
+      } else if (event === 'open') {
+        sound.play((s) => (s.cover(), s.lyre(page)));
+        plan([[500, () => (dry = book.place())]]);
+        spray([w / 2, h * 0.5], 70, small * 0.9, { life: 1.1, size: 3, fall: 0.5 });
+      } else if (event === 'light') fade(dim, 0, 500);
       else if (event === 'shot') {
         flash(0.6, 520);
         sound.play((s) => (s.shutter(), s.strike(0.5)));
         shake(scene, 8, 400);
       } else if (event === 'out') {
-        sound.play((s) => s.sink());
+        sound.play((s) => (s.lamps(), s.sink()));
         fade(dim, 0.25, 900);
       } else if (event === 'stamp') {
         sound.play((s) => s.stamp());
         sound.buzz(40);
         shake(scene, 9, 260);
+      } else if (event === 'close') {
+        reading = false;
+        dry = null;
+        sound.play((s) => s.riffle());
+        fade(dim, 0, 600);
       } else goDark();
     };
-    /** The dark runs out of the picture over the whole screen, and in it he is hiding. */
+    /** The book falls shut, the light flickers and goes out, and in the dark he is hiding. */
     const goDark = () => {
-      reading = false;
-      const r = book.source();
-      const at = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
-      play(spill, [{ opacity: 1, clipPath: `circle(0px at ${at})` }, { opacity: 1, clipPath: `circle(${span}px at ${at})` }], 1000, 'cubic-bezier(0.6, 0, 0.8, 0.5)');
+      sound.play((s) => s.clap());
+      sound.buzz(35);
+      shake(scene, 10, 300);
+      spray([w / 2, h * 0.5], 46, small * 0.8, { life: 0.8, size: 2.5, fall: 0.6 });
       plan([
+        [180, () => (sound.play((s) => s.flicker()), play(spill, [0, 0.8, 0.8, 0.3, 0.3, 1].map((opacity, i) => ({ opacity, offset: [0, 0.1, 0.25, 0.36, 0.55, 1][i] })), 620, 'linear'))],
         [
-          1050,
+          900,
           () => {
             book.root.remove();
             clouds.slice(1).forEach((el) => play(el, [{ translate: '0 0' }], 1));
@@ -918,7 +1012,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
             seek();
           },
         ],
-        [1200, () => spill.remove()],
+        [1050, () => spill.remove()],
       ]);
     };
     let reading = false;
@@ -953,6 +1047,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       }),
       [1950, makeSheep],
       [2250, makeSheep],
+      ...[1700, 2400].map((ms): Step => [ms, () => sound.soak()]),
       [2550, () => sound.prepare()],
       [
         2850,
@@ -969,7 +1064,11 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       [2700, () => farAway(85, 0.45)],
       [2800, () => shake(area, 3, 700)],
       // 2. The storm comes up
-      [3000, () => ((rain = 0.25), (wind = 0.15))],
+      [3000, () => ((rain = 0.25), (wind = 0.15), sound.on())],
+      // Thunder after every light, and each time sooner: it is coming this way
+      [3550, () => sound.play((s) => s.distant(0.5, 0.6))],
+      [4600, () => sound.play((s) => s.distant(0.75, 0.2))],
+      [5250, () => sound.play((s) => s.distant(1, -0.5))],
       [
         3500,
         () => {
@@ -997,27 +1096,39 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         6650,
         () => {
           covered = true;
+          darkBar(true);
           storm.classList.add('is-covering'); // the page is out of sight: clicks belong to the game now
           play(dark, [{ opacity: 1 }], 1); // and stays so when the scene shakes
         },
       ],
-      // Time for a story. It gets dry for it
-      [6400, () => ((rain = 0), book.rise(), sound.play((s) => s.whoosh(0.5, 0.5)))],
+      // Time for a story. It goes on raining, softer
+      [6400, () => ((rain = 0.5), (wind = 0.25), book.rise(), sound.play((s) => s.rise()))],
+      [8000, () => (dry ??= book.place())],
       [6700, () => (reading = true)], // and from here on it is up to you
     ];
     const back = w > h ? -3 : -13; // a phone has less room beside him
     let wonIn = 0; // seconds: how long it took to beat him, if someone really did it
-    /** Someone says something: a balloon with its point at a place on the screen. */
-    const talk = (text: string, [x, y]: Point, ms: number) => {
-      bubble.textContent = text;
-      const half = bubble.offsetWidth / 2;
+    let balloon = [0, 0]; // half its width, and its height
+    const hang = ([x, y]: Point) => {
+      const [half, tall] = balloon;
       const left = Math.max(half + 12, Math.min(w - half - 12, x));
-      Object.assign(bubble.style, { left: `${left}px`, top: `${Math.max(bubble.offsetHeight + 24, y)}px` });
+      Object.assign(bubble.style, { left: `${left}px`, top: `${Math.max(tall + 24, y)}px` });
       bubble.style.setProperty('--point', `${Math.max(-half + 22, Math.min(half - 22, x - left))}px`);
+    };
+    /** Someone says something: a balloon with its point at a place on the screen. */
+    const talk = (text: string, at: Point, ms: number) => {
+      bubble.textContent = text;
+      balloon = [bubble.offsetWidth / 2, bubble.offsetHeight];
+      hang(at);
       bubble.getAnimations().forEach((a) => a.cancel());
       sound.play((s) => s.pop());
       const pop = 180 / ms;
       bubble.animate([{ scale: 0, rotate: '-8deg', easing: BACK }, { scale: 1, rotate: '-3deg', offset: pop }, { scale: 1, rotate: '-3deg', offset: 1 - pop * 0.6 }, { scale: 0, rotate: '-3deg' }], { duration: ms });
+    };
+    const silence = () => {
+      if (!bubble.getAnimations().length) return;
+      bubble.getAnimations().forEach((a) => a.cancel());
+      bubble.animate([{ scale: 1, rotate: '-3deg' }, { scale: 0, rotate: '-3deg' }], { duration: 110, easing: 'ease-in' });
     };
     /** … and when it is him, you see it. */
     const says = (text: string, at: Point, ms: number) => (talk(text, at, ms), chat(text, ms));
@@ -1340,6 +1451,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     // It is pitch dark and you are the lightning: a ball of it follows the pointer and lights what is near. First he hides,
     // then he runs, and after his throw he comes up big: the fight.
     let covered = false; // the storm hides the page
+    let mouse: Point | null = null;
     let strike = (_at: Point) => {};
     let point = (_at: Point, _jump: boolean) => {};
 
@@ -1391,6 +1503,12 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       let high = 0.075; // how far his face comes above the clouds
       let streak = 0; // hits in a row
       let lastThick = -Infinity;
+      let speaker: { who: Hider; at: Point; above: number; until: number } | null = null; // the balloon goes along with him
+      const quote = (who: Hider, text: string, above: number, ms: number) => {
+        const [x, y] = face(who);
+        speaker = { who, at: [x, y - above], above, until: clock + ms };
+        (who === him ? says : talk)(text, speaker.at, ms);
+      };
       let life = LIFE;
       let lastHit = 0;
       let lastTouch = 0;
@@ -1415,8 +1533,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       let lit: Point[] = []; // the digits that are on: they give light too
       let burstAt = 0; // a strike lights up everything for a moment
       let orbs: { from: Point; n: number; born: number }[] = [];
-      let ball: Point = [w / 2, h * 0.6];
-      let aimAt: Point | null = null;
+      let ball: Point = mouse ?? [w / 2, h * 0.6]; // where your pointer already is
+      let aimAt: Point | null = mouse;
       let arcs: { path: Point[]; hot: boolean }[] = [];
       let arcsDrawn = 0;
       let shift = [0, 0]; // the clouds give way a little to the pointer
@@ -1447,7 +1565,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         fade(pupils, 1, n === FIGHT ? 350 : 1);
         wantsGloom = [0.988, 0.982, 0.74][n];
         if (n !== 1) startedAt = clock;
-        if (n === 0) him.x = w * (Math.random() < 0.5 ? 0.8 : 0.2);
+        if (n === 0) him.x = w * (ball[0] < w / 2 ? 0.8 : 0.2); // not right under your light: you have to find him
         if (n === 1) him.x = w * 0.12;
         if (n === FIGHT) {
           // He comes down out of the show, into the fight, while his life fills up
@@ -1459,6 +1577,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           later(1000, () => {
             open = true;
             lastTouch = clock;
+            say('Versla Zeus');
             shake(scene, 12, 500);
             sound.play((s) => s.rumble(0.8));
           });
@@ -1469,7 +1588,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           boss.style.setProperty('--life', '1');
           [...boss.firstElementChild!.children].forEach((el) => el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 950, easing: 'ease-in-out' }));
         }
-        say(['Zoek Zeus', 'Hij rent weg', 'Versla Zeus'][n]);
+        if (n < FIGHT) say(['Zoek Zeus', 'Hij rent weg'][n]);
       };
 
       /** Lightning from the sky to a place on the screen. */
@@ -1637,7 +1756,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         }
         const side = hits % 2 ? 1 : -1;
         hits++;
-        if (hits === 1) says('Ik flits al drieduizend jaar!', [x, y - 0.24 * tall * him.size], 1900);
+        if (hits === 1) quote(him, 'Ik flits al drieduizend jaar!', 0.24 * tall * him.size, 1900);
         lastHit = clock;
         drain(Math.max(LEFT[part - 1], life - damage), hard);
         sound.play((s) => (hard ? s.strike(1) : s.zap(Math.min(12, streak))));
@@ -1828,7 +1947,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         if (lamb) {
           // It does not let itself be chased away
           const [x, y] = face(lamb);
-          talk('Bèèh!', [x, y - 0.2 * tall * lamb.size], 1100);
+          quote(lamb, 'Bèèh!', 0.2 * tall * lamb.size, 1100);
           lamb.el.animate([{ transform: 'none' }, { transform: 'scale(1.18, 0.86)' }, { transform: 'translateY(-9%) scale(0.94, 1.12)' }, { transform: 'scale(1.08, 0.94)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
           splinter(x, y, 6, '#fff', 0.3); // tufts of wool
           if (lamb.el.classList.contains('is-disguised')) {
@@ -1944,13 +2063,20 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           who.el.style.scale = `${size}`;
           who.el.style.rotate = `${(who.fly ? who.fly.turn : who.lean) * (1 - show)}deg`;
         }
+        if (speaker) {
+          const { who, at, above, until } = speaker;
+          const [x, y] = face(who);
+          if (who.fly || who.wants < 0.5) silence();
+          else hang((speaker.at = [ease(at[0], x, 9, dt), ease(at[1], y - above, 5, dt)]));
+          if (who.fly || who.wants < 0.5 || now > until) speaker = null;
+        }
         // They all keep an eye on you, and at the very end he on the ball
-        const seen = pace < 1 && volley ? volley.at : ball;
+        const target = pace < 1 && volley ? volley.at : ball;
         everyone.forEach((who, i) => {
           const [x, y] = face(who);
-          const away = Math.hypot(seen[0] - x, seen[1] - y) || 1;
+          const away = Math.hypot(target[0] - x, target[1] - y) || 1;
           const turned = Math.min(1, away / 90);
-          look[i].style.transform = `translate(${((seen[0] - x) / away) * 9 * turned}px, ${((seen[1] - y) / away) * 5 * turned}px)`;
+          look[i].style.transform = `translate(${((target[0] - x) / away) * 9 * turned}px, ${((target[1] - y) / away) * 5 * turned}px)`;
         });
 
         // ---- the dark, with holes in it where there is light
@@ -1976,7 +2102,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         for (const who of everyone) {
           if (who.up < 0.5 || who.fly || (who === him && stage())) continue;
           const [x, y] = face(who);
-          for (const side of [-1, 1]) hole([x + side * 0.046 * tall * who.size, y], 0.045 * tall * who.size, 0.026 * tall * who.size, round < FIGHT ? 0.28 : 0.65);
+          for (const side of [-1, 1]) hole([x + side * 0.046 * tall * who.size, y], 0.045 * tall * who.size, 0.026 * tall * who.size, (round < FIGHT ? 0.28 : 0.65) * Math.min(1, (who.up - 0.5) * 4));
         }
         pen.globalCompositeOperation = 'lighter';
 
@@ -2181,7 +2307,6 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
 
     // ---------------------------------------------------------------- the polaroid
     let frozen: Animation[] = [];
-    let place = ''; // where it lies: the end of its transform
     let last: HTMLElement; // the page of the book under it
     let lastTop = 0;
     let develop = () => {};
@@ -2223,6 +2348,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       photo.before(last);
       play(last, [{ opacity: 1 }], 1);
       develop = () => {
+        if (low) hideTitle(true);
         scene.style.clipPath = `inset(${y}px ${x}px 0 ${x}px)`;
         photo.style.transformOrigin = `50% ${y + cropH / 2}px`;
         play(last, [{ opacity: 1, transform: `translateY(${h}px) rotate(8deg)` }, { opacity: 1, transform: 'none' }], 760, OUT); // slides in under the photo
@@ -2239,6 +2365,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     };
     const click = () => {
       storm.classList.remove('is-covering');
+      darkBar(false);
       bolts = [];
       shards = [];
       frozen = scene.getAnimations({ subtree: true }).filter((a) => a.playState === 'running');
@@ -2259,8 +2386,6 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       Object.assign(storm.style, { position: 'absolute', inset: 'auto', left: '0', top: `${scrollY}px`, width: '100%', height: `${h}px` });
       storm.classList.add('is-waiting');
       card.addEventListener('click', wake, { once: true, signal: listening.signal });
-      // Turned phone or resized window: its place no longer fits
-      addEventListener('resize', () => innerWidth !== w && finish(), { signal: listening.signal });
     };
 
     /** Zeus was in a photo, now you: one line and the site's own button, which goes away by itself. */
@@ -2336,6 +2461,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           (now) => {
             counter.textContent = '000';
             area.classList.remove('is-1010');
+            hideTitle(false);
             photo.style.display = 'none';
             play(last, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'translateY(-6%) rotate(-3deg)', offset: 0.2, easing: 'ease-in' }, { opacity: 1, transform: `translateY(${h}px) rotate(14deg)` }], 800);
             flash(0.85, 480);
@@ -2372,8 +2498,10 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     };
 
     // ---------------------------------------------------------------- stopping
+    let stopping = false;
     const stop = () => {
-      if (place) return; // from the selfie on only Esc still counts
+      if (place || stopping) return; // from the selfie on only Esc still counts
+      stopping = true;
       halt();
       storm.animate([{ opacity: 0 }], { duration: 250, fill: 'forwards' });
       const id = window.setTimeout(finish, 250);
@@ -2384,9 +2512,9 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     let from: number | null = null; // where the finger went down on the book
     addEventListener('pointerdown', (event) => {
       if (!covered) stop();
-      else if (reading && !(event.target as Element).closest('button')) {
-        sound.on();
-        from = event.clientX;
+      else if (reading && !(event.target as Element).closest('.storm__bar')) {
+        sound.on(); // the arrows too
+        if (!(event.target as Element).closest('button')) from = event.clientX;
       }
       else if (storm.classList.contains('is-seeking') && !(event.target as Element).closest('button')) {
         sound.on();
@@ -2404,10 +2532,11 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       else book.back();
     }, { signal });
     // A tap only counts for sound when the finger is up again
-    addEventListener('touchend', (event) => covered && !(event.target as Element).closest('button') && sound.on(), { signal, passive: true });
+    addEventListener('touchend', (event) => covered && !(event.target as Element).closest('.storm__bar') && sound.on(), { signal, passive: true });
     soundButton.classList.toggle('is-off', sound.isOff());
     soundButton.addEventListener('click', () => soundButton.classList.toggle('is-off', sound.toggle()), { signal });
     addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse') mouse = [event.clientX, event.clientY];
       if (storm.classList.contains('is-seeking')) point([event.clientX, event.clientY], false);
       else if (reading && event.pointerType === 'mouse') book.tilt((event.clientX / w) * 2 - 1, (event.clientY / h) * 2 - 1);
     }, { signal });
@@ -2423,6 +2552,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       }
     }, { signal });
     stopButton.addEventListener('click', stop, { signal });
+    // Turned phone or resized window: nothing is in its place any more
+    addEventListener('resize', () => innerWidth !== asked && (place ? finish() : stop()), { signal });
 
     start();
     plan(before);

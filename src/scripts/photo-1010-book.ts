@@ -6,7 +6,7 @@ import zeusSvg from '../assets/photo-1010/zeus.svg?raw';
  * The story book in the easter egg (photo-1010.ts): how it came that Zeus is angry. A real book, with a thick block of
  * pages between two boards, that you leaf through yourself. It is a pop-up book: on every page the picture folds up out
  * of the paper. On a wide screen it lies open with the picture on the left and the text on the right; on a phone you see
- * one page with both. On the last page the power goes out, and that is why it is dark when you have to find him.
+ * one page with both. At the end the power goes out in town, and then with Zeus himself: that is why it is dark when you have to find him.
  */
 interface Leaf {
   text: string;
@@ -20,6 +20,8 @@ interface Leaf {
 
 const WORD = 210; // ms between two words
 const TURN = 950;
+const LANDED = TURN * 0.86; // from then on a picture can stand up without going through the paper
+const STRIPS = 6; // a page that turns is cut into strips, so it can bend
 const OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const SOFT = 'cubic-bezier(0.45, 0, 0.25, 1)';
 
@@ -122,6 +124,19 @@ const letter =
 const camera =
   '<g transform="translate(957 300) rotate(-4)"><g transform="translate(-10 -96)"><rect x="-150" y="-92" width="300" height="196" rx="30" fill="#fff"/><rect x="-150" y="-40" width="300" height="100" fill="#8a63a6"/><rect x="-62" y="-128" width="124" height="48" rx="12" fill="#dccde7"/><circle r="80" fill="#1d0626"/><circle r="56" fill="#5b3475"/><circle r="32" fill="#1d0626"/><circle cx="-18" cy="-18" r="12" fill="#fff"/><path fill="#fff301" d="M-52 -206L52 -206L66 -124L-66 -124Z"/><g transform="translate(0 -170) scale(3.4)"><path class="book__shot" d="M0 -118L16 -44L72 -92L46 -24L120 -30L56 12L110 62L36 42L40 116L-4 56L-54 110L-46 38L-124 48L-62 6L-110 -56L-38 -28Z"/></g></g></g>';
 
+/** The jagged cloud of a blow, as in a comic. */
+const burst = (x: number, y: number, r: number, count: number) =>
+  Array.from({ length: count * 2 }, (_, i) => {
+    const far = r * (i % 2 ? 0.66 : 0.88 + ((i * 7) % 5) * 0.045);
+    return `${i ? 'L' : 'M'}${(x + Math.sin((i / count) * Math.PI) * far).toFixed(1)} ${(y - Math.cos((i / count) * Math.PI) * far).toFixed(1)}`;
+  }).join('') + 'Z';
+/** The fuses of the old kind, "stops" of porcelain, and the black holes they leave. */
+const fuses = () => {
+  const row = (inside: string) => [106, 168.6, 231.3, 294].map((x) => `<g transform="translate(${x} 352)">${inside}</g>`).join('');
+  return `${row('<circle r="25" fill="#cdb6da"/><circle r="20" fill="#140218"/><path class="book__soot" fill="#140218" d="M0 -33L6 -23L20 -26L19 -13L30 -4L20 5L25 19L10 18L2 31L-6 19L-20 24L-19 9L-30 3L-20 -8L-24 -21L-9 -20Z"/>')}
+      ${row('<g class="book__fuse"><circle r="21" fill="#a983c0"/><circle cy="-3" r="21" fill="#fff"/><circle cy="-3" r="13" fill="#dccde7"/><circle cy="-3" r="7.500" fill="#fff301" stroke="#d8b400" stroke-width="2"/></g>')}`;
+};
+
 const night = (high: number, x: number, y: number, look: string) => `<rect width="400" height="${high}" fill="url(#book-${look})"/>${rays(x, y, 700, 18, 'fill="#fff" opacity="0.045"')}<circle cx="${x}" cy="${y}" r="150" fill="#cdb6da" opacity="0.12"/><circle cx="${x}" cy="${y}" r="105" fill="#cdb6da" opacity="0.16"/>`;
 const shades = `<svg width="0" height="0"><defs>${[['dusk', '#1d0626', '#7a479d'], ['day', '#7f57a0', '#e9dcf0'], ['late', '#0f0216', '#4a2560']]
   .map(([name, from, to]) => `<linearGradient id="book-${name}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient>`)
@@ -129,7 +144,7 @@ const shades = `<svg width="0" height="0"><defs>${[['dusk', '#1d0626', '#7a479d'
 
 const LEAVES: Leaf[] = [
   {
-    text: 'Zeus is de beste flitser ooit.',
+    text: 'Zeus zocht een baan met een beetje spanning.',
     paper: (high) => `${night(high, 200, high - 210, 'dusk')}${stars(high)}
       <path class="book__bolt" d="M60 0L34 92L62 88L26 196L96 72L68 78L98 0Z"/><path class="book__bolt" style="animation-delay:-1.6s" d="M340 0L356 70L334 68L354 150L310 54L332 56L318 0Z"/>`,
     pops: [
@@ -165,6 +180,17 @@ const LEAVES: Leaf[] = [
       <rect x="156" y="346" width="7" height="56" fill="#dccde7"/><rect x="237" y="346" width="7" height="56" fill="#dccde7"/><rect x="138" y="318" width="124" height="40" rx="6" fill="#fff301" stroke="#140218" stroke-width="4"/><text x="200" y="346" text-anchor="middle" font-size="24" fill="#140218">EMMEN</text>`,
     ],
   },
+  {
+    text: 'Toen sloegen bij Zeus de stoppen door.',
+    paper: (high) => `<rect width="400" height="${high}" fill="url(#book-late)"/>${rays(200, high - 230, 700, 20, 'fill="#fff301" opacity="0.13"')}
+      <path class="book__bolt" d="M52 0L26 92L54 88L18 196L88 72L60 78L90 0Z"/><path class="book__bolt" style="animation-delay:-1.6s" d="M348 0L364 70L342 68L362 150L318 54L340 56L326 0Z"/>`,
+    pops: [
+      `<path fill="#5b3475" d="${burst(200, 190, 182, 15)}"/><path fill="#fff301" d="${burst(200, 190, 154, 15)}"/><path fill="#fffbb0" d="${burst(200, 190, 104, 15)}"/>`,
+      `<g class="book__wild">${figure('x="4" y="34" width="392" height="326"')}</g>`,
+      `<rect x="52" y="304" width="296" height="98" rx="10" fill="#3a1a4d"/><rect x="58" y="304" width="284" height="92" rx="8" fill="#8a63a6"/><rect x="66" y="312" width="268" height="78" rx="6" fill="#6d4c86"/>
+      <g fill="#cdb6da"><circle cx="75" cy="321" r="3"/><circle cx="325" cy="321" r="3"/><circle cx="75" cy="381" r="3"/><circle cx="325" cy="381" r="3"/></g>${fuses()}`,
+    ],
+  },
 ];
 
 const page = (inside: string, look = '') => `<div class="book__face ${look}">${inside}<i class="book__shade"></i></div>`;
@@ -174,11 +200,11 @@ const mark = `<svg class="book__mark" viewBox="-560 -60 1120 120"><path d="${BOL
 const words = (text: string) =>
   text
     .split(' ')
-    .map((word, i) => (i ? `<span>${word}</span>` : `<span class="book__first"><b>${word[0]}</b>${word.slice(1)}</span>`))
+    .map((word, i) => (i ? `<span${word.startsWith('spanning') ? ' class="book__live"' : ''}>${word}</span>` : `<span class="book__first"><b>${word[0]}</b>${word.slice(1)}</span>`))
     .join(' ');
 const arrow = '<svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.500L19.500 12L13 18.500"/></svg>';
 
-export type BookEvent = 'open' | 'turn' | 'shot' | 'out' | 'light' | 'stamp' | 'end';
+export type BookEvent = 'open' | 'zap' | 'fuse' | 'turn' | 'back' | 'up' | 'shot' | 'out' | 'light' | 'stamp' | 'close' | 'end';
 
 /**
  * Builds the book, closed, below the edge of the screen. `plan` puts steps on the clock of the show; `on` hears what
@@ -188,10 +214,11 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
   const root = document.createElement('div');
   root.className = `storm__book is-closed ${wide ? 'is-wide' : ''}`;
   const COUNT = LEAVES.length;
+  const TOWN = LEAVES.findIndex(({ stamp }) => stamp); // the page where the power goes out
   const [high, plate] = wide ? [513, 513] : [600, 330]; // of a page, and of the picture on it; a page is 400 wide
   const right = LEAVES.map(({ text, stamp, paper }, i) =>
     page(
-      `${wide ? '' : `<div class="book__plate">${print(paper(plate), plate)}</div>`}<div class="book__text ${stamp ? 'has-stamp' : ''}">${border(high - (wide ? 0 : plate))}<p>${words(text)}</p>${stamp ? `<b class="book__stamp">${stamp}</b>` : mark}<small>${1008 + i}</small></div><i class="book__corner"></i>`,
+      `${wide ? '' : `<div class="book__plate">${print(paper(plate), plate)}</div>`}<div class="book__text ${stamp ? 'has-stamp' : ''}">${border(high - (wide ? 0 : plate))}<p>${words(text)}</p>${stamp ? `<b class="book__stamp">${stamp}</b>` : mark}<small>${1011 - COUNT + i}</small></div><i class="book__corner"></i>`,
     ),
   );
   const leaves = [`<div class="book__cover">${cover(high)}<i class="book__gleam"></i></div>`, ...right].map((front, i) => {
@@ -214,7 +241,7 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
   let turn = 0; // only the steps of this page still count
   let busy = true; // rising, turning, or over
   let thick = 0; // px: of the block of pages
-  let finale: (() => void) | null = null; // the end of the last page: nobody turns past that
+  let finale: (() => void) | null = null; // the end of the page with the stamp: nobody turns past that
   const soon = (list: [number, () => void][]) => {
     const own = turn;
     plan(list.map(([ms, step]) => [ms, () => own === turn && step()]));
@@ -228,21 +255,22 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
     const el = stage[i];
     if (up) el.classList.add('is-up');
     else plan([[320, () => el.classList.remove('is-up')]]); // when it is out of sight
+    const floor = thick + COUNT * 0.7 + 1; // clear of all the leaves, also when the book is small and thin
     all('.book__pop', el).forEach((pop, n, { length }) => {
-      const lying = { transform: `translateZ(${thick + 3}px) rotateX(-88deg) scaleY(1)`, opacity: 0 };
-      const at = (angle: number, stretch = 1) => ({ transform: `translateZ(${(thick * (1.15 + n * 0.55)).toFixed(1)}px) rotateX(${angle}deg) scaleY(${stretch})`, opacity: 1 });
+      const lying = { transform: `translateZ(${floor + 1}px) rotateX(-88deg) scaleY(1)`, opacity: 0 };
+      const at = (angle: number, stretch = 1) => ({ transform: `translateZ(${(floor + thick * (0.15 + n * 0.55)).toFixed(1)}px) rotateX(${angle}deg) scaleY(${stretch})`, opacity: 1 });
       if (up) play(pop, [lying, { ...at(-64), offset: 0.12 }, { ...at(0, 1.07), offset: 0.55 }, { ...at(0, 0.98), offset: 0.78 }, at(0)], 820, 'ease-out', delay + n * 130);
       else play(pop, [at(0), { ...at(-70), offset: 0.9 }, lying], 230, 'ease-in', (length - 1 - n) * 35);
     });
   };
-  const town = () => [stage[COUNT - 1], leaf[COUNT]]; // where the lamps are, and the text beside it
+  const town = () => [stage[TOWN], leaf[TOWN + 1]]; // where the lamps are, and the text beside it
   let gone: Animation[] = []; // the light that went out; it comes back when you leaf back
   /** Flash … and all the lamps of the town go out, one by one. */
   const powerCut = () => {
     gone.push(play(town()[0].querySelector('.book__shot')!, [{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(1.25)', offset: 0.18 }, { opacity: 0, transform: 'scale(1.5)' }], 520));
     on('shot', open);
   };
-  const dimmed = () => (wide ? [...all('.book__pop', town()[0]), leaf[COUNT - 1].querySelector('.book__back .book__print')!] : [...all('.book__pop', town()[0]), town()[1].querySelector('.book__plate')!]);
+  const dimmed = () => (wide ? [...all('.book__pop', town()[0]), leaf[TOWN].querySelector('.book__back .book__print')!] : [...all('.book__pop', town()[0]), town()[1].querySelector('.book__plate')!]);
   const lampsOut = () => {
     const lamps = all('.book__lamp', town()[0]);
     lamps.forEach((el, i) => gone.push(play(el, [{ opacity: 1 }, { opacity: 0.2 }, { opacity: 0.9 }, { opacity: 0 }], 200, 'steps(3)', ((i * 13) % lamps.length) * (850 / lamps.length))));
@@ -257,20 +285,52 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
     forward.classList.add('is-shown');
     backward.classList.toggle('is-shown', open > 0);
   };
+  /** The word with current on it gives a shock, now and then. */
+  const live = root.querySelector<HTMLElement>('.book__live')!;
+  const shock = () => {
+    const ink = '#2d1140';
+    const line = (color: string) => `0.035em 0 ${color}, -0.035em 0 ${color}, 0 0.035em ${color}, 0 -0.035em ${color}`;
+    const [off, lit] = [{ color: ink, textShadow: line('transparent') }, { color: '#fff301', textShadow: line(ink) }];
+    live.animate([off, { ...lit, offset: 0.06 }, { ...lit, offset: 0.24 }, { ...off, offset: 0.27 }, { ...off, offset: 0.38 }, { ...lit, offset: 0.42 }, { ...lit, offset: 0.76 }, { ...off, offset: 0.79 }, off], 430);
+    live.animate([0, -1, 1, -0.7, 0.9, -0.4, 0.2, 0].map((n) => ({ transform: `translate(${n * 0.045}em, ${n * -0.025}em) rotate(${n * 1.6}deg)` })), { duration: 330, composite: 'add' });
+    on('zap', open);
+    soon([[2300 + Math.random() * 2300, shock]]);
+  };
   const seen = new Set<number>();
-  const read = (delay: number) => {
+  /** They jump out one after the other, and he can no longer keep still. */
+  const blow = () => {
+    const wild = stage[open].querySelector('.book__wild')!;
+    const holes = all('.book__soot', stage[open]);
+    soon(
+      all('.book__fuse', stage[open]).map((el, n) => [
+        n * 210,
+        () => {
+          const aside = [-46, -20, 24, 50][n];
+          play(el, [{ transform: 'none', opacity: 1, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' }, { transform: `translate(${aside}px, ${-120 - (n % 2) * 34}px) rotate(${aside * 5}deg)`, opacity: 1, offset: 0.42, easing: 'cubic-bezier(0.6, 0, 0.9, 0.6)' }, { transform: `translate(${aside * 2.1}px, 90px) rotate(${aside * 12}deg)`, opacity: 1, offset: 0.97 }, { transform: `translate(${aside * 2.1}px, 90px) rotate(${aside * 12}deg)`, opacity: 0 }], 820);
+          play(holes[n], [{ opacity: 0, transform: 'scale(0.3)' }, { opacity: 1, transform: 'scale(1.1)', offset: 0.4 }, { opacity: 1, transform: 'none' }], 200);
+          wild.animate([0, -1, 1, -0.6, 0.4, 0].map((k) => ({ transform: `translate(${k * (3 + n * 1.6)}px, ${Math.abs(k) * -2}px)` })), { duration: 260 });
+          on('fuse', n);
+        },
+      ]),
+    );
+  };
+  const read = (delay: number, forth: boolean) => {
     const { text, stamp } = LEAVES[open];
     const face = leaf[open + 1];
     const spans = all('.book__text p span', face);
     const start = delay + TURN * 0.7;
-    raise(open, true, delay + TURN * 0.62);
-    if (seen.has(open) && !stamp) return offer(true);
+    raise(open, true, delay + LANDED);
+    if (!open) soon([[seen.has(0) ? start + 500 : start + spans.indexOf(live) * WORD + 420, shock]]);
+    if (seen.has(open) && (!stamp || !forth)) return offer(true);
     seen.add(open);
     offer(false);
-    gone.forEach((a) => a.cancel());
-    gone = [];
+    if (stamp) {
+      gone.forEach((a) => a.cancel());
+      gone = [];
+    }
     spans.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(0.25em)' }, { opacity: 1, transform: 'none' }], 380, OUT, start + i * WORD));
     const done = start + spans.length * WORD;
+    if (open === COUNT - 1) return soon([[done + 60, blow], [done + 1350, () => offer(true)]]);
     if (!stamp) return soon([[done + 100, () => offer(true)]]);
     const flash = text.split(' ').findIndex((word) => word.startsWith('proeffoto'));
     const stamped = face.querySelector('.book__stamp')!;
@@ -283,7 +343,18 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
           finale = null;
           gone.push(play(stamped, [{ opacity: 0, transform: 'rotate(-4deg) scale(2.6)' }, { opacity: 1, transform: 'rotate(-8deg) scale(0.94)', offset: 0.6 }, { opacity: 1, transform: 'rotate(-8deg)' }], 240, 'ease-in'));
           tilted.animate([0, 1, -0.6, 0.3, 0].map((n) => ({ rotate: `${n * 0.8}deg` })), { duration: 320, delay: 140 });
-          soon([[140, () => on('stamp', open)]]);
+          soon([
+            [140, () => on('stamp', open)],
+            // Everything jumps along with the blow. That also draws the dark picture at an angle once, or the book would falter when it closes
+            [
+              170,
+              () => {
+                const hop = (el: Element, transform: string) => el.animate([{ transform: 'none' }, { transform, offset: 0.35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out', composite: 'add' });
+                all('.book__pop', town()[0]).forEach((el) => hop(el, 'rotateX(-5deg)'));
+                hop(leaf[TOWN], 'rotateY(2.5deg)');
+              },
+            ],
+          ]);
         },
       ],
       [wait + 700, () => offer(true)],
@@ -299,15 +370,89 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
     };
   };
 
-  /** One leaf over, forward or back. It bends a little on its way, and light and shade run over it. */
-  const flip = (i: number, forth: boolean, delay: number) => {
+  /**
+   * Paper that really bends: a copy of the leaf in strips from the spine to the edge, each hanging on the one before it.
+   * It lies unseen on the leaf until that turns. Made strip by strip while you read, because all at once it would falter.
+   */
+  const curls: { el: HTMLElement; strips: HTMLElement[] }[] = [];
+  const addStrip = (i: number) => {
+    if (!curls[i]) {
+      const el = document.createElement('div');
+      el.className = 'book__curl';
+      el.style.transform = `translateZ(${thick}px)`;
+      leaf[i].after(el);
+      curls[i] = { el, strips: [] };
+    }
+    const { el, strips } = curls[i];
+    const n = strips.length;
+    if (n === STRIPS) return;
+    const strip = document.createElement('div');
+    strip.className = 'book__strip';
+    all('.book__face', leaf[i]).forEach((face, far) => {
+      const side = document.createElement('div');
+      side.className = `book__side ${far ? 'is-far' : ''}`;
+      side.style.setProperty('--at', `${far ? STRIPS - 1 - n : n}`);
+      side.append(face.cloneNode(true), ...['book__dusk', 'book__dusk is-edge'].map((className) => Object.assign(document.createElement('i'), { className })));
+      strip.append(side);
+    });
+    (strips[n - 1] ?? el).append(strip);
+    strips.push(strip);
+  };
+  const curl = (i: number) => {
+    for (let n = 0; n < STRIPS; n++) addStrip(i); // whatever is still missing
+    return curls[i];
+  };
+  /** First the edge is ahead, because that is where you hold it; then it stays behind on the air under it. */
+  const bend = (i: number, forth: boolean, delay: number) => {
+    const { el, strips } = curl(i);
+    const timing = { duration: TURN, delay };
+    const steps = Array.from({ length: 17 }, (_, n) => n / 16);
+    const angle = (t: number, n: number) => {
+      const far = t * t * (3 - 2 * t) + 0.34 * (n / (STRIPS - 1) - 0.35) * Math.sin(2 * Math.PI * t);
+      return -180 * Math.min(1, Math.max(0, far));
+    };
+    const way = forth ? steps : steps.map((t) => 1 - t);
+    // Backwards is the same the other way round, but then too the edge goes first
+    const turned = (t: number, n: number) => (forth ? angle(t, n) : -180 - angle(1 - t, n));
+    el.animate(way.map((t) => ({ transform: `translateZ(${(thick + (t * i + (1 - t) * (COUNT - i)) * 0.7 + 0.8 + Math.sin(Math.PI * t) * thick * 0.4).toFixed(2)}px)` })), timing);
+    strips.forEach((strip, n) => {
+      strip.animate(way.map((t) => ({ transform: `rotateY(${(turned(t, n) - (n ? turned(t, n - 1) : 0)).toFixed(2)}deg)${n ? '' : ` skewY(${(Math.sin(Math.PI * t) * (forth ? -4 : 4)).toFixed(2)}deg)`}` })), timing);
+      [...strip.children].slice(0, 2).forEach((side, far) => {
+        side.animate([{ opacity: 1 }, { opacity: 1 }], timing);
+        // Shade runs on from one strip into the next: each has one for its left and one for its right side
+        const shade = (t: number, k: number) => Math.sin((-turned(t, Math.min(STRIPS - 1, Math.max(0, k))) * Math.PI) / 180) ** 1.4 * (far ? 0.42 : 0.62);
+        all('.book__dusk', side as HTMLElement).forEach((dusk, right) => {
+          const k = n + (right === far ? 0 : 1);
+          dusk.animate(way.map((t) => ({ opacity: (shade(t, k - 1) + shade(t, k)) / 2 })), timing);
+        });
+      });
+    });
+    all('.book__face', leaf[i]).forEach((face) => face.animate([{ opacity: 0 }, { opacity: 0 }], timing));
+  };
+  /** One leaf over, forward or back. The boards are stiff, paper bends; light and shade run over it. */
+  const flip = (i: number, forth: boolean, delay: number, length = TURN) => {
     const el = leaf[i];
+    if (i && length === TURN) bend(i, forth, delay);
     const [from, to] = [rest(i, !forth), rest(i, forth)];
     const lift = `translateZ(${thick * 1.6}px) rotateY(-90deg) skewY(${forth ? -5 : 5}deg)`;
-    el.animate(i ? [{ transform: `${from} skewY(0deg)` }, { transform: lift, offset: 0.5 }, { transform: `${to} skewY(0deg)` }] : [{ transform: from }, { transform: to }], { duration: TURN, delay, easing: SOFT, fill: 'both' });
-    all('.book__shade', el).forEach((shade) => play(shade, [{ opacity: 0 }, { opacity: 0.75, offset: 0.5 }, { opacity: 0 }], TURN, SOFT, delay));
+    el.animate(i ? [{ transform: `${from} skewY(0deg)` }, { transform: lift, offset: 0.5 }, { transform: `${to} skewY(0deg)` }] : [{ transform: from }, { transform: to }], { duration: length, delay, easing: SOFT, fill: 'both' });
+    all('.book__shade', el).forEach((shade) => play(shade, [{ opacity: 0 }, { opacity: 0.75, offset: 0.5 }, { opacity: 0 }], length, SOFT, delay));
     const under = leaf[i + 1]?.querySelector('.book__shade'); // the leaf casts its shadow on the one it uncovers
-    if (under) play(under, [{ opacity: forth ? 0.8 : 0 }, { opacity: forth ? 0 : 0.8 }], TURN, SOFT, delay);
+    if (under) play(under, [{ opacity: forth ? 0.8 : 0 }, { opacity: forth ? 0 : 0.8 }], length, SOFT, delay);
+    // … and on the one it comes down on
+    const below = i > 1 && leaf[i - 1].querySelector('.book__back .book__shade');
+    if (below) play(below, [{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 0.7, offset: 0.8 }, { opacity: 0 }], length, 'linear', delay);
+  };
+  /** Shut: the picture lies down, all the leaves come back, it falls to and sinks away. */
+  const close = () => {
+    raise(open, false);
+    on('close', open);
+    for (let i = open; i >= 0; i--) flip(i, false, 170 + (open - i) * 80, 560);
+    play(body, [{ transform: pose(0, 0, 0) }, { transform: pose(9, -26, -25) }], 900, SOFT, 150);
+    play(light, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.6)' }], 700, SOFT, 200);
+    const shut = 170 + open * 80 + 520;
+    play(root, [{ opacity: 1, transform: 'none', easing: 'ease-out' }, { opacity: 1, transform: 'translateY(-3%)', offset: 0.25, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' }, { opacity: 1, transform: 'translateY(150%) rotate(5deg)' }], 700, 'linear', shut + 130);
+    soon([[shut, () => on('end', open)]]);
   };
   const move = (forth: boolean) => {
     if (busy) return;
@@ -319,23 +464,28 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
       busy = true;
       root.classList.remove('is-read');
       [backward, forward].forEach((el) => el.classList.remove('is-shown'));
-      return on('end', open);
+      return close();
     }
     busy = true;
     const delay = open < 0 ? 0 : 200;
     if (open >= 0) raise(open, false);
-    if (open === COUNT - 1) on('light', open);
+    if (open === TOWN) on('light', open);
     flip(forth ? open + 1 : open, forth, delay);
-    if (open < 0) {
+    const first = open < 0;
+    if (first) {
       root.classList.remove('is-closed');
       play(body, [{ transform: pose(9, -26, -25) }, { transform: pose(0, 0, 0) }], TURN * 1.15, SOFT);
       play(light, [{ opacity: 0.55, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], TURN * 1.3);
-      on('open', 0);
     }
     open += forth ? 1 : -1;
-    on('turn', open);
-    soon([[delay + TURN * 0.7, () => (busy = false)]]);
-    read(delay);
+    on(first ? 'open' : forth ? 'turn' : 'back', open);
+    const next = open + 1;
+    soon([
+      [delay + LANDED, () => on('up', open)],
+      [delay + TURN * 0.7, () => (busy = false)],
+      ...(next < COUNT ? Array.from({ length: STRIPS }, (_, n): [number, () => void] => [delay + TURN * 1.5 + n * 90, () => addStrip(next)]) : []),
+    ]);
+    read(delay, forth);
   };
   backward.addEventListener('click', () => move(false));
   forward.addEventListener('click', () => move(true));
@@ -360,8 +510,13 @@ export function makeBook(wide: boolean, plan: (list: [number, () => void][]) => 
       play(light, [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 0.55, transform: 'scale(0.8)' }], 1600, OUT, 500);
       soon([[1500, () => ((busy = false), offer(true))]]);
     },
-    /** Where the dark comes from: the town in the picture. */
-    source: () => stage[COUNT - 1].getBoundingClientRect(),
+    /** Where the word with current on it is on the screen. */
+    live: () => live.getBoundingClientRect(),
+    /** Where the book lies: left, top, width and height. Closed it is only half as wide. */
+    place: (): [number, number, number, number] => {
+      const { left, top, width, height } = root.getBoundingClientRect();
+      return wide && open < 0 ? [left + width / 4, top, width / 2, height] : [left, top, width, height];
+    },
   };
 }
 
