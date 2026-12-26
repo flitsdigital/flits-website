@@ -18,7 +18,7 @@ import { createSound } from './photo-1010-sound';
  * 6. he gives in, finds the camera and wants to be in a photo himself, with your time under it. The polaroid lies on
  * the last page of the book and stays until you click it: he wakes up in there, and all the photos fly out again. Then the counter starts at 0.
  * The sound (photo-1010-sound.ts) starts with the rain, or with the first click if the browser does not allow it yet.
- * Until the polaroid is there the stop button, Esc or scrolling ends it at once (at first any click does).
+ * Only the button in the book ends it. Clicks, keys and scrolling never do, and after turning the phone it goes on.
  * image-trail.ts loads this file (with its CSS and drawings) shortly before photo 1010, so no page carries it.
  * Never more than three bright flashes a second: faster is dangerous for people with photosensitive epilepsy.
  */
@@ -186,12 +186,20 @@ function lamp(stops: [at: number, color: string][]): HTMLCanvasElement {
   return board;
 }
 
-export function strike1010(area: HTMLElement, counter: Element, scope: PageScope): Promise<void> {
+/** How far someone is: after turning the phone the show goes on from there, drawn anew in the new size. */
+interface Kept {
+  at: 'book' | 'search' | 'throw' | 'won';
+  playedFor: number;
+  wonIn: number;
+}
+
+export function strike1010(area: HTMLElement, counter: Element, scope: PageScope, was?: Kept): Promise<void> {
   return new Promise((resolve) => {
+    const kept: Kept = { ...(was ?? { at: 'book', playedFor: 0, wonIn: 0 }) };
     const style = document.createElement('style');
     style.textContent = css;
     const storm = document.createElement('div');
-    storm.className = 'storm';
+    storm.className = 'storm is-locked'; // nobody took 1010 photos to lose it all to one wrong click
     storm.setAttribute('aria-hidden', 'true');
     const cloud = (name: string) => `<div class="storm__cloud storm__cloud--${name}">${cloudSvg}</div>`;
     const ten = '<span><i data-n="1">1<u>1</u></i><i data-n="0">0<u>0</u></i></span>';
@@ -262,11 +270,12 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     // Its own size and not that of the window: a scroll bar takes room too, and then everything drawn would be beside him
     const w = (canvas.width = canvas.clientWidth);
     const h = (canvas.height = canvas.clientHeight);
-    const asked = innerWidth;
+    const page = document.documentElement;
+    const [askedW, askedH] = [page.clientWidth, page.clientHeight];
     const [yellow, night] = ['--color-brand-500', '--color-dark-900'].map((name) => getComputedStyle(area).getPropertyValue(name));
 
     // The photos lying there now: copies, because image-trail.ts clears its own away in the meantime
-    const lying = [...area.querySelectorAll<HTMLElement>(':scope > [data-trail-item="visible"]')].map((item) => {
+    const lying = (was ? [] : [...area.querySelectorAll<HTMLElement>(':scope > [data-trail-item="visible"]')]).map((item) => {
       const copy = item.cloneNode(true) as HTMLElement;
       copy.style.willChange = 'transform';
       copy.querySelector('img')!.style.animation = 'none';
@@ -276,10 +285,11 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     });
 
     const listening = new AbortController();
+    const locked = new AbortController(); // until the photo is taken the page stays where it is
     const sound = createSound();
     let invited: HTMLElement | null = null; // what stays behind for a moment when all is over
     /** The scroll bar is not ours to cover, but it can be dark as well. */
-    const darkBar = (on: boolean) => (document.documentElement.style.scrollbarColor = on ? '#3b1c4f #0c0111' : '');
+    const darkBar = (on: boolean) => (page.style.scrollbarColor = on ? '#3b1c4f #0c0111' : '');
     /** On a phone on its side the last page of the book is smaller than the title under it. */
     const hideTitle = (on: boolean) => {
       const title = area.querySelector<HTMLElement>('.showreel__title');
@@ -287,6 +297,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     };
     const cleanup = () => {
       listening.abort();
+      locked.abort();
       darkBar(false);
       hideTitle(false);
       sound.end();
@@ -987,7 +998,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         sound.buzz(40);
         shake(scene, 9, 260);
       } else if (event === 'close') {
-        reading = false;
+        read(false);
         dry = null;
         sound.play((s) => s.riffle());
         fade(dim, 0, 600);
@@ -1009,6 +1020,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
             fade(dim, 0, 1);
             rain = 0.4;
             wind = 0.3;
+            kept.at = 'search';
             seek();
           },
         ],
@@ -1016,6 +1028,23 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       ]);
     };
     let reading = false;
+    const read = (on: boolean) => {
+      reading = on;
+      storm.classList.toggle('is-reading', on); // only here there is a button to stop
+    };
+    /** Under the dark the section comes back into the middle: that is where the photo will lie. */
+    const recentre = () => {
+      const r = area.getBoundingClientRect();
+      const middle = (r.top + r.height / 2) / h;
+      if (middle < 0.3 || middle > 0.7) area.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    const cover = () => {
+      covered = true;
+      darkBar(true);
+      storm.classList.add('is-covering'); // the page is out of sight
+      play(dark, [{ opacity: 1 }], 1); // and stays so when the scene shakes
+      recentre();
+    };
     const book = makeBook(w > h, (list) => plan(list), inBook);
     clouds[1].before(book.root);
     // Everyone who comes later is made now, one at a time, while nothing moves yet. Halfway the show it would falter
@@ -1033,7 +1062,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       flock.push(el);
     };
     let onlyEyes: HTMLElement | null = null; // for the silence: a copy of him of which only the eyes show
-    const before: Step[] = [
+    const ready: Step[] = [
       [60, () => void makeBlaze()],
       [200, () => (warming = true)],
       [400, () => (warming = false)],
@@ -1058,6 +1087,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
           zeus.after(onlyEyes);
         },
       ],
+    ];
+    const before: Step[] = [
       // 1. Something is wrong
       [600, () => fade(dark, 0.45, 2800)],
       [1500, () => farAway(15, 0.3)],
@@ -1092,22 +1123,37 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       [4000, () => ((rain = 0.5), (wind = 0.3), farAway(60, 0.5))],
       [4600, () => clouds.forEach((el, i) => play(el, [{ translate: i ? LOW : '0 0' }], 2700 + i * 250, SOFT))],
       [4900, () => (fade(sky, 1, 1700), farAway(25, 0.6), (rain = 0.7), (wind = 0.45))],
-      [
-        6650,
-        () => {
-          covered = true;
-          darkBar(true);
-          storm.classList.add('is-covering'); // the page is out of sight: clicks belong to the game now
-          play(dark, [{ opacity: 1 }], 1); // and stays so when the scene shakes
-        },
-      ],
+      [6650, cover],
       // Time for a story. It goes on raining, softer
       [6400, () => ((rain = 0.5), (wind = 0.25), book.rise(), sound.play((s) => s.rise()))],
       [8000, () => (dry ??= book.place())],
-      [6700, () => (reading = true)], // and from here on it is up to you
+      [6700, () => read(true)], // and from here on it is up to you
+    ];
+    /** After turning the phone: dark, a moment to get ready, and on with it. */
+    const again: Step[] = [
+      [0, () => (cover(), (rain = 0.4), (wind = 0.3))],
+      [2650, () => sound.on()],
+      [
+        2950,
+        () => {
+          if (kept.at === 'throw') clouds.forEach((el) => fade(el, 0, 1)); // he comes out of the dark
+          else fade(sky, 1, 500);
+          clouds.forEach((el, i) => play(el, [{ translate: i && kept.at === 'book' ? LOW : '0 0' }], 600, SOFT));
+          if (kept.at === 'book') {
+            book.rise();
+            sound.play((s) => s.rise());
+            plan([[300, () => read(true)], [1600, () => (dry ??= book.place())]]);
+            return;
+          }
+          book.root.remove();
+          spill.remove();
+          if (kept.at === 'won') beaten();
+          else seek();
+        },
+      ],
     ];
     const back = w > h ? -3 : -13; // a phone has less room beside him
-    let wonIn = 0; // seconds: how long it took to beat him, if someone really did it
+    let wonIn = kept.wonIn; // seconds: how long it took to beat him, if someone really did it
     let balloon = [0, 0]; // half its width, and its height
     const hang = ([x, y]: Point) => {
       const [half, tall] = balloon;
@@ -1447,6 +1493,23 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       [5520, () => wait()],
     ] as Step[]).map(([ms, step]): Step => [ms < 2850 ? ms : ms + 1400, step]);
 
+    /** He stands there as the fight left him, for whoever turned the phone just after it. */
+    const beaten = () => {
+      [onlyEyes, ...flock].forEach((el) => el?.remove());
+      zeus.classList.remove('is-dark');
+      play(zeus, [{ opacity: 0, translate: '0 0', scale: 1 }, { opacity: 1, translate: '0 0', scale: 1 }], 500);
+      [eyes, pupils, ...shines].forEach((el) => fade(el, 1, 1));
+      digits.forEach((el) => play(el, [{ opacity: 0, transform: 'none', color: yellow }, { opacity: 1, transform: 'none', color: yellow }], 500));
+      clouds[1].style.zIndex = clouds[2].style.zIndex = '2';
+      fade(rays, 1, 500);
+      turn(arm, 92, 1);
+      turn(fore, 70, 1);
+      shut(0.56, 1);
+      brows(12, -15, 1);
+      speak(0.6, 0.35, 1);
+      plan([[700, () => plan(selfie)]]);
+    };
+
     // ---------------------------------------------------------------- the game: find Zeus
     // It is pitch dark and you are the lightning: a ball of it follows the pointer and lights what is near. First he hides,
     // then he runs, and after his throw he comes up big: the fight.
@@ -1490,7 +1553,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       let played = false; // someone is really playing
       let own = 0; // how often someone really hit the big one
       let startedAt = 0;
-      let playedFor = 0; // searching and fighting; the throw in between does not count
+      let playedFor = kept.playedFor; // searching and fighting; the throw in between does not count
       // The fight has three parts with one thing to do in each, and a rest in between
       const LIFE = 40;
       const LEFT = [20, 11, 0]; // what he has left at the end of each part (the marks on his bar: photo-1010.css)
@@ -1614,6 +1677,17 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         speak(0.8, 0.2, 1);
         brows(0, 0, 1);
       };
+      /** In the dark he comes to get it, for the throw and then the fight. */
+      const comes = () => {
+        kept.at = 'throw';
+        calmDown();
+        pause();
+        zeus.classList.add('is-dark');
+        fade(pupils, 0, 1);
+        fade(eyes, 0, 1);
+        plan(anger);
+        plan([[9500 + HOLD, fight]]);
+      };
       const caught = () => {
         const n = round;
         const at = face(him);
@@ -1638,7 +1712,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
             begin(1);
           });
         else {
-          playedFor = clock - startedAt;
+          kept.playedFor = playedFor = clock - startedAt;
           // 1010, for a moment it is all yours. Then everything goes out, and he comes to get it
           later(1900, () => {
             wantsGloom = 1;
@@ -1646,15 +1720,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
             rain = 0;
             [sky, ...clouds, ...digits].forEach((el) => fade(el, 0, 420));
           });
-          later(2350, () => {
-            calmDown();
-            pause();
-            zeus.classList.add('is-dark');
-            fade(pupils, 0, 1);
-            fade(eyes, 0, 1);
-            plan(anger);
-            plan([[9500 + HOLD, fight]]);
-          });
+          later(2350, comes);
         }
       };
 
@@ -1860,7 +1926,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         open = false;
         dying = clock;
         // A little help along the way does not matter, as long as someone fought
-        if (own >= 10) wonIn = (playedFor + clock - startedAt) / 1000;
+        if (own >= 10) kept.wonIn = wonIn = (playedFor + clock - startedAt) / 1000;
+        kept.at = 'won';
         volley = null;
         spot = him.x;
         hush();
@@ -2301,8 +2368,9 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
 
       resume();
       clouds[1].style.zIndex = clouds[2].style.zIndex = '2';
-      digits.forEach((el) => play(el, [{ opacity: 0, color: '#fff' }, { opacity: 0.16, color: '#fff' }], 700)); // the places still empty
-      later(700, () => begin(0));
+      if (kept.at === 'throw') lightOn = false;
+      else digits.forEach((el) => play(el, [{ opacity: 0, color: '#fff' }, { opacity: 0.16, color: '#fff' }], 700)); // the places still empty
+      later(700, () => (kept.at === 'throw' ? comes() : begin(0)));
     };
 
     // ---------------------------------------------------------------- the polaroid
@@ -2331,6 +2399,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
         fontSize: `${edge * (wonIn ? 1.2 : 1.5)}px`,
         visibility: 'visible',
       });
+      recentre();
       const r = area.getBoundingClientRect();
       const low = h < 500; // a phone on its side: smaller, so all of it fits under the menu bar
       const size = Math.min(320, w * 0.62, h * (low ? 0.33 : 0.42)) / cropW;
@@ -2364,7 +2433,8 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       };
     };
     const click = () => {
-      storm.classList.remove('is-covering');
+      storm.classList.remove('is-covering', 'is-locked');
+      locked.abort();
       darkBar(false);
       bolts = [];
       shards = [];
@@ -2500,7 +2570,7 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
     // ---------------------------------------------------------------- stopping
     let stopping = false;
     const stop = () => {
-      if (place || stopping) return; // from the selfie on only Esc still counts
+      if (!reading || stopping) return;
       stopping = true;
       halt();
       storm.animate([{ opacity: 0 }], { duration: 250, fill: 'forwards' });
@@ -2508,11 +2578,10 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       scope.add(() => clearTimeout(id));
     };
     const { signal } = listening;
-    let scrolled = 0;
     let from: number | null = null; // where the finger went down on the book
     addEventListener('pointerdown', (event) => {
-      if (!covered) stop();
-      else if (reading && !(event.target as Element).closest('.storm__bar')) {
+      if (!covered) return;
+      if (reading && !(event.target as Element).closest('.storm__bar')) {
         sound.on(); // the arrows too
         if (!(event.target as Element).closest('button')) from = event.clientX;
       }
@@ -2540,22 +2609,41 @@ export function strike1010(area: HTMLElement, counter: Element, scope: PageScope
       if (storm.classList.contains('is-seeking')) point([event.clientX, event.clientY], false);
       else if (reading && event.pointerType === 'mouse') book.tilt((event.clientX / w) * 2 - 1, (event.clientY / h) * 2 - 1);
     }, { signal });
-    addEventListener('wheel', (event) => (scrolled += Math.abs(event.deltaY)) > (covered ? 200 : 0) && stop(), { signal, passive: true });
-    addEventListener('touchmove', () => covered || stop(), { signal, passive: true }); // in the game a finger may slip
+    // Scrolling does nothing until the photo is taken
+    const still = (event: Event) => event.cancelable && event.preventDefault();
+    addEventListener('wheel', still, { signal: locked.signal, passive: false });
+    addEventListener('touchmove', still, { signal: locked.signal, passive: false });
     addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') finish();
-      else if (reading && ['ArrowRight', 'ArrowLeft', ' ', 'Enter'].includes(event.key) && !(event.target as Element).closest?.('.storm')) {
-        event.preventDefault();
-        sound.on();
-        if (event.key === 'ArrowLeft') book.back();
-        else book.next();
-      }
-    }, { signal });
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if ([' ', 'Enter'].includes(event.key) && (event.target as Element).closest?.('.storm')) return; // our own buttons
+      if (![' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      if (!reading) return;
+      sound.on();
+      if (event.key === 'ArrowLeft') book.back();
+      else if (['ArrowRight', ' ', 'Enter'].includes(event.key)) book.next();
+    }, { signal: locked.signal });
     stopButton.addEventListener('click', stop, { signal });
-    // Turned phone or resized window: nothing is in its place any more
-    addEventListener('resize', () => innerWidth !== asked && (place ? finish() : stop()), { signal });
+    // Turned phone or resized window: nothing is in its place any more. Drawn anew, it goes on where it was
+    let turned = 0;
+    scope.add(() => clearTimeout(turned));
+    addEventListener('resize', () => {
+      const wider = page.clientWidth !== askedW;
+      if (place) return wider ? finish() : undefined;
+      if (stopping || !(turned || wider || Math.abs(page.clientHeight - askedH) > askedH * 0.25)) return;
+      if (!turned) {
+        halt();
+        sound.rest();
+        storm.classList.add('is-turning');
+      }
+      clearTimeout(turned);
+      turned = window.setTimeout(() => {
+        cleanup();
+        resolve(strike1010(area, counter, scope, kept));
+      }, 350);
+    }, { signal });
 
     start();
-    plan(before);
+    plan([...ready, ...(was ? again : before)]);
   });
 }
