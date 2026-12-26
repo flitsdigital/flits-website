@@ -288,7 +288,7 @@ const { backLink } = Astro.props;
       overscroll-behavior: contain;
       padding: 0;
       background: var(--color-dark-900);
-      border-radius: var(--space-32); /* half the closed bar's 64px: fully round ends */
+      border-radius: 1.625rem; /* half the closed bar's 52px: fully round ends */
       transition: border-radius var(--duration-m) var(--ease-out);
     }
     /* open, the bar becomes a tall panel: back to the regular corners */
@@ -307,15 +307,19 @@ const { backLink } = Astro.props;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+      padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16);
       background: var(--color-dark-900);
+    }
+    .nav__logo > :global(svg) {
+      width: 4.5rem;
+      height: auto;
     }
     .nav__hamburger {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: var(--space-48);
-      height: var(--space-48);
+      width: 2.75rem; /* 44px: a thumb */
+      height: 2.75rem;
       border-radius: var(--radius-sm);
     }
     .nav__hamburger-icon {

@@ -31,6 +31,10 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
   .hero-photo {
     position: relative;
     isolation: isolate; /* own stacking context, so hero media can overlap it */
+    --title-bottom: 47.75rem; /* Figma: bolt at 472px, two lines under it */
+    /* On a low screen the title moves up to the ProgressiveBlur: only its bottom edge is in the first, light band,
+       but never so far that it covers the faces (they end at 25vw; two lines are 13rem) */
+    --title-height: min(var(--title-bottom), max(100svh - 5.75rem, 25vw + 13rem));
     height: 59rem; /* 944px */
     overflow: hidden;
   }
@@ -41,6 +45,9 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
   /* Phones: a photo as tall as the hero would crop both faces off the sides. So it's sized to the
      width (both faces fit), starts under the menu and fades into the section colour. */
   @media (max-width: 767px) {
+    .hero-photo {
+      height: calc(var(--title-height) + 8.5rem); /* the photos start right under the title */
+    }
     .hero-photo :global(.photo-backdrop img) {
       position: absolute;
       top: 2.5rem;
@@ -51,15 +58,12 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
   }
   .hero-photo__title {
     position: absolute;
-    --title-bottom: 47.75rem; /* Figma: bolt at 472px, two lines under it */
     top: 0;
     left: 50%;
     translate: -50% 0;
     display: grid;
     align-content: end;
-    /* On a low screen the title moves up to the ProgressiveBlur: only its bottom edge is in the first, light band,
-       but never so far that it covers the faces (they end at 25vw; two lines are 13rem) */
-    height: min(var(--title-bottom), max(100svh - 5.75rem, 25vw + 13rem));
+    height: var(--title-height);
     justify-items: center;
     gap: 30px;
     width: var(--span-6); /* still wraps after "ZIJN" */
@@ -67,7 +71,7 @@ const mediaOverlap = 80; // px the media overlaps the hero (Figma)
     color: var(--color-light-100);
   }
   @media (max-width: 991px) {
-    .hero-photo__title {
+    .hero-photo {
       --title-bottom: 41.25rem; /* smaller title: the bolt stays at about 472px */
     }
   }

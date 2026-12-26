@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '../molecules/SectionHeader.astro';
 import ServiceCard from '../molecules/ServiceCard.astro';
 import OtherProjectNote from '../molecules/OtherProjectNote.astro';
-import { serviceHref } from '../../lib/content';
+import { serviceHref, servicePages } from '../../lib/content';
 
 interface Props {
   title: string;
@@ -20,8 +20,8 @@ const { title, ticker, lead, services } = Astro.props;
   <SectionHeader title={title} ticker={ticker} lead={lead} span={8} gap={28} />
   <div class="services__grid">
     {
-      services.map((s) => (
-        <ServiceCard href={serviceHref(s.id)} image={s.data.teaserImage!} label={s.data.teaserLabel ?? s.data.label} />
+      services.map((s, i) => (
+        <ServiceCard href={serviceHref(s.id)} image={s.data.teaserImage!} label={s.data.teaserLabel ?? s.data.label} pages={servicePages[s.id]} strike={i} />
       ))
     }
   </div>

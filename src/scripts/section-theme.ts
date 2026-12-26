@@ -68,5 +68,17 @@ export function initCheckSectionThemeScroll(scope: PageScope) {
   window.addEventListener('resize', onChange, { signal: scope.signal });
   document.addEventListener('load', onChange, { capture: true, signal: scope.signal }); // a photo that arrives under the menu
 
+  // The photo fan keeps turning without a scroll: while it is under the bar, look again now and then
+  const fans = document.querySelectorAll('[data-radial-slider-auto]');
+  const watch = setInterval(() => {
+    if (document.hidden || mobileNav().matches) return;
+    const under = [...fans].some((fan) => {
+      const { top, bottom } = fan.getBoundingClientRect();
+      return top <= themeObserverOffset * 2 && bottom >= 0;
+    });
+    if (under) onChange();
+  }, 500);
+  scope.add(() => clearInterval(watch));
+
   checkThemeSection();
 }

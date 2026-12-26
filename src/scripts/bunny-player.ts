@@ -1,5 +1,6 @@
 // @ts-nocheck -- Osmo code kept as delivered (untyped JS)
 import { reducedMotion } from './media';
+import { addVolumeSlider, useChosenVolume } from './volume';
 import type { PageScope } from './page-scope';
 
 /**
@@ -8,6 +9,7 @@ import type { PageScope } from './page-scope';
  * with reduced motion it does not autoplay (the play button still works), and only what BunnyPlayer.astro
  * uses is left: always lazy (nothing loads before play or scrolling in), one play/pause and one mute control, no size
  * update from the video (data-player-update-size="cover" is CSS only).
+ * Added: a volume slider on the sound buttons (volume.ts).
  * Chrome/Firefox play the HLS stream through hls.js, Safari natively.
  */
 let hlsLoading: Promise<void> | undefined;
@@ -84,6 +86,7 @@ export function initBunnyPlayers(scope: PageScope) {
  */
 let dockEl = null;
 let docked = null; // { player, video, next }
+let syncDockVolume = () => {};
 
 const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="bunny-dock__play"><path d="M6 12V5.01c0-.96 1.04-1.56 1.87-1.08L14 7.43l6.1 3.48c.84.48.84 1.7 0 2.17L14 16.57l-6.13 3.5C7.04 20.55 6 19.95 6 18.99V12Z"/></svg>';
 const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" class="bunny-dock__pause"><path d="M16 5v14M8 5v14"/></svg>';
@@ -97,6 +100,7 @@ function syncDock() {
   dockEl.querySelector('[data-dock="toggle"]').setAttribute('aria-label', playing ? 'Video pauzeren' : 'Video afspelen');
   dockEl.toggleAttribute('data-muted', docked.video.muted);
   labelMuteButton(dockEl.querySelector('[data-dock="mute"]'), docked.video.muted);
+  syncDockVolume();
 }
 
 function getDock() {
@@ -122,6 +126,7 @@ function getDock() {
       player.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' }); // in view again → it goes home
     }
   });
+  syncDockVolume = addVolumeSlider(dockEl.querySelector('[data-dock="mute"]'), () => docked?.video);
   document.body.append(dockEl);
   void dockEl.offsetWidth; // first frame hidden, so the first dock transitions in
   return dockEl;
@@ -202,6 +207,8 @@ function initBunnyPlayerBasic(scope) {
     var preferNativeHls = canPlayNativeHls && 'ManagedMediaSource' in window;
     var canUseHlsJs = !!(window.Hls && Hls.isSupported()) && !preferNativeHls;
 
+    var syncVolume = addVolumeSlider(player.querySelector('[data-player-control="mute"]'), () => video);
+
     // Attach media only once (for actual playback)
     var isAttached = false;
     var resumeAt = -1; // after a failure: where to pick up again (-1 = the start)
@@ -274,13 +281,14 @@ function initBunnyPlayerBasic(scope) {
     });
 
     // Media event wiring
-    video.addEventListener('play', function() { setActivated(true); setStatus('playing'); pauseOthers(video); labelPlayButtons(player, true); });
+    video.addEventListener('play', function() { useChosenVolume(video); setActivated(true); setStatus('playing'); pauseOthers(video); labelPlayButtons(player, true); });
     video.addEventListener('playing', function() { pendingPlay = false; setStatus('playing'); });
     video.addEventListener('pause', function() { pendingPlay = false; setStatus('paused'); labelPlayButtons(player, false); });
     video.addEventListener('waiting', function() { setStatus('loading'); });
     video.addEventListener('volumechange', function() {
       player.setAttribute('data-player-muted', String(video.muted));
       labelMuteButton(player.querySelector('[data-player-control="mute"]'), video.muted);
+      syncVolume();
       if (!video.paused) pauseOthers(video); // turning the sound on: still one soundtrack at a time
     });
     video.addEventListener('canplay', function() { readyIfIdle(player, pendingPlay); });
@@ -291,7 +299,7 @@ function initBunnyPlayerBasic(scope) {
       var dockIo = new IntersectionObserver(function(entries) {
         var entry = entries[entries.length - 1];
         if (entry.intersectionRatio >= 0.25) { if (docked?.video === video) undock(); }
-        else if (!video.paused) dock(player, video);
+        else if (!video.paused && !besideTheCentre(player)) dock(player, video);
       }, { threshold: [0, 0.25] }); // 0 too: started while already mostly out of view, it still docks on the way out
       scope.add(() => dockIo.disconnect());
       dockIo.observe(player);
@@ -331,6 +339,12 @@ function initBunnyPlayerBasic(scope) {
       io.observe(player);
     }
   });
+
+  // In a slider: a video that already starts while its card is still on the way in from the side stays in its card
+  function besideTheCentre(player) {
+    var item = player.closest('[data-radial-slider-track] > *');
+    return !!item && !item.hasAttribute('data-radial-slider-active');
+  }
 
   // Helper: Ready status guard
   function readyIfIdle(player, pendingPlay) {

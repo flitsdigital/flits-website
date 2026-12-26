@@ -5,7 +5,8 @@
  * and it starts per page view from app.ts (Swup) with a cleanup: every document/window listener hangs on the
  * page scope's signal, observers disconnect, playback stops and hls is destroyed.
  */
-import { loadHls, whenNear, onHlsFail, pauseOthers, labelPlayButtons } from './bunny-player';
+import { loadHls, whenNear, onHlsFail, pauseOthers, labelPlayButtons, labelMuteButton } from './bunny-player';
+import { addVolumeSlider, useChosenVolume } from './volume';
 import type { PageScope } from './page-scope';
 
 const SELECTOR = '[data-bunny-player-init][data-bunny-player-advanced]';
@@ -190,13 +191,16 @@ function initBunnyPlayer(scope) {
       }
     }
 
-    // Toggle mute
-    function toggleMute() {
-      video.muted = !video.muted;
+    // Sound: the button turns it on and off, the slider sets how loud
+    var muteButton = player.querySelector('[data-player-control="mute"]');
+    var syncVolume = addVolumeSlider(muteButton, () => video);
+    function toggleMute() { video.muted = !video.muted; }
+    video.addEventListener('volumechange', function() {
       player.setAttribute('data-player-muted', video.muted ? 'true' : 'false');
-      player.querySelector('[data-player-control="mute"]')?.setAttribute('aria-label', video.muted ? 'Geluid aanzetten' : 'Geluid uitzetten');
+      labelMuteButton(muteButton, video.muted);
+      syncVolume();
       if (!video.paused) pauseOthers(video);
-    }
+    });
 
     // Fullscreen helpers
     function isFsActive() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -264,7 +268,7 @@ function initBunnyPlayer(scope) {
     video.addEventListener('durationchange', updateBufferedBar);
 
     // Media event wiring
-    video.addEventListener('play', function() { setActivated(true); cancelAnimationFrame(rafId); loop(); setStatus('playing'); pauseOthers(video); labelPlayButtons(player, true); });
+    video.addEventListener('play', function() { useChosenVolume(video); setActivated(true); cancelAnimationFrame(rafId); loop(); setStatus('playing'); pauseOthers(video); labelPlayButtons(player, true); });
     video.addEventListener('playing', function() { pendingPlay = false; setStatus('playing'); });
     video.addEventListener('pause', function() { pendingPlay = false; cancelAnimationFrame(rafId); updateProgressVisuals(); setStatus('paused'); labelPlayButtons(player, false); });
     video.addEventListener('waiting', function() { setStatus('loading'); });

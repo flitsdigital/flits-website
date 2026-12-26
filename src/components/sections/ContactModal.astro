@@ -30,8 +30,8 @@ import close from '../../assets/images/contact/close.svg';
       <section class="contact-steps__step contact-steps__step--intro" data-step="0">
         <Bolt class="contact-steps__bolt" width={15.6375} height={21} aria-hidden="true" />
         <Heading as="h2" size="36" id="cm-title-0">Nieuw project? <br />Wij denken graag <br />met je mee</Heading>
-        <p class="contact-steps__lead">
-          Vul je naam en e-mail in en druk op “Volgende”. Liever een “normaal” contactformulier?{' '}
+        <p class="contact-steps__lead contact-modal__lead">
+          Vul je naam en e-mail in en druk op “Volgende”. <br class="contact-modal__break" />Liever een “normaal” contactformulier?{' '}
           <a href="/contact" data-no-modal>Klik dan hier</a>
         </p>
         <div class="contact-modal__fields">
@@ -120,6 +120,10 @@ import close from '../../assets/images/contact/close.svg';
     width: 100%;
     min-height: 28.3125rem;
   }
+  /* Two sentences, two lines; a phone wraps them as it likes */
+  .contact-modal .contact-modal__lead {
+    width: 100%;
+  }
   .contact-modal__fields {
     display: grid;
     gap: var(--space-16);
@@ -139,6 +143,12 @@ import close from '../../assets/images/contact/close.svg';
   }
 
   @media (max-width: 767px) {
+    .contact-modal .contact-modal__lead {
+      width: min(100%, 21.5rem);
+    }
+    .contact-modal__break {
+      display: none;
+    }
     /* Phones: a bottom sheet that slides up, in reach of the thumb */
     .contact-modal {
       width: 100%;

@@ -1,0 +1,115 @@
+/* Volume slider that comes out of a sound button (scripts/volume.ts builds it, so this CSS is global).
+   Per player: --volume-size (the button's size) and where the pill's foot is. */
+.volume {
+  --volume-size: 2.75rem;
+  position: absolute;
+  z-index: 0; /* above the big play button, below the sound button (1) */
+  right: var(--space-16);
+  bottom: var(--space-16);
+  display: grid;
+  justify-items: center;
+  width: var(--volume-size);
+  height: calc(var(--volume-size) + 6.75rem);
+  padding: var(--space-12) 0 var(--volume-size);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-overlay-dark-60);
+  -webkit-backdrop-filter: blur(1em);
+  backdrop-filter: blur(1em);
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(40% 0 0 round var(--radius-pill));
+  transition:
+    opacity var(--duration-s) var(--ease-out) 0.12s,
+    clip-path var(--duration-s) var(--ease-out) 0.12s,
+    visibility 0s linear 0.32s;
+}
+.volume-button.volume-button {
+  z-index: 1; /* the button is the foot of the pill */
+}
+@media (hover: hover) and (pointer: fine) {
+  .volume-button:hover + .volume,
+  .volume:is(:hover, :active) {
+    opacity: 1;
+    visibility: visible;
+    clip-path: inset(0 round var(--radius-pill));
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+}
+.volume-button:focus-visible + .volume,
+.volume:has(:focus-visible) {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 round var(--radius-pill));
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.volume input {
+  --thumb: 0.875rem;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl; /* up is louder */
+  width: var(--volume-size);
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  /* the line: yellow up to the middle of the knob */
+  --fill: calc(var(--thumb) / 2 + var(--volume, 1) * (100% - var(--thumb)));
+  background: linear-gradient(to top, var(--color-brand-500) var(--fill), rgb(255 255 255 / 0.3) var(--fill)) center / 4px 100% no-repeat;
+}
+.volume input::-webkit-slider-runnable-track {
+  background: none;
+}
+.volume input::-moz-range-track {
+  background: none;
+}
+.volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--color-brand-500);
+}
+.volume input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-brand-500);
+}
+.volume input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-light-0);
+  outline-offset: 2px;
+}
+.volume input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-light-0);
+  outline-offset: 2px;
+}
+
+/* Big player: a small icon in the bar at the bottom, without a circle of its own */
+.bunny-player__interface-btns {
+  position: relative;
+}
+.bunny-player__interface-btns .volume {
+  --volume-size: 2.5em;
+  right: auto;
+  left: -0.5em; /* centred on the 1.5em icon */
+  bottom: -0.5em;
+}
+.bunny-player__interface-btns .volume-button {
+  position: relative;
+}
+
+/* The small card in the corner */
+.bunny-dock .volume {
+  --volume-size: 2.25rem;
+  right: var(--space-8);
+  bottom: var(--space-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volume {
+    clip-path: none;
+  }
+}

@@ -10,6 +10,7 @@ import type { PageScope } from './page-scope';
  *
  * [data-radial-slider-init]       wrapper
  *   -speed      px per second of drift: on hover with a mouse, always on touch    default 0
+ *   -auto       px per second it always drifts with a mouse too, not only on hover   default 0 (off)
  *   -angle      tilt in degrees between neighbours (0 = straight row)     default 10
  *   -shape      arch (∩, sides drop) | valley (∪, sides rise)             default arch
  *   -equal      present: every item gets the height of the tallest one
@@ -18,7 +19,7 @@ import type { PageScope } from './page-scope';
  * [data-radial-slider-track]      direct children are the items, the first one starts in the centre
  *                                 (it is also the only one shown before the script runs); the centre one gets
  *                                 [data-radial-slider-active] (style it in the section); a <video> in an item
- *                                 pauses when the item leaves the centre
+ *                                 pauses when the item leaves the centre; stepping on while it plays starts the next one
  * [data-radial-slider-prev|next]  optional buttons: move one item, with easing; the wrapper gets
  *                                 --radial-slider-hand-x (centre of the gap beside the middle item)
  *                                 --radial-slider-item-height (only with equal: the tallest item)
@@ -51,6 +52,7 @@ export function initRadialSliders(scope: PageScope) {
 
     const num = (name: string, fallback: number) => Number(wrap.getAttribute(`data-radial-slider-${name}`) ?? fallback);
     const speed = reduceMotion ? 0 : num('speed', 0);
+    const auto = reduceMotion ? 0 : num('auto', 0);
     const scrollTurn = reduceMotion ? 0 : num('scroll', 0);
     const angle = num('angle', 10);
     const shape = wrap.getAttribute('data-radial-slider-shape') === 'valley' ? 'valley' : 'arch';
@@ -94,7 +96,8 @@ export function initRadialSliders(scope: PageScope) {
       if (Number.isFinite(radius)) track.style.setProperty('--radial-arc-origin', `${shape === 'arch' ? radius : -radius}px`);
       // Enough for the screen in either orientation: the video players start after this, so clones made later have dead buttons
       const widest = Math.max(wrap.clientWidth, screen.width, screen.height);
-      while (items.length * step < widest + 4 * step) {
+      // On a circle a half turn is all that can show: more items would only fill the bottom of it
+      while (items.length * step < widest + 4 * step && items.length * angle < 180) {
         originals.forEach((el) => {
           const clone = el.cloneNode(true) as HTMLElement;
           clone.setAttribute('aria-hidden', 'true');
@@ -113,6 +116,9 @@ export function initRadialSliders(scope: PageScope) {
         const { x, y, rotation } = arcPosition(s, radius, shape);
         // z-index in tenths of a step, not px: a per-frame change forces a repaint instead of a cheap transform
         gsap.set(el, { x, y, rotation, xPercent: -50, yPercent: -50, zIndex: 1000 - Math.round((Math.abs(s) / step) * 10) });
+        // Past a quarter turn an item hangs upside down on the bottom half of the circle, far below in the page
+        // (screen made narrower after loading): never show it
+        el.style.visibility = Math.abs(rotation) > 90 ? 'hidden' : '';
         const active = Math.abs(s) < step / 2;
         if (active === el.hasAttribute('data-radial-slider-active')) return;
         el.toggleAttribute('data-radial-slider-active', active);
@@ -126,10 +132,12 @@ export function initRadialSliders(scope: PageScope) {
       });
     };
 
-    // Drift on the GSAP ticker. With a mouse: only while hovering. Touch screens have no hover, so there
+    // Drift on the GSAP ticker. With a mouse: only while hovering, or always (slower) with -auto. Touch screens have no hover, so there
     // it drifts by itself while on screen, and a tap toggles a lasting pause (WCAG 2.2.2).
     // The speed eases up and down over ~0.3s instead of jumping.
     const canHover = finePointer();
+    const onHover = canHover && !auto;
+    const pace = canHover && auto ? auto : speed;
     let hovered = false;
     let paused = false;
     let inView = true;
@@ -139,19 +147,19 @@ export function initRadialSliders(scope: PageScope) {
       const drift = (_t: number, deltaMs: number) => {
         if (held) return;
         const lowPower = document.documentElement.hasAttribute('data-low-power'); // set in app.ts
-        const moving = (canHover ? hovered : inView && !paused) && !stepping && !lowPower;
-        velocity += ((moving ? speed : 0) - velocity) * Math.min(1, deltaMs / 300);
+        const moving = (onHover ? hovered : inView && !paused) && !stepping && !lowPower;
+        velocity += ((moving ? pace : 0) - velocity) * Math.min(1, deltaMs / 300);
         if (Math.abs(velocity) < 0.5) return;
         state.offset -= (velocity * deltaMs) / 1000;
         render();
       };
       gsap.ticker.add(drift);
       scope.add(() => gsap.ticker.remove(drift));
-      if (canHover) {
+      if (onHover) {
         wrap.addEventListener('pointerenter', () => (hovered = true));
         wrap.addEventListener('pointerleave', () => (hovered = false));
       } else {
-        wrap.addEventListener('click', (e) => {
+        if (!canHover) wrap.addEventListener('click', (e) => {
           if (!(e.target as Element).closest('button')) paused = !paused;
         });
         const visibility = new IntersectionObserver((e) => (inView = !!e[0]?.isIntersecting));
@@ -226,11 +234,26 @@ export function initRadialSliders(scope: PageScope) {
       );
     }
 
+    // Watching a video and stepping on: the next one plays too, with the sound as it was. Started inside the click
+    // itself, because Safari only lets a video with sound begin there.
+    const playNext = () => {
+      const playing = items.map((el) => el.querySelector('video')).find((v) => v && !v.paused && !v.ended);
+      if (!playing) return;
+      const next = items.find((_, i) => Math.abs(wrapCentered(i * step + target, loop)) < step / 2);
+      const video = next?.querySelector('video');
+      if (!next || !video || video === playing) return;
+      const { muted } = playing;
+      playing.pause();
+      video.muted = muted;
+      if (video.paused) next.querySelector<HTMLElement>('[data-player-control="playpause"]')?.click();
+    };
+
     // Steps chain from the previous target, so two quick clicks move two items.
     const go = (dir: 1 | -1) => {
       if (!stepping) target = Math.round(state.offset / step) * step;
       target -= dir * step;
       stepping?.kill();
+      playNext();
       stepping = gsap.to(state, {
         offset: target,
         duration: reduceMotion ? 0 : 0.8, // the curve starts slowly, so a touch longer than 0.7s

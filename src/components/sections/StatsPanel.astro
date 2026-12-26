@@ -46,14 +46,32 @@ const { avatars, eyebrow, title, lead, stats } = Astro.props;
     width: var(--grid-width);
     margin-inline: auto;
   }
-  /* Phone: three across doesn't fit 4 columns, so the cards stack */
+  /* Phone: three across doesn't fit, so they are one row to swipe through; the next card peeks in from the side */
   @media (max-width: 767px) {
+    .stats-panel {
+      gap: var(--space-36);
+    }
     .stats-panel :global(h2) {
       hyphens: manual;
     }
     .stats-panel__stats {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--grid-gap);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(17rem, 76%);
+      gap: var(--space-12);
+      width: 100%;
+      padding-inline: calc((100% - var(--grid-width)) / 2);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: calc((100% - var(--grid-width)) / 2);
+      scrollbar-width: none;
+    }
+    .stats-panel__stats:has(> :global(:only-child)) {
+      grid-auto-columns: 100%; /* nothing to swipe to */
+    }
+    .stats-panel__stats > :global(*) {
+      scroll-snap-align: start;
     }
   }
 </style>

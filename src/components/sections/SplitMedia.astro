@@ -135,4 +135,24 @@ const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.
       flex-wrap: wrap;
     }
   }
+  /* Phone: a lower block with one mockup in the middle */
+  @media (max-width: 767px) {
+    .split--media-right,
+    .split--media-left {
+      row-gap: var(--space-36);
+    }
+    .split .split__media {
+      height: min(24rem, 96vw);
+    }
+    /* the desktop position puts the mockup half outside the narrow block */
+    .split__media > :global(.phone:last-child) {
+      top: 2rem;
+      left: 50%;
+      width: min(19rem, 78%);
+      translate: -50% 0;
+    }
+    .split__media > :global(.phone:not(:last-child)) {
+      display: none;
+    }
+  }
 </style>

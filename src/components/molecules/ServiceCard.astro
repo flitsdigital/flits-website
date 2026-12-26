@@ -1,28 +1,67 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Button from '../atoms/Button.astro';
 import Heading from '../atoms/Heading.astro';
 
 interface Props {
   href: string;
   image: ImageMetadata;
   label: string;
+  /** Two buttons: on hover lightning strikes the label, which breaks open and shows them. On touch they are always there. */
+  pages?: { label: string; href: string }[];
+  /** Which lightning (0, 1, 2, then round again): cards next to each other each get their own. */
+  strike?: number;
   class?: string;
 }
 
-const { href, image, label, class: className } = Astro.props;
+const { href, image, label, pages = [], strike = 0, class: className } = Astro.props;
+
+// Three bolts of the same weight, each with its own angle, kinks and crack in the label (.service-card--strike-N below).
+// Drawn over the full card: x in % of its width; the tip ends where the crack starts (--x1).
+const bolts = [
+  'M58.4 0 54.2 92 58 84 52.9 186 56.9 178 54 300 55.3 188 51.1 196 56 97 52.2 103 57.1 0Z',
+  // Mirrored, the kinks further apart
+  'M41 0 45.2 70 41.6 62 47.4 202 43.4 194 46 300 44.9 204 49.2 212 43.6 75 47.2 81 42.3 0Z',
+  // More slanted, from the right: past Jordi's face on the website photo
+  'M72 0 65.6 118 69.4 110 59.6 214 63.4 206 52 300 61.6 217 57.8 224 67.2 124 63.4 130 70.6 0Z',
+];
+const variant = strike % bolts.length;
 ---
 
-<a class:list={['service-card', className]} href={href}>
+<div class:list={['service-card', pages.length === 2 && ['service-card--split', `service-card--strike-${variant}`], className]}>
   <!-- A 3:2 photo in the square card is cropped on width, so it renders 1.5 × the card -->
   <Image src={image} alt="" width={1600} widths={[800, 1200, 1600]} sizes="(max-width: 991px) 100vw, 600px" />
-  <span class="service-card__label"><Heading as="span" size="24">{label}</Heading></span>
-</a>
+  <!-- The link covers the whole card (::before); the buttons lie on top of it -->
+  <a class="service-card__link" href={href}>
+    <span class="service-card__label">
+      <span class="service-card__half"><Heading as="span" size="24">{label}</Heading></span>
+      {pages.length === 2 && <span class="service-card__half" aria-hidden="true"><Heading as="span" size="24">{label}</Heading></span>}
+    </span>
+  </a>
+  {
+    pages.length === 2 && (
+      <>
+        <svg class="service-card__bolt" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d={bolts[variant]} fill="currentColor" />
+        </svg>
+        <div class="service-card__pages">
+          {pages.map((p) => <Button href={p.href} icon="arrow-up-right" iconPosition="end">{p.label}</Button>)}
+        </div>
+      </>
+    )
+  }
+</div>
 
 <style>
   .service-card {
+    --bar-left: 10px;
+    --bar-right: var(--space-8);
+    --bar-bottom: 12px;
+    --strike-delay: 0.2s; /* hover this long before the lightning strikes */
+    --open-delay: calc(var(--strike-delay) + 0.12s); /* the bar breaks once the bolt has landed */
     position: relative;
-    display: block;
+    isolation: isolate;
     container-type: inline-size; /* the label scales with the card */
     aspect-ratio: 1;
     border-radius: var(--radius-md);
@@ -32,30 +71,65 @@ const { href, image, label, class: className } = Astro.props;
       opacity var(--duration-s) var(--ease-out),
       scale var(--duration-xs) var(--ease-out);
   }
-  .service-card:active {
-    scale: 0.98;
+  /* The crack runs from the top of the label (--x1) through two kinks to the bottom (--x4) */
+  .service-card--strike-0 {
+    --x1: 54%;
+    --x2: 49%;
+    --y2: 60%;
+    --x3: 52.5%;
+    --y3: 42%;
+    --x4: 47%;
   }
-  /* shortcut: Figma shows both cards at 60% opacity (likely the idle state); full opacity on hover is inferred.
-     Touch has no hover to light them up, so they stay at full strength there. */
-  @media (hover: hover) and (pointer: fine) {
-    .service-card {
-      opacity: 0.6;
-    }
-    .service-card:hover,
-    .service-card:focus-visible {
-      opacity: 1;
-    }
+  .service-card--strike-1 {
+    --x1: 46%;
+    --x2: 50.5%;
+    --y2: 45%;
+    --x3: 47%;
+    --y3: 30%;
+    --x4: 53%;
+  }
+  .service-card--strike-2 {
+    --x1: 52%;
+    --x2: 48.5%;
+    --y2: 78%;
+    --x3: 54%;
+    --y3: 56%;
+    --x4: 50%;
+  }
+  .service-card:has(.service-card__link:active) {
+    scale: 0.98;
   }
   .service-card :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+  .service-card__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .service-card__link:focus-visible {
+    outline: none;
+  }
+  .service-card:has(.service-card__link:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* The white label is two halves of one bar, each with the whole title, cut along the same zigzag */
   .service-card__label {
     position: absolute;
-    left: 10px;
-    right: var(--space-8);
-    bottom: 12px;
+    z-index: 2;
+    left: var(--bar-left);
+    right: var(--bar-right);
+    bottom: var(--bar-bottom);
+    display: grid;
+    pointer-events: none; /* clicks go to the link or the buttons under it */
+  }
+  .service-card__half {
+    grid-area: 1 / 1;
     display: grid;
     place-items: center;
     text-align: center;
@@ -64,9 +138,183 @@ const { href, image, label, class: className } = Astro.props;
     background: var(--color-light-0);
     color: var(--color-dark-900);
   }
-
   .service-card__label :global(.heading) {
     font-size: min(1.5rem, 6.2cqi); /* "Websites & webshops" stays on one line */
+  }
+  .service-card__bolt {
+    display: none;
+  }
+  .service-card__pages {
+    position: absolute;
+    z-index: 1;
+    left: var(--bar-left);
+    right: var(--bar-right);
+    bottom: var(--bar-bottom);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+  .service-card__pages :global(.btn) {
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding-inline: var(--space-16);
+    font: var(--text-body);
+  }
+
+  /* Touch has no hover: the two buttons are always there, as on a computer once the label has opened. The title
+     stands above them in white on the photo, over a soft dark fade. Text and padding shrink along on a small phone: the arrow always fits. */
+  @media (hover: none), (pointer: coarse) {
+    .service-card--split {
+      --bar-right: var(--bar-left);
+      --bar-bottom: var(--bar-left);
+    }
+    .service-card--split::after {
+      content: '';
+      position: absolute;
+      inset: 40% 0 0;
+      background: linear-gradient(to top, rgb(20 2 24 / 0.85), rgb(20 2 24 / 0.6) 45%, rgb(20 2 24 / 0)); /* dark-900 */
+      pointer-events: none;
+    }
+    .service-card--split .service-card__label {
+      bottom: calc(var(--bar-bottom) + 2.75rem + var(--space-12)); /* above the buttons */
+    }
+    .service-card--split .service-card__half {
+      padding: 0;
+      background: none;
+      color: var(--color-light-0);
+    }
+    .service-card--split .service-card__half + .service-card__half {
+      display: none;
+    }
+    .service-card--split .service-card__label :global(.heading) {
+      font-size: min(2.25rem, 7.2cqi); /* "Websites & webshops" stays on one line */
+    }
+    .service-card__pages :global(.btn) {
+      min-height: 2.75rem;
+      padding-inline: clamp(0.625rem, 4cqi, 1rem);
+      gap: var(--space-4);
+      font-size: clamp(0.8125rem, 4.4cqi, 1rem);
+    }
+    .service-card__pages :global(.icon) {
+      flex-shrink: 0;
+      width: clamp(0.75rem, 4.4cqi, 1.125rem);
+      height: auto;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* shortcut: Figma shows both cards at 60% opacity (likely the idle state); full opacity on hover is inferred.
+       Touch has no hover to light them up, so they stay at full strength there. */
+    .service-card {
+      opacity: 0.6;
+    }
+    .service-card:is(:hover, :has(:focus-visible)) {
+      opacity: 1;
+    }
+
+    .service-card--split .service-card__half {
+      /* Closed: the first half is the whole bar and the second is empty, so no seam shows. The cut is there only while it is open. */
+      clip-path: polygon(0 0, 100% 0, 100% 60%, 100% 42%, 100% 100%, 0 100%);
+      transition:
+        translate var(--duration-l) var(--ease-out),
+        clip-path 0s var(--duration-l);
+    }
+    .service-card--split .service-card__half + .service-card__half {
+      clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 42%, 100% 60%);
+    }
+    .service-card__pages {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-s) var(--ease-out) var(--duration-s); /* gone once the bar has closed over them */
+    }
+
+    /* Keyboard: no waiting, the buttons are the next stop */
+    .service-card:has(:focus-visible) {
+      --strike-delay: 0s;
+    }
+    /* The strike comes first, then the bar breaks open */
+    .service-card--split:is(:hover, :has(:focus-visible)) .service-card__half {
+      clip-path: polygon(0 0, var(--x1) 0, var(--x2) var(--y2), var(--x3) var(--y3), var(--x4) 100%, 0 100%);
+      translate: -60% 0;
+      transition:
+        translate var(--duration-xl) var(--ease-osmo) var(--open-delay),
+        clip-path 0s var(--open-delay);
+    }
+    .service-card--split:is(:hover, :has(:focus-visible)) .service-card__half + .service-card__half {
+      clip-path: polygon(var(--x1) 0, 100% 0, 100% 100%, var(--x4) 100%, var(--x3) var(--y3), var(--x2) var(--y2));
+      translate: 60% 0;
+    }
+    .service-card:is(:hover, :has(:focus-visible)) .service-card__pages {
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        opacity 0s var(--open-delay),
+        pointer-events 0s calc(var(--open-delay) + 0.3s) allow-discrete; /* clickable once the halves have cleared them; until then a click opens the service */
+    }
+
+    /* Narrow cards (small laptop): no room for the arrow beside "Socials beheer" */
+    @container (max-width: 22.5rem) {
+      .service-card__pages :global(.btn) {
+        justify-content: center;
+        padding-inline: var(--space-4);
+      }
+      .service-card__pages :global(.icon) {
+        display: none;
+      }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .service-card__bolt {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: calc(100% - var(--bar-bottom) - 3.5rem);
+      color: var(--color-accent);
+      filter: drop-shadow(0 0 10px var(--color-accent));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .service-card:is(:hover, :has(:focus-visible)) .service-card__bolt {
+      animation: service-card-strike 0.55s linear var(--strike-delay);
+    }
+    .service-card--split:is(:hover, :has(:focus-visible)) > :global(img) {
+      animation: service-card-flash 0.55s ease-out var(--strike-delay);
+    }
+  }
+  @keyframes service-card-strike {
+    0% {
+      opacity: 1;
+      clip-path: inset(0 -50% 100%);
+    }
+    22% {
+      opacity: 1;
+      clip-path: inset(0 -50% 0);
+    }
+    45% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      clip-path: inset(0 -50% 0);
+    }
+  }
+  @keyframes service-card-flash {
+    22% {
+      filter: brightness(1.18);
+    }
+  }
+  /* Reduced motion: no lightning and nothing slides, the label just gives way to the buttons */
+  @media (prefers-reduced-motion: reduce) {
+    .service-card {
+      --strike-delay: 0s;
+    }
+    .service-card--split .service-card__half {
+      transition: none !important;
+    }
   }
 
   @media (max-width: 991px) {
@@ -78,7 +326,7 @@ const { href, image, label, class: className } = Astro.props;
     .service-card {
       aspect-ratio: 600 / 531;
     }
-    .service-card__label {
+    .service-card__half {
       padding-block: var(--space-16);
     }
   }

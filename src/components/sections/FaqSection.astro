@@ -77,6 +77,9 @@ const { title, lead, faqs } = Astro.props;
   }
   /* Phone: header above the questions */
   @media (max-width: 767px) {
+    .faq-section {
+      margin-bottom: var(--space-16);
+    }
     .faq {
       grid-template-columns: minmax(0, 1fr);
     }

@@ -29,6 +29,23 @@ export const getTeaserServices = async () =>
     .sort((a, b) => a.data.teaserOrder! - b.data.teaserOrder!);
 
 export const serviceHref = (id: string) => `/diensten/${id}`;
+
+/** The two buttons of each main service (home and /diensten): a page, or its own part of one. */
+export const servicePages: Record<string, { label: string; href: string }[]> = {
+  'foto-en-video': [
+    { label: 'Foto', href: `${serviceHref('foto-en-video')}#foto` },
+    { label: 'Video', href: `${serviceHref('foto-en-video')}#video` },
+  ],
+  'social-media': [
+    { label: 'Socials beheer', href: serviceHref('social-media') },
+    { label: 'Advertenties', href: `${serviceHref('social-media')}#advertenties` },
+  ],
+  'website-laten-maken': [
+    { label: 'Websites', href: serviceHref('website-laten-maken') },
+    { label: 'Webshops', href: '/webshop-laten-maken' },
+  ],
+};
+
 export const projectHref = (id: string) => `/projecten/${id}`;
 
 /** The founders, in the order the design shows them together (team.json `order`). */

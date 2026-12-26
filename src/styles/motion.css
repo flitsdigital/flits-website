@@ -130,7 +130,7 @@ html[data-landing] .bg-shapes__right {
   animation: flits-bolt-right 1.19s var(--ease-osmo) 0.31s both;
 }
 html[data-landing] .nav__bar {
-  animation: flits-fade 0.8s var(--ease-osmo) 0.7s both;
+  animation: flits-fade 0.4s var(--ease-out) 0.2s both; /* the menu is there almost at once */
 }
 html[data-landing] .hero + .hero-media,
 html[data-landing] .intro {
