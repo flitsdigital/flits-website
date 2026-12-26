@@ -45,6 +45,18 @@ const { label, value, note } = Astro.props;
     font: var(--text-body-m-medium);
     color: var(--color-dark-800);
   }
+  @media (max-width: 767px) {
+    dt {
+      font: var(--text-body); /* one line, so the numbers sit at the same height */
+    }
+    .stat-card > dd:not(.stat-card__note) {
+      margin-top: var(--space-28);
+    }
+    .stat-card__note {
+      margin-top: var(--space-12);
+      font: var(--text-body);
+    }
+  }
   /* Side by side: label, number and note share their rows with the neighbours, so the numbers line up however the text wraps */
   @media (min-width: 768px) {
     .stat-card {

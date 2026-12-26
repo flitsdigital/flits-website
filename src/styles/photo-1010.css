@@ -1,0 +1,1300 @@
+/* Easter egg at photo 1010 (scripts/photo-1010.ts). Imported there as text, so it is in no page's CSS. */
+.storm {
+  --zeus: 114svh; /* his height; the clouds and the number follow it */
+  --gold-side: 0 0.025em #b59200, 0 0.05em #b59200, 0 0.075em #7d6000; /* thick letters */
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-cursor) + 1); /* over everything, the menu bar too */
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none; /* the page underneath keeps working */
+}
+.storm__dark,
+.storm__photo,
+.storm__scene,
+.storm__camera,
+.storm__sky,
+.storm__glow,
+.storm__bolts,
+.storm__white {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.storm__dark {
+  background: var(--color-dark-900);
+  opacity: 0;
+}
+.storm__white {
+  background: #f0e4ff; /* light of this sky: pure white turns grey as it fades */
+  opacity: 0;
+}
+.storm__scene {
+  overflow: hidden;
+}
+.storm__camera {
+  transform-origin: 50% 42%;
+}
+/* Painted once at the start, so nothing has to be drawn again halfway */
+.storm :is(.storm__camera, .storm__zeus, .storm__cloud, .storm__number, .storm__rays) {
+  will-change: transform;
+}
+.storm :is(.storm__glow, .storm__sky, .storm__dark, .storm__white) {
+  will-change: opacity;
+}
+/* What comes later, once, too faint to see: then the graphics card is ready for it (WARM in the script) */
+.storm .is-warming {
+  opacity: 0.002 !important;
+}
+.storm :is(.storm__cloud, .storm__zeus).is-warming {
+  translate: 0 0 !important;
+}
+.storm .storm__book.is-warming {
+  transform: none !important;
+}
+.storm .storm__boss.is-warming {
+  --life: 1 !important;
+}
+.storm .storm__bubble.is-warming {
+  scale: 1 !important;
+}
+.storm .storm__zeus.is-warming :is(.z-eyes, .z-pupils, .z-bolt) {
+  opacity: 1 !important;
+}
+/* Lightning far away: only the light */
+.storm__glow {
+  background: radial-gradient(ellipse 60% 55% at var(--x) 0%, rgb(214 190 235 / 0.9), transparent);
+  opacity: 0;
+}
+.storm__sky {
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #6b3a8c, #2d1140 45%, var(--color-dark-900) 80%);
+}
+/* Rays behind him, slowly turning */
+.storm__rays {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax;
+  background: repeating-conic-gradient(rgb(255 243 1 / 0.16) 0 6deg, transparent 6deg 15deg);
+  opacity: 0;
+  animation: storm-turn 40s linear infinite;
+}
+
+/* Sheep, drawn to the same measure as Zeus: 1 unit is a thousandth of his height */
+.storm__sheep {
+  position: absolute;
+  bottom: calc(var(--zeus) * -0.14);
+  left: 50%;
+  width: calc(var(--zeus) * 1.2);
+  height: var(--zeus);
+  margin-left: calc(var(--zeus) * -0.6);
+  translate: 0 150vh;
+  will-change: transform;
+}
+.storm__sheep svg {
+  position: absolute;
+  top: 12%;
+  left: 28.333%;
+  width: 43.333%;
+  height: 54%;
+  overflow: visible;
+}
+/* A sheep dressed up as Zeus: it does not sit quite straight */
+.storm__sheep .fake {
+  opacity: 0;
+  rotate: 5deg;
+  translate: 0 -14px;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.storm__sheep.is-disguised .fake {
+  opacity: 1;
+}
+/* Struck: nothing but light, with black eyes. Only for the picture that .storm__lit draws */
+.storm__zeus.is-shocked :is(path, circle, ellipse) {
+  fill: var(--color-brand-500);
+  stroke: none;
+}
+.storm__zeus.is-shocked :is(.lh, .lj, .li, .ld, .lm, .lb) {
+  fill: none;
+}
+.storm__zeus.is-shocked :is(.h, .i) {
+  fill: #fffbb8;
+}
+.storm__zeus.is-shocked .j {
+  fill: #ffe600;
+}
+.storm__zeus.is-shocked .z-eyes {
+  opacity: 1;
+}
+.storm__zeus.is-shocked .z-eyes :is(.y, circle) {
+  fill: var(--color-dark-900);
+}
+.storm__zeus.is-shocked :is(g, path) {
+  animation: none;
+}
+.storm__lit {
+  position: absolute;
+  top: -15%;
+  left: -8.333%;
+  width: 116.667%;
+  height: 125%;
+}
+
+/* While the bolt is in the air, the light goes out around it */
+.storm__dim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgb(12 1 17 / 0.35) 15%, rgb(12 1 17 / 0.88) 75%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Behind the broken screen, for a moment: yellow */
+.storm__pop {
+  position: absolute;
+  inset: -30%;
+  background: var(--color-brand-500);
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* 10 [Zeus] 10 */
+.storm__number {
+  position: absolute;
+  top: 8svh;
+  left: 50%;
+  display: flex;
+  gap: calc(var(--zeus) * 0.27);
+  translate: -50% 0;
+  color: var(--color-brand-500);
+  font: 900 min(33vw, 78svh) / 0.8 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.storm__number span {
+  display: flex;
+}
+.storm__number i {
+  position: relative;
+  font-style: normal;
+  opacity: 0;
+  /* Thick, like the letters on the book: the side is the same colour in the shade */
+  --side: color-mix(in srgb, currentColor 64%, #3a1a00);
+  text-shadow: 0 0.006em var(--side), 0 0.012em var(--side), 0 0.018em var(--side), 0 0.024em var(--side);
+}
+/* The gold on the front, with a light that can run over it */
+.storm__number u {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.95) 50%, transparent 60%) 140% 0 / 300% 100% no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 55%, #fff), currentColor 42%, color-mix(in srgb, currentColor 82%, #c07a00));
+  background-clip: text;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  text-shadow: none;
+}
+/* Two copies that jump sideways in strips: the number crackles without the whole screen flashing */
+.storm__number i::before,
+.storm__number i::after {
+  content: attr(data-n);
+  position: absolute;
+  z-index: 1;
+  text-shadow: none;
+  inset: 0;
+  opacity: 0;
+}
+/* Only for a moment, when something strikes */
+.storm__number.is-struck i::before,
+.storm__number.is-struck i::after {
+  opacity: 1;
+  animation: storm-glitch 0.42s steps(1) infinite;
+}
+.storm__number i::before {
+  color: var(--color-light-0);
+}
+.storm__number.is-struck i::after {
+  animation-duration: 0.31s;
+  animation-direction: reverse;
+}
+
+.storm__zeus {
+  position: absolute;
+  bottom: calc(var(--zeus) * -0.14);
+  left: 50%;
+  width: calc(var(--zeus) * 1.2);
+  height: var(--zeus);
+  margin-left: calc(var(--zeus) * -0.6);
+  translate: 0 110%;
+}
+.storm__zeus svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Marble, hair, gold: each in light and shade; the l's are lines */
+.storm .s { fill: #cdb6da; }
+.storm .m { fill: #a88cbd; }
+.storm .d { fill: #6d4c86; }
+.storm .h { fill: #fff; }
+.storm .i { fill: #dccde7; }
+.storm .j { fill: #b39cc4; }
+.storm .g,
+.storm .y { fill: var(--color-brand-500); }
+.storm .a { fill: #d8b400; }
+.storm .b { fill: #8f7200; }
+.storm .k { fill: #1d0626; }
+.storm :is(.lh, .lj, .li, .ld, .lm, .lb) {
+  fill: none;
+  stroke: #dccde7;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.storm .lh { stroke: #9c83b0; }
+.storm .lj { stroke: #bfa9cf; }
+/* Around the hand beside his face, or it is lost in his hair */
+.storm .o { fill: none; stroke: #6d4c86; stroke-width: 13; stroke-linejoin: round; }
+.storm .ld { stroke: #7d5b96; }
+.storm .lm { stroke: #a88cbd; }
+.storm .lb { stroke: #b89a00; }
+/* Before the lightning he is as dark as the night, with glowing eyes */
+.storm__zeus.is-dark :is(path, circle, ellipse):not(.y) {
+  fill: var(--color-dark-900);
+  stroke: none;
+}
+.storm__zeus.is-dark :is(.lh, .lj, .li, .ld, .lm, .lb) {
+  fill: none;
+}
+
+/* In the silence only his eyes: no outline of him against the last light */
+.storm__zeus.is-hidden :is(path, circle, ellipse):not(.y) {
+  visibility: hidden;
+}
+.storm__zeus.is-hidden :is(.zl, .zr, .z-top, .z-b0, .z-b1, .z-b2, .z-tl, .z-tr, .z-toga) {
+  animation: none;
+}
+
+.storm__zeus :where(g[class]) {
+  transform-box: view-box;
+  transform-origin: 600px 560px;
+}
+.storm .z-arm {
+  transform-origin: 826px 624px;
+  transform: rotate(92deg);
+}
+.storm .z-fore {
+  transform-origin: 986px 572px;
+  transform: rotate(70deg);
+}
+.storm .z-bolt {
+  transform-origin: 957px 320px;
+}
+.storm .fin {
+  transform-origin: 0 20px;
+  transform: scaleY(0);
+}
+.storm .z-reach {
+  transform-origin: 376px 634px;
+}
+.storm :is(.z-bolt, .z-peace, .z-reach, .z-grin, .z-pupils, .z-eyes) {
+  opacity: 0;
+}
+.storm .z-mouth {
+  transform-origin: 600px 440px;
+  transform: scale(0.8, 0.2); /* shut */
+}
+.storm .bl {
+  transform-origin: 540px 310px;
+}
+.storm .br {
+  transform-origin: 660px 310px;
+}
+/* His eyelids come down from under his brows */
+.storm .z-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  stroke: #cdb6da; /* a little wider than the eye, or a dark line shows round it */
+  stroke-width: 5;
+}
+.storm .l1 {
+  stroke: #a88cbd;
+}
+.storm .z-wink {
+  fill: none !important;
+  stroke: #1d0626;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.storm .y {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* He breathes, and the wind plays with everything that hangs loose, each part a little later than the last */
+.storm .z-body {
+  transform-origin: 600px 1000px;
+  animation: storm-breathe 2.4s ease-in-out infinite alternate;
+}
+.storm :is(.z-back, .z-top, .z-b0, .z-b1, .z-b2, .z-tl, .z-tr, .z-toga) {
+  --sway: 1.6deg;
+  animation: storm-sway 1.3s ease-in-out infinite alternate;
+}
+.storm .z-back { transform-origin: 600px 260px; }
+.storm .zl { --sway: 2.4deg; }
+.storm .zr { --sway: 2.4deg; animation-delay: -0.35s; }
+.storm .z-top { --sway: 0.8deg; transform-origin: 600px 240px; }
+.storm :is(.z-b0, .z-b1, .z-b2) { transform-origin: 600px 420px; }
+.storm .z-b0 { --sway: 2.6deg; animation-delay: -0.6s; }
+.storm .z-b1 { --sway: 1.9deg; animation-delay: -0.4s; }
+.storm .z-b2 { --sway: 1.3deg; animation-delay: -0.2s; }
+.storm :is(.z-tl, .z-tr) { transform-origin: 600px 414px; }
+.storm .z-tr { animation-delay: -0.7s; }
+.storm .z-toga { --sway: 0.5deg; transform-origin: 424px 560px; }
+
+.storm__cloud {
+  position: absolute;
+  left: 50%;
+  width: max(125vw, calc(var(--zeus) * 1.7));
+  margin-left: calc(max(125vw, var(--zeus) * 1.7) / -2);
+  translate: var(--from) 0;
+}
+.storm__cloud svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: storm-drift 3s ease-in-out infinite alternate;
+}
+.storm__lights {
+  position: absolute;
+}
+.storm__cloud .top { fill: #a07abb; }
+.storm__cloud .mid { fill: url(#storm-mid); }
+.storm__cloud .low { fill: url(#storm-low); }
+.storm__cloud--back {
+  --from: -115%;
+  bottom: calc(var(--zeus) * 0.1);
+  scale: -1 1;
+}
+.storm__cloud--back .top { fill: #5f3a79; }
+.storm__cloud--back .mid { fill: url(#storm-far-mid); }
+.storm__cloud--back .low { fill: url(#storm-far-low); }
+.storm__cloud--left {
+  --from: -115%;
+  bottom: calc(var(--zeus) * -0.13);
+}
+.storm__cloud--right {
+  --from: 115%;
+  bottom: calc(var(--zeus) * -0.27);
+}
+.storm__cloud--right svg {
+  animation-direction: alternate-reverse;
+}
+
+/* The bolt on its way to your screen */
+.storm__thrown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--zeus) * 0.68); /* as big as in his hand */
+  height: calc(var(--zeus) * 0.13);
+  margin: calc(var(--zeus) * -0.06) calc(var(--zeus) * -0.34);
+  overflow: visible;
+  opacity: 0;
+  will-change: transform;
+}
+
+/* The camera finds his face */
+.storm__focus {
+  position: absolute; /* top and left come from the script */
+  width: min(44svh, 62vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgb(20 2 24 / 0.7));
+  --c: var(--color-light-0);
+  --l: 18%;
+  --t: 4px;
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+.storm__focus.is-sharp {
+  --c: var(--color-brand-500);
+}
+
+/* The polaroid it all turns into, a button; place and size come from the script */
+.storm__card {
+  position: absolute;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  border: 0;
+  background: var(--color-light-0);
+  box-shadow: 0 2rem 6rem rgb(20 2 24 / 0.45);
+  color: var(--color-dark-900);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  visibility: hidden;
+}
+.storm.is-waiting {
+  z-index: calc(var(--z-blur) + 1); /* part of the page again: it scrolls along, under the menu bar but clear of the blur at the bottom */
+}
+.storm.is-waiting .storm__card {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.storm.is-waiting .storm__photo {
+  transition: scale var(--duration-m) var(--ease-out);
+}
+.storm.is-waiting .storm__photo:has(.storm__card:hover) {
+  scale: 1.04;
+}
+/* Your time under the photo, on two lines */
+.storm__card.has-time {
+  grid-auto-rows: max-content;
+  align-content: end;
+  row-gap: 0.12em;
+}
+/* What a sheep or Zeus has to say */
+.storm__bubble {
+  position: absolute;
+  padding: 0.6em 0.9em 0.55em;
+  border-radius: var(--radius-sm);
+  background: var(--color-light-0);
+  color: var(--color-dark-900);
+  font: var(--text-display-24);
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 1.5rem));
+  line-height: 1;
+  pointer-events: none;
+  translate: -50% calc(-100% - 0.7rem);
+  transform-origin: calc(50% + var(--point, 0px)) 120%;
+  scale: 0;
+}
+.storm__bubble::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% + var(--point, 0px) - 0.6rem);
+  width: 1.2rem;
+  height: 0.8rem;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 30% 100%);
+}
+.storm__label {
+  position: absolute;
+  padding: 0.7em 1em 0.65em;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: var(--text-display-16);
+  text-transform: uppercase;
+  white-space: nowrap;
+  scale: 0;
+}
+.storm__tip {
+  translate: -50% -100%;
+  transform-origin: 50% 130%;
+}
+/* The light round the bolt while he loads it */
+.storm__halo {
+  --size: calc(var(--zeus) * 1.1);
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(closest-side, #fffbd0, var(--color-brand-500) 30%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+/* The dark that runs out of the last picture in the book */
+.storm__spill {
+  position: absolute;
+  inset: 0;
+  background: #0c0111;
+  opacity: 0;
+}
+
+/* The story book (photo-1010-book.ts), a real one in 3D: wide it lies open, on a phone you see one page of it */
+.storm__book {
+  --page: min(80vw, 43svh);
+  --h: calc(var(--page) * 1.5);
+  --w: var(--page);
+  --thick: calc(var(--page) * 0.085);
+  --rim: calc(var(--page) * 0.022); /* the boards stick out around the pages */
+  --paper: #fdf6e6;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .08 0 0 0 0 .25 0 0 0 .35 -.08'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  color: #2d1140;
+  font: 900 calc(var(--page) * 0.1) / 1.1 var(--font-display);
+  perspective: calc(var(--page) * 5);
+  opacity: 0;
+}
+.storm__book.is-wide {
+  --h: min(max(70svh, min(82svh, 20rem)), 50vw);
+  --page: calc(var(--h) * 0.78);
+  --w: calc(var(--page) * 2);
+}
+.book__light {
+  position: absolute;
+  inset: -35% -25%;
+  background: radial-gradient(closest-side, rgb(255 243 1 / 0.2), rgb(205 140 255 / 0.2) 45%, transparent);
+  opacity: 0;
+}
+.book__tilt,
+.book__body,
+.book__leaf,
+.book__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.book__tilt {
+  transition: transform 0.5s var(--ease-out);
+  animation: book-float 3.4s ease-in-out infinite alternate;
+}
+.book__leaf {
+  left: auto;
+  width: var(--page);
+  transform-origin: 0 50%;
+}
+
+/* The outside: two boards with a block of pages in between */
+.book__board,
+.book__cover {
+  position: absolute;
+  inset: calc(var(--rim) * -1) calc(var(--rim) * -1) calc(var(--rim) * -1) auto;
+  width: calc(var(--page) + var(--rim));
+  border-radius: 0 0.22em 0.22em 0;
+  background: var(--grain), radial-gradient(circle at 55% 45%, #6f3f92, #4a2560 70%, #3a1a4d);
+}
+.book__board {
+  box-shadow: 0 1em 2.6em 0.5em rgb(12 1 17 / 0.65);
+}
+.book__cover {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0.035em rgb(205 160 230 / 0.35);
+  backface-visibility: hidden;
+}
+/* The hinge */
+.book__cover::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(90deg, rgb(12 1 17 / 0.45), rgb(205 160 230 / 0.22) 45%, rgb(12 1 17 / 0.5) 82%, transparent);
+}
+.book__cover > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.book__gleam {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: book-gleam 4.200s ease-in-out 1.800s infinite;
+}
+.book__inside {
+  border-radius: 0.22em 0 0 0.22em;
+  transform: rotateY(180deg);
+}
+.book__inside::before {
+  content: none;
+}
+.book__spine {
+  position: absolute;
+  inset: calc(var(--rim) * -1) var(--page) calc(var(--rim) * -1) auto;
+  width: var(--thick);
+  background: repeating-linear-gradient(transparent 0 17%, #d8b400 17% 17.600%, #3a1a4d 17.600% 19%, #d8b400 19% 19.600%), #4a2560;
+  transform: translateX(100%) rotateY(-90deg);
+  transform-origin: 0 50%;
+}
+/* The gilt edge */
+.book__edge {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--thick);
+  background: repeating-linear-gradient(90deg, #fff7c0 0 1px, #d8b400 1px 2px, #fff301 2px 3px, #b59200 3px 4px);
+  transform: rotateY(90deg);
+  transform-origin: 100% 50%;
+}
+.book__ribbon {
+  position: absolute;
+  top: 60%;
+  right: calc(var(--page) * 0.78);
+  width: 0.42em;
+  height: calc(40% + 1.500em);
+  background: linear-gradient(90deg, #d8b400, #fff301 40%, #d8b400);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.3em), 0 100%);
+  transform: translateZ(calc(var(--thick) * 0.5));
+}
+
+/* The paper */
+.book__face {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: var(--page);
+  border-radius: 0 0.1em 0.1em 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgb(61 29 81 / 0.42), rgb(61 29 81 / 0.14) 4%, rgb(255 255 255 / 0.7) 13%, transparent 30%, transparent 88%, rgb(61 29 81 / 0.1)), var(--grain), var(--paper);
+  backface-visibility: hidden;
+}
+/* The sheets under it, at the outer edge */
+.book__face::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 0.13em;
+  background: repeating-linear-gradient(90deg, rgb(61 29 81 / 0.28) 0 1px, transparent 1px 3px);
+}
+.book__back,
+.book__left {
+  border-radius: 0.1em 0 0 0.1em;
+  background: linear-gradient(270deg, rgb(61 29 81 / 0.42), rgb(61 29 81 / 0.14) 4%, rgb(255 255 255 / 0.7) 13%, transparent 30%, transparent 88%, rgb(61 29 81 / 0.1)), var(--grain), var(--paper);
+}
+.book__back::after,
+.book__left::after {
+  inset: 0 auto 0 0;
+}
+.book__back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.book__left {
+  inset: 0 auto 0 0;
+}
+.book__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(29 6 38 / 0.75), rgb(29 6 38 / 0.25));
+  opacity: 0;
+  pointer-events: none;
+}
+.book__print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.book__plate {
+  position: relative;
+  flex: 0 0 55%;
+}
+/* The fold runs over the picture too */
+.book__plate::after,
+.book__back .book__print ~ .book__shade::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(12 1 17 / 0.5), transparent 10%);
+}
+.book__text {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0 1.150em 0 1.300em;
+}
+.book__text p {
+  margin: 0;
+  text-wrap: balance;
+}
+/* More to read here, and room for the stamp */
+.has-stamp p {
+  font-size: 0.9em;
+}
+.storm__book:not(.is-wide) .has-stamp {
+  gap: 0.35em;
+}
+.storm__book:not(.is-wide) .has-stamp p {
+  font-size: 0.74em;
+}
+.storm__book:not(.is-wide) .book__stamp {
+  font-size: 0.95em;
+}
+.book__text p span {
+  display: inline-block;
+  opacity: 0; /* not read yet */
+}
+/* A big first letter, as in an old book */
+.book__first b {
+  display: inline-block;
+  margin-right: 0.02em;
+  padding: 0.16em 0.16em 0.06em;
+  border-radius: 0.06em;
+  background: #5b3475;
+  box-shadow: inset 0 0 0 0.03em #5b3475, inset 0 0 0 0.055em var(--color-brand-500);
+  color: var(--color-brand-500);
+  font-size: 2.050em;
+  line-height: 0.85;
+}
+.book__mark {
+  width: 5.2em;
+  fill: #8a63a6;
+}
+.book__stamp {
+  align-self: center;
+  padding: 0.34em 0.5em 0.26em;
+  border-radius: 0.14em;
+  background: var(--color-brand-500);
+  box-shadow: inset 0 0 0 0.05em var(--color-brand-500), inset 0 0 0 0.11em #2d1140;
+  font-size: 1.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0;
+}
+.book__text small {
+  position: absolute;
+  right: 0;
+  bottom: 2.600em;
+  left: 0;
+  font: 900 0.34em/1 var(--font-display);
+  text-align: center;
+  opacity: 0.6;
+}
+/* A phone has the picture above the text, so less room */
+.storm__book:not(.is-wide, .storm__last) :is(.book__mark, small) {
+  display: none;
+}
+.storm__book:not(.is-wide) .book__first b {
+  font-size: 1.700em;
+}
+/* When it has been read the corner curls up: turn me */
+.book__corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.700em;
+  height: 1.700em;
+  background: linear-gradient(315deg, #e9dcc3 49%, rgb(61 29 81 / 0.55) 50%, #fffdf6 54%, #e6d9ee 78%, #c9b3d6);
+  box-shadow: -0.1em -0.1em 0.3em rgb(61 29 81 / 0.3);
+  transform: scale(0);
+  transform-origin: 100% 100%;
+  transition: transform 0.35s var(--ease-out);
+}
+.is-read .book__corner {
+  transform: scale(0.8);
+  animation: book-corner 1.200s ease-in-out 0.35s infinite alternate;
+}
+
+/* The pictures stand up out of the paper, one layer before the other */
+.book__stage {
+  inset: 0 auto 0 0;
+  width: var(--page);
+  pointer-events: none;
+}
+.storm__book:not(.is-wide) .book__stage {
+  height: 55%;
+}
+.book__pop {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  aspect-ratio: 1;
+  clip-path: inset(-60% 0 0 -20%);
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+.storm__book:not(.is-wide) .book__pop {
+  clip-path: inset(-60% 0 0 0);
+}
+.book__pop > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.04em 0.14em rgb(12 1 17 / 0.5));
+  font: 900 1em var(--font-display);
+}
+.book__zeus,
+.book__cloud {
+  overflow: visible;
+}
+/* He stands still on paper. Parts that move get a layer of their own, and that is drawn too coarse here */
+.storm .book__zeus * {
+  animation: none;
+  will-change: auto;
+}
+.storm .book__zeus :is(.z-arm, .z-fore) {
+  transform: none;
+}
+.storm .book__zeus :is(.z-eyes, .z-pupils, .z-grin, .z-bolt) {
+  opacity: 1;
+}
+.storm .book__zeus .z-mouth {
+  opacity: 0;
+}
+.book__cloud .top { fill: #a983c0; }
+.book__cloud .mid { fill: #6d4c86; }
+.book__cloud .low { fill: #4a2560; }
+.book__cloud.is-far .top { fill: #6d4c86; }
+.book__cloud.is-far .mid { fill: #4a2560; }
+.book__cloud.is-far .low { fill: #3a1a4d; }
+.book__cloud.is-light path { fill: #fff; }
+.book__star { fill: #fff9a8; }
+.book__bolt { fill: var(--color-brand-500); opacity: 0; animation: book-bolt 3.2s linear infinite; }
+.book__comes { transform: translateX(-45%); }
+.is-up .book__comes { transform: none; transition: transform 1.1s var(--ease-out) 1.500s; }
+.book__letter { transform-box: fill-box; transform-origin: 50% 80%; rotate: var(--wave); animation: book-wave 0.7s ease-in-out infinite alternate; }
+.book__shot { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.book__lamp { fill: var(--color-brand-500); }
+
+/* Leafing is up to you */
+.book__go {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 1.750rem);
+  display: grid;
+  place-items: center;
+  width: 3.500rem;
+  height: 3.500rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-brand-500);
+  color: var(--color-dark-900);
+  cursor: pointer;
+  opacity: 0;
+  scale: 0.6;
+  pointer-events: none;
+  transition: opacity 0.25s, scale 0.35s var(--ease-out), translate 0.8s var(--ease-out);
+}
+.book__go svg {
+  width: 1.500rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.500;
+}
+.book__go.is-next { right: -5.250rem; }
+.book__go.is-back { left: -5.250rem; background: rgb(255 255 255 / 0.14); color: var(--color-light-0); }
+.book__go.is-back svg { rotate: 180deg; }
+.book__go.is-shown { opacity: 1; scale: 1; pointer-events: auto; }
+.book__go.is-shown:hover { scale: 1.1; }
+.is-closed.is-wide .book__go.is-next { translate: calc(var(--page) * -0.5) 0; }
+.is-read .book__go.is-next svg { animation: book-nudge 0.6s ease-in-out infinite alternate; }
+.storm__book:not(.is-wide) .book__go { top: calc(100% + 1.750rem); }
+.storm__book:not(.is-wide) .book__go.is-next { right: calc(50% - 4.250rem); }
+.storm__book:not(.is-wide) .book__go.is-back { left: calc(50% - 4.250rem); }
+/* On its own it sits in the middle */
+.storm__book:not(.is-wide) .book__go.is-back:not(.is-shown) + .is-next { translate: -2.500rem 0; }
+
+/* The last page, on the website */
+.storm__last {
+  z-index: 0;
+}
+.book__under {
+  position: absolute;
+  inset: calc(var(--rim) * -1.500);
+  border-radius: 0.22em;
+  background: var(--grain), #4a2560;
+  box-shadow: 0 0.6em 1.6em rgb(12 1 17 / 0.6);
+}
+.storm__last .book__text {
+  align-items: center;
+}
+.storm__last .book__text p {
+  font-size: 2em;
+  line-height: 1;
+}
+.storm__last:not(.is-wide) .book__face {
+  justify-content: flex-end;
+}
+.storm__last:not(.is-wide) .book__text {
+  flex: 0 0 calc(var(--page) * 0.36);
+  gap: 0.3em;
+}
+@media (hover: none) {
+  .book__tilt { animation: book-float 3.4s ease-in-out infinite alternate, book-sway 5s ease-in-out infinite alternate; }
+}
+@keyframes book-float {
+  from { translate: 0 0.12em; }
+  to { translate: 0 -0.12em; }
+}
+@keyframes book-sway {
+  from { transform: rotateX(-2deg) rotateY(-5deg); }
+  to { transform: rotateX(3deg) rotateY(6deg); }
+}
+@keyframes book-gleam {
+  45%, 100% { transform: translateX(380%) skewX(-18deg); }
+}
+@keyframes book-corner {
+  to { transform: scale(1.080); }
+}
+@keyframes book-nudge {
+  to { translate: 0.2rem 0; }
+}
+@keyframes book-bolt {
+  0%, 12%, 100% { opacity: 0; }
+  2%, 6% { opacity: 1; }
+}
+/* A property of its own keeps the letter sharp while it moves */
+@property --wave {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: -5deg;
+}
+@keyframes book-wave {
+  to { --wave: 6deg; }
+}
+
+/* The game: what to do, and how many times still */
+.storm__goal {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  color: var(--color-light-0);
+  font: var(--text-display-24);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgb(20 2 24 / 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 0;
+}
+@media (orientation: portrait) {
+  .storm__goal {
+    top: 52%; /* under the number: down there he hides */
+    bottom: auto;
+  }
+}
+.is-seeking .storm__goal {
+  opacity: 1;
+  transition: opacity var(--duration-l) var(--ease-out);
+}
+/* The story: one line at a quiet moment */
+.storm__story {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  gap: 0.12em;
+  color: var(--color-light-0);
+  font: var(--text-display-76);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 18px rgb(20 2 24 / 0.8);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+}
+.storm__story span {
+  opacity: 0;
+}
+/* His own words */
+.storm__story.is-his {
+  bottom: 9svh;
+  color: var(--color-brand-500);
+  font: var(--text-display-48);
+  text-shadow: var(--gold-side), 0 0.12em 0.5em rgb(20 2 24 / 0.8);
+}
+@media (orientation: portrait) {
+  .storm__story.is-his {
+    top: 48%;
+    bottom: auto;
+  }
+  .storm__story.is-high {
+    top: 14svh;
+  }
+}
+/* What he has left: the yellow goes at once, the white follows */
+.storm__boss {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(34rem, 100% - 3rem);
+  height: 1.625rem;
+  margin-left: max(-17rem, -50% + 1.5rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-m) var(--ease-out);
+}
+/* Framed in gold, like the book */
+.storm__life {
+  --edge: 6px;
+  position: absolute;
+  inset: 0 0.25rem;
+  transform: skewX(-18deg);
+  border-radius: 4px;
+  background: linear-gradient(#fff9a8, var(--color-brand-500) 22%, #b59200 62%, #f3d800);
+  box-shadow: 0 3px 0 #6b5200, 0 0.75rem 2rem rgb(12 1 17 / 0.7);
+}
+.storm__life::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: linear-gradient(#0c0111, #2d1140);
+}
+.storm__boss :is(i, b) {
+  position: absolute;
+  inset: var(--edge);
+  border-radius: 1px;
+  background: linear-gradient(#fffbc4, var(--color-brand-500) 38%, #dcb400);
+  transform: scaleX(var(--life, 0));
+  transform-origin: 0 50%;
+  transition: transform 90ms linear;
+}
+.storm__boss i {
+  background: var(--color-light-0);
+  transition: transform 500ms var(--ease-out) 260ms;
+}
+.storm__boss.is-on {
+  opacity: 1;
+}
+/* Where one part of the fight ends and the next begins (LEFT in the script) */
+.storm__life::after {
+  content: '';
+  position: absolute;
+  inset: 3px var(--edge);
+  --m: rgb(12 1 17);
+  background: linear-gradient(90deg, transparent 0 calc(27.5% - 2px), var(--m) 0 calc(27.5% + 2px), transparent 0 calc(50% - 2px), var(--m) 0 calc(50% + 2px), transparent 0);
+}
+/* Hits in a row, at the end of the bar */
+.storm__combo {
+  position: absolute;
+  bottom: calc(max(2rem, env(safe-area-inset-bottom)) + 2.1rem);
+  left: calc(50% + min(17rem, 50% - 1.5rem));
+  color: var(--color-brand-500);
+  font: var(--text-display-24);
+  text-transform: uppercase;
+  text-shadow: var(--gold-side), 0 2px 12px rgb(20 2 24 / 0.9);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -100% 0;
+  transform-origin: 100% 100%;
+  opacity: 0;
+}
+/* On a wide screen the text goes above it */
+@media (orientation: landscape) {
+  .storm__goal {
+    bottom: calc(max(2rem, env(safe-area-inset-bottom)) + 2.25rem);
+  }
+}
+/* All clicks beside a button end up here, behind everything. On .storm itself every part of it would inherit this, and be worked out again */
+.storm__catch {
+  position: absolute;
+  inset: 0;
+}
+.is-covering .storm__catch {
+  cursor: pointer; /* a click turns the page of the book */
+  pointer-events: auto;
+  touch-action: none;
+}
+.is-seeking .storm__catch {
+  cursor: none; /* the ball of lightning is the pointer */
+}
+.storm__bar {
+  position: absolute;
+  z-index: 1; /* above the layer for the flashes, or it cannot be clicked */
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+}
+.storm__sound svg {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: -0.125rem 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.storm__sound .on {
+  fill: currentColor;
+}
+.storm__sound:not(.is-off) .none,
+.storm__sound.is-off .wave {
+  display: none;
+}
+:is(.storm__stop, .storm__sound) {
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--color-light-0);
+  font: var(--text-body-s);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+.is-covering :is(.storm__stop, .storm__sound) {
+  pointer-events: auto;
+  opacity: 0.7;
+  visibility: visible;
+  transition: opacity var(--duration-l) var(--ease-out);
+}
+.is-covering :is(.storm__stop, .storm__sound):hover {
+  opacity: 1;
+}
+.storm__tip::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: 1rem;
+  height: 0.6rem;
+  translate: -50% 0;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.is-waiting .storm__tip {
+  scale: 1;
+  transition: scale var(--duration-l) cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: storm-bob 0.9s ease-in-out 0.5s infinite alternate;
+}
+
+/* The photos the storm took, on their way out again */
+.storm__flying {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(8rem, 11vw, 14rem);
+  margin: -6rem clamp(-7rem, -5.5vw, -4rem);
+  padding: 0.5rem 0.5rem 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-light-0);
+  opacity: 0;
+}
+.storm__flying img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+/* Afterwards, under the title of the section: goes away by itself */
+.storm-invite {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  translate: -50% 0;
+  color: var(--color-light-0);
+  font: var(--text-display-24);
+  text-transform: uppercase;
+  text-shadow: 0 0 1rem rgb(20 2 24 / 0.8);
+  white-space: nowrap;
+  animation: storm-invite var(--duration-l) var(--ease-out) backwards;
+}
+.storm-invite .btn {
+  text-shadow: none;
+  text-transform: none;
+}
+.storm-invite.is-leaving {
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+@media (max-height: 499px) {
+  .storm-invite {
+    left: 84%; /* beside the title */
+    translate: -50% -50%;
+    font: var(--text-display-16);
+  }
+}
+@keyframes storm-invite {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+/* Meanwhile in the viewfinder: the clock stands still, the REC light is out, the counter falters */
+.is-1010 .showreel__rec,
+.is-1010 .showreel__rec::before {
+  animation-play-state: paused;
+}
+.is-1010 .showreel__rec::before {
+  opacity: 0.15 !important;
+}
+.is-1010 .showreel__count {
+  animation: storm-falter 1.1s steps(1) infinite;
+}
+
+@keyframes storm-falter {
+  0% { translate: 0; opacity: 1; }
+  18% { translate: 3px 0; opacity: 0.4; }
+  24% { translate: -4px 1px; opacity: 1; }
+  30% { translate: 0; }
+  62% { translate: -2px 0; opacity: 0.2; }
+  68% { translate: 2px -1px; opacity: 1; }
+  74% { translate: 0; }
+}
+@keyframes storm-bob {
+  to { transform: translateY(-0.4rem); }
+}
+@keyframes storm-glitch {
+  0% { clip-path: inset(12% -10% 74%); translate: -0.07em 0; }
+  20% { clip-path: inset(58% -10% 30%); translate: 0.09em 0; }
+  40% { clip-path: inset(34% -10% 60%); translate: -0.12em 0; }
+  60% { clip-path: inset(80% -10% 6%); translate: 0.05em 0; }
+  80% { clip-path: inset(46% -10% 38%); translate: 0.13em 0; }
+}
+@keyframes storm-turn {
+  to { rotate: 1turn; }
+}
+@keyframes storm-sway {
+  from { transform: rotate(calc(var(--sway) * -1)); }
+  to { transform: rotate(var(--sway)); }
+}
+@keyframes storm-breathe {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.006, 1.012); }
+}
+@keyframes storm-drift {
+  from { translate: -1.5% 0; }
+  to { translate: 1.5% 0; }
+}
+
+/* A standing screen: 10 above 10, and Zeus under them */
+@media (orientation: portrait) {
+  .storm {
+    --zeus: min(134vw, 70svh);
+  }
+  :is(.storm__zeus, .storm__sheep) {
+    bottom: -2svh;
+    margin-left: calc(var(--zeus) * -0.66); /* a bit to the left: room for the bolt in his hand */
+  }
+  .storm__number {
+    top: 5svh;
+    flex-direction: column;
+    gap: 0.05em;
+    font-size: min(62vw, 29svh);
+  }
+}

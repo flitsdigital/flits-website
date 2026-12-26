@@ -19,7 +19,7 @@ const { proof, cta, logos } = Astro.props;
 <section class="logo-fan">
   <div class="logo-fan__cta">
     <p>{proof}</p>
-    <Button href={cta.href}>{cta.label}</Button>
+    <Button href={cta.href} size="l">{cta.label}</Button>
   </div>
   <RadialSlider label="Klanten die je voorgingen" speed={40} shape="valley" angle={6} class="logo-fan__slider">
     {logos.map((l) => <LogoTile logo={l.data.logo} name={l.data.name} class="logo-fan__tile" />)}

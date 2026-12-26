@@ -77,6 +77,9 @@ function under(part: HTMLElement, fallback: Theme): { brightness: number; photo:
   const box = part.getBoundingClientRect();
   for (const el of document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)) {
     if (el.closest('[data-nav-status]')) continue;
+    // Only the page itself: then the section decides. On home the dark hero is still being uncovered at the first look,
+    // so its spot was read as white and the menu stayed dark on dark until the first scroll
+    if (el === document.body || el === document.documentElement) break;
     const section = el.getAttribute('data-theme-section');
     if (section) return plain(section);
     if (el.getBoundingClientRect().width < box.width) continue; // a label or avatar is not a background

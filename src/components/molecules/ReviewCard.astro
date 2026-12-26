@@ -75,9 +75,13 @@ const { logo, logoHeight, logoAlt, quote, author, avatar, class: className } = A
 
   @media (max-width: 767px) {
     .review-card {
-      width: min(37.5rem, 100vw - 4rem);
-      padding: var(--space-24);
-      gap: var(--space-24);
+      width: min(37.5rem, 100vw - 4.5rem);
+      padding: var(--space-20);
+      gap: var(--space-16);
+    }
+    .review-card__quote {
+      gap: 0.75em;
+      font-size: 1rem;
     }
   }
 </style>

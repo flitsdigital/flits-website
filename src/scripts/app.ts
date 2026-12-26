@@ -8,6 +8,7 @@ import { initClocks } from './clock';
 import { initProjectArchive } from './project-archive';
 import { initProcessSteps } from './process-steps';
 import { initLogoWallCycle } from './logo-wall';
+import { initLogoDice } from './logo-dice';
 import { initAccordions } from './accordion';
 import { initQueuedScrollReveal } from './queued-reveal';
 import { initNumberOdometer } from './odometer';
@@ -37,7 +38,7 @@ import { reviewPages } from '../data/site';
  * Scripts inside new content are not run by Swup, so everything that belongs to page content
  * starts here on each page view and is cleaned up before the content is replaced.
  */
-const pageInits: ((scope: PageScope) => (() => void) | void)[] = [initCheckSectionThemeScroll, initWidgetSlots, initRadialSliders, initClocks, initProjectArchive, initProcessSteps, initLogoWallCycle, initAccordions, initQueuedScrollReveal, initNumberOdometer, initRotatingImageTrail, initRotatingText, initWeather, initChristmas, initSpotify, initPageSpeed, initReviewsWidget, initOfficeWidget, initStoriesWidget, initStudioPosts, initContactForms, initBunnyPlayers, initBunnyPlayersAdvanced, initFooterLogo];
+const pageInits: ((scope: PageScope) => (() => void) | void)[] = [initCheckSectionThemeScroll, initWidgetSlots, initRadialSliders, initClocks, initProjectArchive, initProcessSteps, initLogoWallCycle, initLogoDice, initAccordions, initQueuedScrollReveal, initNumberOdometer, initRotatingImageTrail, initRotatingText, initWeather, initChristmas, initSpotify, initPageSpeed, initReviewsWidget, initOfficeWidget, initStoriesWidget, initStudioPosts, initContactForms, initBunnyPlayers, initBunnyPlayersAdvanced, initFooterLogo];
 
 let scope: PageScope;
 // One init at a time: a section that throws must not stop the others, and what it registered before throwing still goes.

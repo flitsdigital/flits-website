@@ -37,4 +37,16 @@ const { icon, title, text } = Astro.props;
     display: grid;
     gap: var(--space-6);
   }
+  /* Phone: the icon beside the text instead of above it, so a list of cards is half as long */
+  @media (max-width: 767px) {
+    .feature-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: var(--space-16);
+      padding: var(--space-20);
+    }
+    .feature-card > :global(.icon-tile) {
+      flex: none;
+    }
+  }
 </style>

@@ -5,6 +5,8 @@ import Icon, { type IconName } from './Icon.astro';
 interface Props extends Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'> {
   /** outline: designed for dark surfaces (the nav also shows it on light sections). */
   variant?: 'primary' | 'secondary' | 'outline' | 'step';
+  /** l: a call to action that stands on its own in the middle of a page. */
+  size?: 'm' | 'l';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   icon?: IconName;
@@ -14,6 +16,7 @@ interface Props extends Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'ty
 
 const {
   variant = 'primary',
+  size = 'm',
   href,
   type = 'button',
   icon,
@@ -27,7 +30,7 @@ const iconSize = variant === 'step' ? 20 : 18;
 ---
 
 <Tag
-  class:list={['btn', `btn--${variant}`, className]}
+  class:list={['btn', `btn--${variant}`, size === 'l' && 'btn--l', className]}
   href={disabled ? undefined : href}
   type={href ? undefined : type}
   disabled={href ? undefined : disabled}
@@ -42,7 +45,7 @@ const iconSize = variant === 'step' ? 20 : 18;
 
 <style>
   /* Hover: Osmo "Button 016" — the colours swap and the label rolls up into its own copy
-     (a text-shadow one 2lh below), on the Osmo button curve. [data-hover] on a parent triggers it too. */
+     (a text-shadow one --btn-roll below), on the Osmo button curve. [data-hover] on a parent triggers it too. */
   .btn {
     --btn-hover-color: var(--color-bg);
     --btn-hover-bg: var(--color-text);
@@ -60,11 +63,16 @@ const iconSize = variant === 'step' ? 20 : 18;
       background-color var(--duration-m) var(--ease-in-out-strong),
       scale var(--duration-xs) var(--ease-out);
   }
+  .btn--l {
+    --btn-roll: 3lh; /* more room inside, so the copy waits further down */
+    padding: 1.1875rem var(--space-32); /* 57px tall */
+    font-size: 1.1875rem;
+  }
   .btn:active {
     scale: 0.97;
   }
   .btn__label {
-    text-shadow: 0 2lh 0 currentColor;
+    text-shadow: 0 var(--btn-roll, 2lh) 0 currentColor;
     transition: translate var(--duration-m) var(--ease-in-out-strong);
   }
   /* The colour swap is feedback, not motion: it stays with reduced motion; only the label roll goes */
@@ -78,7 +86,7 @@ const iconSize = variant === 'step' ? 20 : 18;
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .btn:is(:hover, :focus-visible) .btn__label,
     :global([data-hover]):is(:hover, :focus-visible) .btn .btn__label {
-      translate: 0 -2lh;
+      translate: 0 calc(-1 * var(--btn-roll, 2lh));
     }
   }
   /* shortcut: disabled state is not in Figma — inferred (ANALYSE.md F8), designed in fase 5 */

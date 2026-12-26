@@ -1,6 +1,10 @@
 import { reducedMotion, finePointer } from './media';
 import type { PageScope } from './page-scope';
 
+// This photo sets off photo-1010.ts, after which the counter starts again.
+const EASTER_EGG = 1010;
+const LOAD_AT = 700; // its code is fetched here, long before it is needed
+
 /**
  * Osmo "Rotating Image Trail", unchanged except: fewer photos that stay longer and fade out instead of
  * spinning away (feedback 2026-10-24), typed, every [data-trail-area] on the page, started
@@ -23,6 +27,9 @@ export function initRotatingImageTrail(scope: PageScope) {
     let index = 0;
     let lastCloneX: number | null = null;
     let lastCloneY: number | null = null;
+    const count = area.querySelector('[data-trail-count]'); // photos "taken" so far, in the viewfinder
+    let taken = 0;
+    let striking = false;
 
     const cardWidth = items[0].getBoundingClientRect().width;
     const stepDistance = cardWidth * 1.25; // Osmo 0.5: fewer photos
@@ -42,6 +49,8 @@ export function initRotatingImageTrail(scope: PageScope) {
 
       clone.style.left = x + 'px';
       clone.style.top = y + 'px';
+      // Left and right in turn, never the same angle twice in a row
+      clone.style.setProperty('--tilt', `${(index % 2 ? 1 : -1) * (3 + Math.random() * 7)}deg`);
 
       clone.setAttribute('data-trail-item', 'hidden');
 
@@ -55,12 +64,32 @@ export function initRotatingImageTrail(scope: PageScope) {
       later(() => clone.remove(), 2800);
 
       index = (index + 1) % items.length;
+      if (count) {
+        count.textContent = String(++taken).padStart(3, '0');
+        if (taken === LOAD_AT) import('./photo-1010').catch(() => {});
+        if (taken === EASTER_EGG) void easterEgg(count);
+      }
       lastCloneX = x;
       lastCloneY = y;
     }
 
+    async function easterEgg(counter: Element) {
+      striking = true; // no photos meanwhile
+      try {
+        const { strike1010 } = await import('./photo-1010');
+        await strike1010(area, counter, scope);
+        taken = 0;
+        counter.textContent = '000';
+      } catch (error) {
+        console.error(error); // offline: just keep counting
+      }
+      striking = false;
+      lastCloneX = lastCloneY = null;
+    }
+
     // Mouse movement logic (x, y relative to the area)
     const trailTo = (x: number, y: number, rect: DOMRect) => {
+      if (striking) return;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
         lastCloneX = null;
         lastCloneY = null;
@@ -83,6 +112,9 @@ export function initRotatingImageTrail(scope: PageScope) {
     const onMove = (event: MouseEvent) => {
       const rect = area.getBoundingClientRect();
       trailTo(event.clientX - rect.left, event.clientY - rect.top, rect);
+      // -1 … 1 from the centre: the title leans away from the cursor (CSS)
+      area.style.setProperty('--mx', (((event.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
+      area.style.setProperty('--my', (((event.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
     };
     area.addEventListener('mousemove', onMove);
 
@@ -95,7 +127,7 @@ export function initRotatingImageTrail(scope: PageScope) {
         const t = (now - start) / 1000;
         const rect = area.getBoundingClientRect();
         const x = rect.width * (0.5 + 0.36 * Math.sin(t * 0.7));
-        const y = rect.height * (0.55 + 0.3 * Math.sin(t * 1.4));
+        const y = rect.height * (0.45 + 0.25 * Math.sin(t * 1.4));
         trailTo(x, y, rect);
         frame = scope.frame(drift);
       };

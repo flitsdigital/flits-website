@@ -70,4 +70,24 @@ const { title, lead, steps } = Astro.props;
   .steps :global(.steps__nav--prev) {
     left: max(0px, (100% - var(--width-panel)) / 2 - 27px);
   }
+  /* Phone: the next step peeks in from the side, and the hands sit under the cards instead of over a photo */
+  @media (max-width: 767px) {
+    .steps__inner {
+      padding-bottom: 5.5rem; /* room for the hands */
+    }
+    .steps__track {
+      grid-auto-columns: min(20rem, 82%);
+      gap: var(--space-12);
+    }
+    .steps :global(.steps__nav) {
+      top: auto;
+      right: var(--gutter);
+      bottom: 1.5rem;
+      left: auto;
+      width: 2.75rem; /* as under the other sliders */
+    }
+    .steps :global(.steps__nav--prev) {
+      right: calc(var(--gutter) + 3.75rem);
+    }
+  }
 </style>

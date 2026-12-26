@@ -191,7 +191,7 @@
 
   /* @group Sectie-ruimte */
   /* Vertical padding of sections. Fluid from 375px to 1440px like the type: the desktop value is the Figma rhythm rounded to 16px,
-     phones get ~60%. Each section picks the step nearest its Figma value. */
+     phones have their own, smaller steps (below). Each section picks the step nearest its Figma value. */
   --section-space-xs: clamp(2.5rem, 1.972rem + 2.254vw, 4rem); /* 40 → 64px */
   --section-space-s: clamp(3rem, 2.296rem + 3.005vw, 5rem); /* 48 → 80px */
   --section-space-m: clamp(3.5rem, 2.62rem + 3.756vw, 6rem); /* 56 → 96px */
@@ -209,6 +209,13 @@
 @media (max-width: 767px) {
   :root {
     --grid-columns: 4;
+    /* Phones scroll past one block at a time: two sections' padding adds up, so each step is about 40% of the desktop one */
+    --section-space-xs: 1.5rem;
+    --section-space-s: 2rem;
+    --section-space-m: 2.25rem;
+    --section-space-l: 2.5rem;
+    --section-space-xl: 3rem;
+    --section-space-2xl: 3.5rem;
     --text-widget-meta: 500 0.6875rem/0.9 var(--font-body); /* 11px: 10px is hard to read on a phone */
   }
 }

@@ -4,11 +4,9 @@ import type { CollectionEntry } from 'astro:content';
 import Avatar from '../atoms/Avatar.astro';
 import Heading from '../atoms/Heading.astro';
 import Text from '../atoms/Text.astro';
-import Ticker from '../molecules/Ticker.astro';
 import LogoWall from '../molecules/LogoWall.astro';
 
 interface Props {
-  ticker: string[];
   lead: string;
   joery: CollectionEntry<'team'>;
   jordi: CollectionEntry<'team'>;
@@ -16,12 +14,11 @@ interface Props {
   logos: { name: string; logo: ImageMetadata }[];
 }
 
-const { ticker, lead, joery, jordi, logos } = Astro.props;
+const { lead, joery, jordi, logos } = Astro.props;
 ---
 
 <section class="intro">
   <div class="intro__text">
-    <Ticker items={ticker} variant="light" />
     <!-- Home-only title with the faces inline in the sentence. Hovering a face spins it slowly and shows
          its name in the cursor marquee (CursorMarquee, BaseLayout). -->
     <Heading size="64" class="intro__title">
@@ -47,9 +44,6 @@ const { ticker, lead, joery, jordi, logos } = Astro.props;
     flex-direction: column;
     gap: var(--space-24);
     width: var(--span-6);
-  }
-  .intro__text > :global(.ticker) {
-    margin-bottom: calc(var(--space-16) - var(--space-24));
   }
   /* Always the two lines of the design: each line stays whole and may run wider than the
      6-column text block (between ~1000 and ~1370px the first line didn't fit and broke into three) */
@@ -89,6 +83,7 @@ const { ticker, lead, joery, jordi, logos } = Astro.props;
   @media (max-width: 767px) {
     .intro {
       gap: var(--space-32);
+      padding-top: var(--space-24); /* room under the tilted photos of the fan */
     }
   }
   /* narrow Androids (360px): keep "Wij zijn [face] Joery" on one line */

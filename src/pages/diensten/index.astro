@@ -11,38 +11,26 @@ import OtherProjectNote from '../../components/molecules/OtherProjectNote.astro'
 import { serviceTicker } from '../../data/site';
 import { featured } from '../../lib/projects';
 import { breadcrumbs, itemList } from '../../lib/schema';
-import { getServices, getTeaserServices, getProjects, serviceHref } from '../../lib/content';
+import { getServices, getTeaserServices, getProjects, serviceHref, servicePages } from '../../lib/content';
 
 // Diensten overview: no Figma page. Three blocks, one per main service (the same three as on home), each with
 // what it includes and two buttons, to a page or to its own part of one. Everything else is one line under them, then the latest projects.
 const services = await getServices();
-const about: Record<string, { lead: string; includes: string[]; pages: { label: string; href: string }[] }> = {
+const about: Record<string, { lead: string; includes: string[] }> = {
   'social-media': {
     lead: 'Steeds nieuwe video’s en posts. Wij bedenken, maken en plaatsen ze.',
     includes: ['Korte video’s, van idee tot montage', 'Posts met foto’s of ontwerp', 'Plaatsen en beheren', 'Advertenties'],
-    pages: [
-      { label: 'Beheer', href: serviceHref('social-media') },
-      { label: 'Advertenties', href: `${serviceHref('social-media')}#advertenties` },
-    ],
   },
   'foto-en-video': {
     lead: 'Eén keer goed vastgelegd: een bedrijfsvideo, fotoshoot of aftermovie.',
     includes: ['Bedrijfsvideo’s en -foto’s', 'Evenementen', 'Productfoto’s', 'Automotive', 'Dronebeelden'],
-    pages: [
-      { label: 'Foto', href: `${serviceHref('foto-en-video')}#foto` },
-      { label: 'Video', href: `${serviceHref('foto-en-video')}#video` },
-    ],
   },
   'website-laten-maken': {
     lead: 'Een site of webshop die past bij wat je doet, en die je zelf kunt aanpassen.',
     includes: ['Ontwerp op maat', 'Vindbaar in Google', 'Hosting en onderhoud', 'Slimme automatiseringen'],
-    pages: [
-      { label: 'Websites', href: serviceHref('website-laten-maken') },
-      { label: 'Webshops', href: '/webshop-laten-maken' },
-    ],
   },
 };
-const blocks = (await getTeaserServices()).map((s) => ({ title: s.data.teaserLabel ?? s.data.label, image: s.data.teaserImage!, ...about[s.id] }));
+const blocks = (await getTeaserServices()).map((s) => ({ title: s.data.teaserLabel ?? s.data.label, image: s.data.teaserImage!, pages: servicePages[s.id] ?? [], ...about[s.id] }));
 const schema = [
   breadcrumbs([{ name: 'Diensten', path: '/diensten' }]),
   itemList('/diensten', services.map((s) => ({ name: s.data.label, path: serviceHref(s.id) }))),
@@ -133,7 +121,7 @@ const schema = [
   }
   .services-list__pages {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* side by side, or stacked when a block gets narrow */
+    grid-template-columns: repeat(auto-fit, minmax(10.2rem, 1fr)); /* side by side, or stacked when a block gets narrow */
     gap: var(--space-8);
     margin-top: auto; /* the buttons sit on one line across the blocks */
     padding: 0 var(--space-24) var(--space-24);

@@ -32,7 +32,7 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
         {
           columns.map((col) => (
             <div class="case-gallery__col">
-              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 800, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 100vw" style={`aspect-ratio:${img.ratio}`} />)}
+              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 800, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 90vw" style={`aspect-ratio:${img.ratio}`} />)}
             </div>
           ))
         }
@@ -81,16 +81,32 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
   @media (max-width: 767px) {
     /* the panel is as wide as the grid here, so give it the page margin inside too */
     .case-gallery__inner {
-      padding-inline: var(--gutter); /* = the gap outside the panel */
       padding-bottom: var(--gutter);
     }
-    .case-gallery__header,
-    .case-gallery__grid {
-      width: 100%;
+    .case-gallery__header {
+      width: calc(100% - 2 * var(--gutter)); /* = the gap outside the panel */
     }
+    /* One row to swipe through: stacked, nine photos are five screens long */
     .case-gallery__grid {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 2.75rem; /* the columns stack with the same gap as inside a column */
+      display: flex;
+      gap: var(--space-12);
+      width: 100%;
+      margin-top: 2rem;
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .case-gallery__col {
+      display: contents;
+    }
+    .case-gallery__col :global(img) {
+      flex: none;
+      width: auto;
+      height: min(20rem, 66vw); /* a wide photo still fits the screen */
+      scroll-snap-align: start;
     }
   }
 </style>

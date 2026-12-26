@@ -64,6 +64,7 @@ const { title, services, website, related = [] } = Astro.props;
     color: var(--color-text-muted);
   }
   .case-intro__related a {
+    display: inline-block; /* a link broken over two lines loses its underline */
     color: var(--color-text);
   }
   /* shortcut: CSS can't see when the pill wraps, so phones (where it does) get a plain rounded box */

@@ -19,7 +19,7 @@ const nearCentre = (i: number) => i < 4 || i >= images.length - 3;
 <!-- Figma: three photos 352×253, tilted 10° per neighbour. Made into a slowly
      drifting radial slider that you can also drag along. -->
 <div class="fan">
-  <RadialSlider label="Foto's van ons werk" speed={40} scroll={6} angle={10} drag class="fan__slider">
+  <RadialSlider label="Foto's van ons werk" speed={40} auto={24} scroll={16} angle={10} drag class="fan__slider">
     {
       sets.map((set) =>
         images.map((src, i) => (

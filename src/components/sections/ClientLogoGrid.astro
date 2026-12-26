@@ -5,21 +5,24 @@ import LogoTile from '../molecules/LogoTile.astro';
 
 interface Props {
   title: string;
+  /** With row + column: on the wall. The others take turns (scripts/logo-dice.ts). */
   logos: CollectionEntry<'logowall'>[];
   /** Yellow call-to-action tile and the grid cell it takes. */
   cta: { text: string; href: string; row: number; column: number };
 }
 
 const { title, logos, cta } = Astro.props;
+const wall = logos.filter((l) => l.data.row);
+const spare = logos.filter((l) => !l.data.row);
 ---
 
-<!-- Figma 1:1737–1:2083: 4-column wall of 276×216 tiles with deliberate gaps -->
+<!-- Figma 1:1737–1:2083: 4-column wall of 276×216 tiles with deliberate gaps. Every few seconds one tile turns like a die to the next logo -->
 <section class="logo-grid">
   <Heading class="logo-grid__title">{title}</Heading>
-  <ul class="logo-grid__tiles">
+  <ul class="logo-grid__tiles" data-logo-dice>
     {
-      logos.map((l) => (
-        <li style={`grid-area:${l.data.row}/${l.data.column}`}>
+      wall.map((l) => (
+        <li data-logo-dice-cell style={`grid-area:${l.data.row}/${l.data.column}`}>
           <LogoTile logo={l.data.logo} name={l.data.name} />
         </li>
       ))
@@ -27,6 +30,7 @@ const { title, logos, cta } = Astro.props;
     <li class="logo-grid__cta" style={`grid-area:${cta.row}/${cta.column}`}>
       <LogoTile href={cta.href}>{cta.text}</LogoTile>
     </li>
+    <template data-logo-dice-spare>{spare.map((l) => <LogoTile logo={l.data.logo} name={l.data.name} class="logo-grid__spare" />)}</template>
   </ul>
 </section>
 
@@ -48,6 +52,36 @@ const { title, logos, cta } = Astro.props;
     justify-content: center;
     width: var(--grid-width);
     margin-inline: auto;
+  }
+  .logo-grid__tiles li {
+    display: grid;
+    perspective: 1000px;
+  }
+  .logo-grid__tiles li :global(.logo-tile) {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  /* Two tiles as the front and bottom of a die, while it turns (logo-dice.ts) */
+  .logo-grid__tiles :global(.logo-die) {
+    z-index: 1;
+    grid-area: 1 / 1;
+    display: grid;
+    min-width: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .logo-grid__tiles :global(.logo-die .logo-tile) {
+    border-radius: 2px; /* rounder corners would leave holes in the edge of the die */
+    box-shadow: inset 0 0 0 1px rgb(20 2 24 / calc(var(--edge, 0) * 0.14)); /* a shaded face can match the page behind it */
+    backface-visibility: hidden;
+  }
+  /* These files have all kinds of sizes; the logos on the wall are drawn to fit */
+  @media (min-width: 992px) {
+    .logo-grid__tiles li :global(.logo-grid__spare img) { /* li: beats the max-width in LogoTile */
+      width: auto;
+      max-width: 10.5rem;
+      max-height: 6rem;
+    }
   }
   /* Tablet and phone: four tiles across cut the logos off, so three without the gaps and the call to action underneath */
   @media (max-width: 991px) {
@@ -76,6 +110,27 @@ const { title, logos, cta } = Astro.props;
     .logo-grid__cta :global(.logo-tile) {
       aspect-ratio: auto;
       padding-block: var(--space-28);
+    }
+  }
+  @media (max-width: 767px) {
+    .logo-grid {
+      gap: 2.5rem;
+      padding-block: var(--section-space-l);
+    }
+    /* The call to action: a row of its own in the middle, as tall as the logo rows */
+    .logo-grid__tiles {
+      grid-auto-rows: 1fr;
+    }
+    .logo-grid__cta {
+      order: 1;
+    }
+    .logo-grid__tiles [data-logo-dice-cell]:nth-child(n + 7) {
+      order: 2;
+    }
+    .logo-grid__cta :global(.logo-tile) {
+      padding: 0;
+      font-size: min(1.875rem, 6.6vw); /* one line, on a small phone too */
+      white-space: nowrap;
     }
   }
 </style>

@@ -3,8 +3,8 @@ import Icon from '../atoms/Icon.astro';
 
 interface Props {
   items: string[];
-  /** brand / pill: yellow rounded strip · light: white rounded strip */
-  variant?: 'brand' | 'light' | 'pill';
+  /** brand / pill: yellow rounded strip */
+  variant?: 'brand' | 'pill';
   /** Purely visual (e.g. inside a heading): hidden from assistive tech. */
   decorative?: boolean;
   /** s: 14px (default) · m: 18px (case intro) */
@@ -58,9 +58,6 @@ const duration = `${(copy.join('').length + copy.length * 3) * 0.24}s`;
   .ticker--brand,
   .ticker--pill {
     background: var(--color-brand-500);
-  }
-  .ticker--light {
-    background: var(--color-light-0);
   }
   .ticker__track {
     display: flex;
