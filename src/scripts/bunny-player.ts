@@ -9,7 +9,7 @@ import type { PageScope } from './page-scope';
  * with reduced motion it does not autoplay (the play button still works), and only what BunnyPlayer.astro
  * uses is left: always lazy (nothing loads before play or scrolling in), one play/pause and one mute control, no size
  * update from the video (data-player-update-size="cover" is CSS only).
- * Added: a volume slider on the sound buttons (volume.ts).
+ * Added: a volume slider on the sound buttons (volume.ts), and plain mp4 files.
  * Chrome/Firefox play the HLS stream through hls.js, Safari natively.
  */
 let hlsLoading: Promise<void> | undefined;
@@ -50,7 +50,7 @@ export function onHlsFail(hls, fail) {
 /** One soundtrack at a time: a video that plays with sound pauses the others that do. */
 export function pauseOthers(video) {
   if (video.muted) return;
-  document.querySelectorAll('[data-bunny-player-init] video, .bunny-dock video').forEach((v) => {
+  document.querySelectorAll('[data-bunny-player-init] video, .bunny-dock video, [data-reel-player] video').forEach((v) => {
     if (v !== video && !v.muted && !v.paused) v.pause();
   });
 }
@@ -219,7 +219,7 @@ function initBunnyPlayerBasic(scope) {
 
       if (player._hls) { try { player._hls.destroy(); } catch(_) {} player._hls = null; }
 
-      if (preferNativeHls) {
+      if (preferNativeHls || src.endsWith('.mp4')) { // an mp4 from public/videos needs no hls.js
         video.preload = 'auto';
         video.src = src;
         video.addEventListener('loadedmetadata', function() {

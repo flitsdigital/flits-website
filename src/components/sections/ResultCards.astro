@@ -1,0 +1,55 @@
+---
+import type { ImageMetadata } from 'astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import StatCard from '../molecules/StatCard.astro';
+import Panel from '../atoms/Panel.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  /** One card per client: the client, the number, what it means, what the ads cost. */
+  items: { label: string; value: string; note: string; logo?: ImageMetadata; spent?: string }[];
+}
+
+const { title, lead, items } = Astro.props;
+---
+
+<!-- Results of our campaigns, drawn as cards instead of screenshots of Ads Manager -->
+<Panel as="section">
+  <div class="result-cards">
+    <SectionHeader title={title} lead={lead} spaced={false} />
+    <dl class="result-cards__grid" data-odometer-group>
+      {items.map((item) => <StatCard {...item} compact />)}
+    </dl>
+  </div>
+</Panel>
+
+<style>
+  .result-cards {
+    display: grid;
+    gap: var(--space-36);
+    padding-block: var(--section-space-s) var(--space-48);
+  }
+  /* a section without a block of its own starts below the panel, not against it */
+  :global(.panel:has(> .result-cards) + .feature-grid) {
+    padding-top: var(--section-space-m);
+  }
+  .result-cards__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--space-16); /* no row gap: each card spans the same shared rows (StatCard) */
+    width: var(--grid-width);
+    margin-inline: auto;
+  }
+  @media (max-width: 767px) {
+    .result-cards {
+      gap: var(--space-24);
+      padding-bottom: var(--gutter);
+    }
+    .result-cards__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-12);
+      width: calc(100% - 2 * var(--gutter));
+    }
+  }
+</style>

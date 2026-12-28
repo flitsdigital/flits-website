@@ -34,6 +34,10 @@ const { title, lead, features, variant = 'pains' } = Astro.props;
   :global(.hero-media:has(> .fan)) + .feature-grid {
     padding-top: var(--section-space-s);
   }
+  /* The tilted photo hangs lower than its box */
+  :global(.hero-media:has(> .photo-phone)) + .feature-grid {
+    padding-top: var(--section-space-m);
+  }
   .feature-grid__cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr)); /* 4 columns each */
@@ -41,12 +45,12 @@ const { title, lead, features, variant = 'pains' } = Astro.props;
     margin-inline: auto;
   }
   .feature-grid--pains .feature-grid__cards {
-    grid-auto-rows: 19.4375rem; /* 311px */
+    grid-auto-rows: minmax(19.4375rem, auto); /* 311px */
     gap: 47px var(--grid-gap);
     margin-top: 3.6875rem; /* 59px */
   }
   .feature-grid--services .feature-grid__cards {
-    grid-auto-rows: 16.5rem; /* 264px */
+    grid-auto-rows: minmax(16.5rem, auto); /* 264px */
     gap: 42px var(--grid-gap);
     margin-top: 4.5rem; /* 72px */
   }

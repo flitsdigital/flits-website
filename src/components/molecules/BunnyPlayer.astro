@@ -2,9 +2,9 @@
 import '../../styles/volume.css';
 
 interface Props {
-  /** Bunny Stream HLS playlist (.m3u8). */
+  /** Bunny Stream HLS playlist (.m3u8), or an mp4 in public/videos. */
   src: string;
-  /** Bunny thumbnail, shown until the video plays. */
+  /** Cover, shown until the video plays. */
   poster: string;
   /** Fill the parent (which sets the size) and crop, instead of a 16:9 box. */
   cover?: boolean;
@@ -244,7 +244,10 @@ const { src, poster, cover = false, autoplay = true } = Astro.props;
     -webkit-backdrop-filter: blur(1em);
     backdrop-filter: blur(1em);
     color: inherit;
-    transition: scale var(--duration-xs) var(--ease-out);
+    transition:
+      scale var(--duration-xs) var(--ease-out),
+      opacity var(--duration-m) linear,
+      visibility var(--duration-m) linear;
   }
   .bunny-player__mute:active {
     scale: 0.92;

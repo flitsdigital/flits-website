@@ -1,0 +1,69 @@
+# Advertenties: short page behind the "Advertenties" button. No Figma page.
+# Numbers: Meta Ads Manager, read on 2026-12-27 (screenshots from Joery).
+order: 7
+label: Advertenties
+summary: Advertenties op socials voor mensen die je nog niet kennen.
+page:
+  breadcrumb: Advertenties
+  title: Adverteren op socials
+  metaTitle: Adverteren op social media, in Emmen en Drenthe
+  description: Adverteren op social media? Flits uit Emmen maakt je advertenties, van beeld tot tekst, en houdt bij wat een klik kost. Voor RPM Edelmetaal kostte een klik gemiddeld € 0,24.
+  intro:
+    - Een gewone post zien vooral je volgers. Met een advertentie bereik je mensen die je nog niet kennen. Zo kom je aan nieuwe klanten, bezoekers voor je website of personeel.
+  heroMedia:
+    type: posters
+    items:
+      - { image: ../../assets/images/services/advertenties/rpm-veendam.jpg, alt: 'Advertentie van RPM Edelmetaal: komt naar Veendam, laat uw sieraden gratis taxeren' }
+      - { image: ../../assets/images/services/advertenties/m-peters-winactie.jpg, alt: 'Advertentie van M. Peters: bestaat 3 jaar, win een kunststof achterdeur' }
+      - { image: ../../assets/images/services/advertenties/bioaktief-review.jpg, alt: 'Beeld voor Bioaktief: wat anderen zeggen, met een review over de tegelreiniger' }
+      - { image: ../../assets/images/services/advertenties/groenmaat-stratenmaker.jpg, alt: 'Advertentie van hoveniersbedrijf Groenmaat: gezocht, stratenmaker' }
+  blocks:
+    - type: results
+      title: Wat het opleverde
+      lead: Van bezoekers op de website tot sollicitaties, met de cijfers uit Meta.
+      items:
+        - { label: RPM Edelmetaal, logo: ../../assets/logos/rpm-edelmetaal-mono.png, value: '€ 0,20', spent: '€ 3.322', note: 'was de laagste prijs per klik. Gemiddeld € 0,24 over alle steden. Via de advertenties kwamen er ruim 14.000 bezoeken op de website.' } # best campaign; 4 campaigns together: € 3.321,94 / 14.029
+        - { label: Groenmaat, logo: ../../assets/logos/groenmaat.svg, value: '€ 4,76', spent: '€ 100', note: 'per sollicitatie. Er kwamen er 21 binnen, en de administratief medewerker is gevonden.' }
+        - { label: Asfaltverwerking Noord, logo: ../../assets/logos/avn-mono.svg, value: '€ 3,32', spent: '€ 86', note: 'per sollicitatie. In een maand reageerden 26 mensen op de vacatures.' }
+    - type: videoAds
+      title: "Van foto’s\ntot video’s"
+      lead: "Nog geen content om mee te adverteren? Geen probleem!\nWij bedenken het idee en maken de foto’s of video’s, met oog voor detail."
+      items:
+        - client: Dorpsgarage Odoorn
+          title: Een vacature als nieuwsbericht
+          text: 'De garage zocht een automonteur. Wij bedachten en maakten de video: een nieuwsbericht, met een voice-over die klinkt als een presentator.'
+          image: ../../assets/images/services/advertenties/dorpsgarage-video.jpg
+          alt: 'WANTED-poster op het raam van de garage, met de tekst: bedrijf looft € 1000 uit voor de gouden tip'
+          video: /videos/dorpsgarage-automonteur.mp4
+        - client: De Roo Wegenbouw
+          title: Stratenmaker gezocht
+          text: Gefilmd waar je komt te werken, tussen de stenen en de machines. Titels en ondertiteling staan in de kleuren van De Roo.
+          image: ../../assets/images/services/advertenties/de-roo-video.jpg
+          alt: 'Stratenmaker van De Roo in een oranje jas tussen de machines, met de tekst: stratenmaker gezocht'
+          video: /videos/de-roo-stratenmaker.mp4
+    - type: features
+      title: Wat we voor je regelen
+      lead: Jij vertelt wat je wilt verkopen en waar. De rest doen wij.
+      variant: services
+      items:
+        - { icon: video, title: Beeld en tekst, text: 'We maken de video, de foto of het ontwerp zelf, en schrijven de tekst erbij.' }
+        - { icon: checklist-search, title: Campagne opzetten, text: 'We bepalen de doelgroep en in welke plaatsen je opvalt. Heb je een maillijst? Die kunnen we toevoegen.' }
+        - { icon: gauge, title: Bijhouden wat het kost, text: 'We kijken wat een klik of aanvraag kost en passen de advertentie daarop aan.' }
+    - type: review
+      title: Dit zegt Patrick erover
+      lead: Patrick heeft een webshop, Bioaktief. Wij doen de marketing.
+      image: ../../assets/images/services/fotos-kiezen-op-laptop.jpg
+      alt: Joery en Jordi kiezen foto’s uit op een laptop
+      review: bioaktief
+    - type: faq
+      title: Vragen over adverteren
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Welke advertenties doen jullie?, answer: 'Wij focussen ons voornamelijk op Instagram en Facebook. Google Ads, om hoger in Google te komen, doen we niet.' }
+        - { question: Wat kost adverteren?, answer: 'Je betaalt ons voor het maken, opzetten en beheren van de advertenties. Daarnaast betaal je het advertentiebudget, en hoe hoog dat is bepaal jij. Na het eerste gesprek krijg je een offerte, met een advies voor het budget per dag.' }
+        - { question: Heb ik veel volgers nodig?, answer: 'Nee. Een advertentie laat je juist zien aan mensen die je nog niet volgen.' }
+        - { question: Kan ik een bestaande video gebruiken?, answer: 'Vaak wel. Een video die als gewone post goed werkt, zetten we ook in als advertentie.' }
+        - { question: Moet mijn website eerst goed zijn?, answer: 'Niet altijd. Bij bijvoorbeeld een vacature vullen mensen een formulier in op Facebook of Instagram zelf. Adverteer je met een product uit je webshop, dan wel. Je webshop bepaalt voor een groot deel hoeveel bezoekers uit de advertenties ook echt iets kopen.' }
+    - type: contact
+      title: Wat wil je verkopen?
+      lead: Vertel kort wat je aanbiedt en in welke plaatsen. We nemen binnen een werkdag contact met je op.

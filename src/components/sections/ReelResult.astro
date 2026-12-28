@@ -1,0 +1,96 @@
+---
+import type { ImageMetadata } from 'astro';
+import Panel from '../atoms/Panel.astro';
+import Heading from '../atoms/Heading.astro';
+import Prose from '../atoms/Prose.astro';
+import Reel from '../molecules/Reel.astro';
+
+interface Props {
+  title: string;
+  body: string[];
+  image: ImageMetadata;
+  alt: string;
+  /** Mp4 in public/videos: plays in the reel (scripts/reel-player.ts). */
+  video?: string;
+  /** On the reel itself, like the app shows it. */
+  views: string;
+  stats: { value: string; label: string }[];
+}
+
+const { title, body, image, alt, video, views, stats } = Astro.props;
+---
+
+<!-- One reel with its numbers, drawn after the Instagram statistics of the client -->
+<Panel as="section" theme="dark" class="reel-result">
+  <div class="reel-result__inner">
+    <div class="reel-result__reel">
+      <Reel image={image} alt={alt} video={video} views={views} button="high" />
+    </div>
+    <div class="reel-result__text">
+      <Heading>{title}</Heading>
+      <Prose paragraphs={body} />
+      <dl>
+        {stats.map((s) => <div><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+      </dl>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  :global(.reel-result) {
+    background: var(--color-dark-900);
+    color: var(--color-light-0);
+  }
+  .reel-result__inner {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-96);
+    width: var(--span-10);
+    margin-inline: auto;
+    padding-block: var(--space-64);
+  }
+  .reel-result__text {
+    display: grid;
+    gap: var(--space-28);
+  }
+  dl {
+    display: grid;
+    gap: var(--space-12);
+    padding-top: var(--space-28);
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  dl > div {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-12);
+  }
+  dd {
+    min-width: 9rem;
+    margin: 0;
+    font: var(--text-display-24);
+    color: var(--color-brand-500);
+  }
+  dt {
+    font: var(--text-body);
+    color: var(--color-light-muted-on-dark);
+  }
+  @media (max-width: 1023px) {
+    .reel-result__inner {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: var(--space-36);
+      width: calc(100% - 2 * var(--space-36));
+    }
+  }
+  @media (max-width: 767px) {
+    .reel-result__inner {
+      grid-template-columns: minmax(0, 1fr);
+      width: calc(100% - 2 * var(--gutter));
+      padding-block: var(--space-36);
+    }
+    .reel-result__reel {
+      width: 72%;
+      margin-inline: auto;
+    }
+  }
+</style>

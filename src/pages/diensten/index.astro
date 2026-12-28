@@ -14,7 +14,7 @@ import { breadcrumbs, itemList } from '../../lib/schema';
 import { getServices, getTeaserServices, getProjects, serviceHref, servicePages } from '../../lib/content';
 
 // Diensten overview: no Figma page. Three blocks, one per main service (the same three as on home), each with
-// what it includes and two buttons, to a page or to its own part of one. Everything else is one line under them, then the latest projects.
+// what it includes and two buttons, each to its own page. Everything else is one line under them, then the latest projects.
 const services = await getServices();
 const about: Record<string, { lead: string; includes: string[] }> = {
   'social-media': {

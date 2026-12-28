@@ -36,7 +36,7 @@ export const legal = [
 ];
 
 /** The yellow scrolling strip: the same names as the buttons on the service cards (servicePages in lib/content.ts), plus Huisstijl. Mixed on purpose: no two of the same kind side by side. */
-export const serviceTicker = ['Webshops', 'Foto', 'Socials beheer', 'Websites', 'Video', 'Huisstijl', 'Advertenties'];
+export const serviceTicker = ['Webshops', 'Fotografie', 'Socials beheer', 'Websites', 'Videografie', 'Huisstijl', 'Advertenties'];
 
 /** Review pages (noindex): plain page loads instead of Swup, and left out of the sitemap. */
 export const reviewPages = ['/styleguide', '/components', '/sections', '/widgets'];

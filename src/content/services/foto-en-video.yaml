@@ -60,7 +60,7 @@ page:
         - Geen stockfoto’s, maar je eigen spullen en je eigen zaak. We komen bij je langs en fotograferen wat jij maakt of verkoopt.
         - Je gebruikt de foto’s op je website, in je webshop en op je socials.
       actions:
-        - { label: Ik wil foto’s, href: '#contact' }
+        - { label: Meer over fotografie, href: /diensten/foto }
         - { label: Bekijk Kaasloods28, href: '/projecten/kaasloods28', variant: secondary }
       photo: { image: ../../assets/images/case/kaasloods28/foto-DSC01593.jpg, alt: Bierpakket van Othmar op een tafel in de winkel van Kaasloods28 }
     - type: split
@@ -70,7 +70,7 @@ page:
         - Een bedrijfsvideo, een aftermovie of korte video’s. Wij bedenken wat we filmen, komen langs en monteren alles zelf.
         - Filmen kan ook met een drone. Bij Starcars en Coffee zie je zo in één keer het hele terrein vol Mercedessen.
       actions:
-        - { label: Ik wil een video, href: '#contact' }
+        - { label: Meer over videografie, href: /diensten/video }
         - { label: Bekijk Starcars en Coffee, href: '/projecten/starcars-en-coffee-2025', variant: secondary }
       mediaSide: left
       photo: { image: ../../assets/images/case/starcars-2025/luchtfoto.jpg, alt: Dronebeeld van een weiland vol geparkeerde Mercedessen en bezoekers }

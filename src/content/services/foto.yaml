@@ -1,0 +1,61 @@
+# Foto: short page behind the "Fotografie" button. No Figma page.
+order: 5
+label: Fotografie
+summary: Foto’s van je producten, je zaak en je werk, ook met drone.
+page:
+  breadcrumb: Fotografie
+  title: Fotografie
+  metaTitle: Fotografie in Emmen, voor bedrijf en product
+  description: Foto’s laten maken van je producten, je zaak of je werk? Flits uit Emmen komt langs, fotografeert en bewerkt alles zelf. Ook automotive en dronefoto’s.
+  intro:
+    - Geen stockfoto’s, maar je eigen producten, je eigen zaak en je eigen werk. Wij komen langs, maken de foto’s en bewerken ze.
+  heroMedia:
+    type: photoFan
+    photos: # the first one starts in the centre; none of these are in the home slider
+      - ../../assets/images/services/fotografie/urus-wasbox.jpg
+      - ../../assets/images/services/fotografie/foodtruck.jpg
+      - ../../assets/images/services/fotografie/raam-plaatsen.jpg
+      - ../../assets/images/services/fotografie/bmw-rijdend.jpg
+      - ../../assets/images/services/fotografie/golden-goat.jpg
+      - ../../assets/images/services/fotografie/graafmachine.jpg
+      - ../../assets/images/services/fotografie/bar-berken.jpg
+  blocks:
+    - type: features
+      title: Wat we fotograferen
+      lead: Je gebruikt de foto’s op je website, in je webshop en op je socials.
+      variant: services
+      items:
+        - { icon: box, title: Producten, text: 'Van een fles wijn tot een kaaswiel. Bij jou in de winkel, met jouw spullen eromheen.' }
+        - { icon: briefcase, title: Je zaak en je werk, text: 'De winkel, de werkplaats of een klus op locatie. Van boven kan ook, met een drone.' }
+        - { icon: camera, title: Auto’s en evenementen, text: 'Een auto rijdend of in de showroom, of de sfeer op je evenement.' }
+    - type: gallery
+      title: Foto’s die wij maakten
+      ticker: [Producten, Automotive, Bedrijven, Dronebeelden]
+      images: # none of these are in the home slider either
+        - { image: ../../assets/images/services/fotografie/gele-bekleding.jpg, alt: Iemand maakt de gele leren bekleding van een auto schoon }
+        - { image: ../../assets/images/services/fotografie/porsche.jpg, alt: 'Rode Porsche Targa op een zonnige dag, een vrijwilliger praat met de bestuurder' }
+        - { image: ../../assets/images/services/fotografie/espresso.jpg, alt: Espresso loopt in een zwart kopje }
+        - { image: ../../assets/images/services/fotografie/wals.jpg, alt: Wals op een weg tussen oranje herfstbomen }
+        - { image: ../../assets/images/services/fotografie/lens-cleaner.jpg, alt: Witte fles lens cleaner van Seesoo tussen stenen en rode bloemen }
+        - { image: ../../assets/images/services/fotografie/lamborghini-hoes.jpg, alt: Lamborghini onder een zwarte hoes in een donkere werkplaats }
+        - { image: ../../assets/images/services/fotografie/slager.jpg, alt: Slager van Plus kruidt een rollade }
+        - { image: ../../assets/images/services/fotografie/bier-inschenken.jpg, alt: Bier wordt ingeschonken in een glas van Hertog Jan }
+    - type: split
+      title: Een nieuwe website, zonder één stockfoto
+      body:
+        - Rik begon een kaaswinkel in Coevorden. Wij kwamen langs en fotografeerden de kaas, de schappen en Rik zelf.
+        - Er staan nu 14 eigen foto’s op de homepage van Kaasloods28. Zo zie je online wat je in de winkel krijgt.
+      actions:
+        - { label: Ik wil ook foto’s, href: '#contact' }
+        - { label: Bekijk Kaasloods28, href: /projecten/kaasloods28, variant: secondary }
+      photo: { image: ../../assets/images/case/kaasloods28/foto-DSC01457.jpg, alt: Drie kaaswielen op elkaar in de winkel van Kaasloods28 }
+    - type: faq
+      title: Vragen over foto’s
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Waarom geen stockfoto’s?, answer: 'Stockfoto’s laten je website er goedkoop, onpersoonlijk en plat uitzien. En iedereen kan ze gebruiken, ook je concurrent. Met eigen foto’s zien klanten jouw zaak, jouw mensen en jouw werk.' }
+        - { question: Maken jullie ook dronefoto’s?, answer: 'Ja. Van boven zie je in één keer je hele pand of terrein. Dat wisselen we af met foto’s van dichtbij.' }
+        - { question: Wat kost een fotoshoot?, answer: 'Dat hangt af van hoeveel we fotograferen en hoe lang we bezig zijn. Na het eerste gesprek krijg je een duidelijke offerte.' }
+    - type: contact
+      title: Wat mogen we fotograferen?
+      lead: Vertel kort wat je op de foto wilt en waar je zit. We nemen binnen een werkdag contact met je op.

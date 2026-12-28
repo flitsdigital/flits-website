@@ -1,0 +1,83 @@
+---
+import type { ImageMetadata } from 'astro';
+import Heading from '../atoms/Heading.astro';
+import Reel from '../molecules/Reel.astro';
+
+interface Props {
+  items: { client: string; title: string; text: string; image: ImageMetadata; alt: string; video: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<!-- Video ads we made: the video next to the idea behind it -->
+<div class="video-ads">
+  {
+    items.map((item) => (
+      <article class="video-ad">
+        <Reel image={item.image} alt={item.alt} video={item.video} label={`Videoadvertentie van ${item.client}`} button="low" />
+        <div class="video-ad__text">
+          <p class="video-ad__client">{item.client}</p>
+          <Heading as="h3" size="24">{item.title}</Heading>
+          <p>{item.text}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .video-ads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+    width: var(--grid-width);
+    margin-inline: auto;
+  }
+  .video-ad {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-24);
+    padding: var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--color-light-0);
+  }
+  .video-ad__text {
+    display: grid;
+    gap: var(--space-12);
+    padding: 0 var(--space-12) var(--space-12) 0;
+    font: var(--text-body-m-medium);
+    color: var(--color-dark-800);
+  }
+  .video-ad__client {
+    font: var(--text-body);
+    opacity: 0.8;
+  }
+  .video-ad__text :global(h3) {
+    color: var(--color-dark-900);
+  }
+  @media (max-width: 1199px) {
+    .video-ad {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .video-ad__text {
+      padding: 0 var(--space-8) var(--space-12);
+    }
+  }
+  @media (max-width: 767px) {
+    .video-ads {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-12);
+      width: calc(100% - 2 * var(--gutter));
+    }
+    .video-ad {
+      gap: var(--space-16);
+      padding: var(--space-12);
+    }
+    .video-ad__text {
+      font: var(--text-body);
+    }
+  }
+</style>

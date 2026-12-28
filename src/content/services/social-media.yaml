@@ -14,45 +14,49 @@ page:
     - Wij bedenken, filmen en plaatsen korte video’s en posts voor Instagram, Facebook en TikTok. Jij runt je bedrijf, wij zorgen dat het online te zien is.
   heroMedia:
     type: videoFan
-    videos: # Bunny Stream (library "Flits Video's"); the first one starts in the centre
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/thumbnail.jpg } # KOFFIEKOETS1V2SUB
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/2d7e77ab-ac28-491e-a60b-af1e3c78bce9/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/2d7e77ab-ac28-491e-a60b-af1e3c78bce9/thumbnail.jpg } # SHORT1_MAMBOWOOD
+    videos: # Bunny Stream (library "Flits Video's"); the first one starts in the centre; keep videos of the same client apart, also across the end
+      - { src: /videos/koops-bmw-m5.mp4, poster: /videos/koops-bmw-m5.jpg }
+      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg } # Plus (1), the Sinterklaas letters
       - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c96de742-f9eb-4dd4-8428-0d1b17f462f8/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c96de742-f9eb-4dd4-8428-0d1b17f462f8/thumbnail.jpg } # JLHOOGWERKER
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9ddf0417-c9a8-43db-a9d3-388330bcc2fb/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9ddf0417-c9a8-43db-a9d3-388330bcc2fb/thumbnail.jpg } # VUURBOOM_CTA3_V1
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/a8551b63-1496-44c7-8467-8a578ced11d0/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/a8551b63-1496-44c7-8467-8a578ced11d0/thumbnail.jpg } # ME6 V2
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c7386eb0-ab74-4bbf-a2f4-970e5306011c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c7386eb0-ab74-4bbf-a2f4-970e5306011c/thumbnail.jpg } # YippieFinal
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/e751201a-6e0e-46d6-9cd8-0bfa2a928836/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/e751201a-6e0e-46d6-9cd8-0bfa2a928836/thumbnail.jpg } # MENGESBLURRED
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/7d4b89bb-229e-414a-b55a-a2ee29a4852b/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/7d4b89bb-229e-414a-b55a-a2ee29a4852b/thumbnail.jpg } # S8
+      - { src: /videos/tcp-ram.mp4, poster: /videos/tcp-ram.jpg }
+      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c26efc1b-7f1f-4e72-992e-d0038c1ac7c9/thumbnail.jpg } # KOFFIEKOETS1V2SUB
+      - { src: /videos/prefab-operator.mp4, poster: /videos/prefab-operator.jpg }
+      - { src: /videos/motor-warmdraaien.mp4, poster: /videos/motor-warmdraaien.jpg }
+      - { src: /videos/vloerverwarming.mp4, poster: /videos/vloerverwarming.jpg }
+      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/037b323c-5f46-4aae-b585-37486e1e0178/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/037b323c-5f46-4aae-b585-37486e1e0178/thumbnail.jpg } # YOURCOACHVID2
       - { src: https://vz-c3a5e4d9-74d.b-cdn.net/914f96d2-fc04-410a-8897-7229e44bb115/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/914f96d2-fc04-410a-8897-7229e44bb115/thumbnail.jpg } # KOFFIEKOETS2V2SUB
       - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9bd71abe-b129-4313-b204-88b4965e803f/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9bd71abe-b129-4313-b204-88b4965e803f/thumbnail.jpg } # MECARCLEANING1
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/4d06f8a3-7f3f-4377-ac37-c3eaaf2664f2/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/4d06f8a3-7f3f-4377-ac37-c3eaaf2664f2/thumbnail.jpg } # SHORT3_MAMBOWOOD
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/037b323c-5f46-4aae-b585-37486e1e0178/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/037b323c-5f46-4aae-b585-37486e1e0178/thumbnail.jpg } # YOURCOACHVID2
+      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/c7386eb0-ab74-4bbf-a2f4-970e5306011c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/c7386eb0-ab74-4bbf-a2f4-970e5306011c/thumbnail.jpg } # YippieFinal
+      - { src: /videos/scania-motor.mp4, poster: /videos/scania-motor.jpg }
+      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/e751201a-6e0e-46d6-9cd8-0bfa2a928836/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/e751201a-6e0e-46d6-9cd8-0bfa2a928836/thumbnail.jpg } # MENGESBLURRED
       - { src: https://vz-c3a5e4d9-74d.b-cdn.net/e617fda2-107f-4ab4-bf66-99fedff55b1b/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/e617fda2-107f-4ab4-bf66-99fedff55b1b/thumbnail.jpg } # KOFFIEKOETS4V2SUB
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/2f1e77f2-5b53-4821-a461-f0995691dbef/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/2f1e77f2-5b53-4821-a461-f0995691dbef/thumbnail.jpg } # SHORT4_MAMBOWOOD
-      - { src: https://vz-c3a5e4d9-74d.b-cdn.net/01e8e5cc-7357-418d-9e07-52d798a1799c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/01e8e5cc-7357-418d-9e07-52d798a1799c/thumbnail.jpg } # SHORT5_MAMBOWOOD
+      - { src: /videos/de-roo-riool.mp4, poster: /videos/de-roo-riool.jpg }
   blocks:
-    - type: features
-      title: Misschien herken je dit wel...
-      lead: De meeste ondernemers weten dat ze iets met social media moeten. Het lukt alleen zelden om het vol te houden.
-      items:
-        - { icon: quote, title: Je hebt geen tijd voor social media, text: Klanten en offertes gaan voor. Filmen schiet er altijd bij in. }
-        - { icon: quote, title: 'Je post wel eens iets, maar er gebeurt niks', text: 'Drie likes, waarvan één van je moeder.' }
-        - { icon: quote, title: Je bedrijf heeft online nog geen gezicht, text: 'Klanten zien je producten voorbijkomen, maar niet wie erachter zit.' }
-    - type: logoFan
-      proof: '{clients} bedrijven gingen je al voor!' # {clients} = clients in data/site.ts
-      cta: { label: 'Ja, ik herken mezelf hierin...', href: '#contact' }
-    - type: behindTheScenes
-      title: Een kijkje achter de schermen
-    - type: split
-      eyebrow: Wat houdt social media in?
-      title: Korte video's die mensen laten stoppen met scrollen
+    - type: reel # views per channel: apps on 2026-12-27 (318K, 167,9K, 287K), rounded down to 5.000 (485 comments: overview of 2025-06-12); 105 link clicks: Meta
+      title: 770.000+ keer bekeken, met één video
       body:
-        - Je concurreert online niet met de zaak verderop. Je concurreert met memes, kattenfilmpjes en de vakantiefoto's van iemands neef. Allemaal in dezelfde feed, allemaal binnen één duim-swipe. Daarom maken wij staande video's van 15 tot 60 seconden die in de eerste seconde laten zien waarom iemand moet blijven kijken.
-        - Het liefst zetten we jou als eigenaar voor de camera, want mensen kopen graag van iemand die ze kennen. Wil je dat liever niet? Dan presenteert een van je medewerkers.
-      actions:
-        - { label: Ik heb interesse!, href: '#contact' }
-      phones:
-        - { screen: ../../assets/website/screen-2.png, x: 130, y: 136, width: 435 }
+        - Iemand met net een rijbewijs appt JHL Automotive over een ‘klein’ budget van 50.000 euro, en krijgt een C63 AMG van 500 pk te zien. Een grap natuurlijk, want niemand met een vers rijbewijs rijdt daar bij JHL mee weg.
+        - Toch reageerden er honderden mensen op. Daardoor liet het algoritme de video aan steeds meer mensen zien, en ruim 100 van hen klikten door naar de website van JHL.
+      image: ../../assets/images/services/socials/jhl-reel.jpg
+      alt: 'Man van JHL Automotive kijkt op zijn telefoon tussen de auto’s, met een appje in beeld over een klein budget van 50k'
+      video: /videos/jhl-klein-budget.mp4
+      views: 770.000+
+      stats:
+        - { value: '315.000+', label: op Instagram }
+        - { value: '165.000+', label: op TikTok }
+        - { value: '285.000+', label: op Facebook }
+    - type: posters
+      title: Ook de posts maken we
+      lead: Met foto’s die we zelf maken, in jouw huisstijl.
+      slider: true
+      items:
+        - { image: ../../assets/images/services/socials/frank-tolkastje.jpg, alt: 'Post van Frank van der Laan: Let op! Is jouw tolkastje al ingebouwd?' }
+        - { image: ../../assets/images/services/socials/oldenziel-review.jpg, alt: 'Post van Oldenziel met een review van een klant: Erg tevreden!' }
+        - { image: ../../assets/images/services/socials/jhl-g-klasse.jpg, alt: 'Post van JHL Automotive over een Brabus G700 Widestar G-klasse' }
+        - { image: ../../assets/images/services/socials/bandenactie.jpg, alt: 'Post over een bandenactie: Rij jij op de juiste banden?' } # typo in the original post fixed
+        - { image: ../../assets/images/services/socials/raycruiting-raymond.jpg, alt: 'Post van Raycruiting: Even voorstellen, Raymond' }
+        - { image: ../../assets/images/services/socials/m-peters-kozijnen.jpg, alt: 'Post van M. Peters: 3 weetjes over kunststof kozijnen!' }
+        - { image: ../../assets/images/services/socials/zomer-autowassen.jpg, alt: 'Post: De zomer komt er aan! Wat betekent dat voor jouw auto?' } # typo in the original post fixed
     - type: features
       title: Wat we voor je doen
       lead: Van het plan tot de post die online staat. Je kiest zelf of we alleen maken, of ook plaatsen en beheren.
@@ -69,20 +73,16 @@ page:
         - { image: ../../assets/steps/onderzoek-laptop.jpg, title: Onderzoek, text: 'Waar staat je bedrijf in de markt, wat doet de concurrentie en hoe kunnen we hiervan leren?' }
         - { image: ../../assets/steps/ideeen.jpg, title: Ideeën op papier, text: 'We schrijven de ideeën en scripts uit en bespreken ze met je, voordat we gaan filmen.' }
         - { image: ../../assets/steps/opnamedag.jpg, title: Opnamedag, text: 'We komen langs met camera, licht en een plan.' }
-    - type: projects
-      title: Short form content
-      ticker: [Short form content]
-      projectType: Video
-    - type: split
-      id: advertenties
-      title: Advertenties voor mensen die je nog niet kennen
-      body:
-        - Een gewone post zien vooral je volgers. Met een advertentie bereik je ook nieuwe mensen, in de plaatsen die jij kiest.
-        - Voor RPM Edelmetaal maakten we advertenties voor de Goudtour. Een klik kost daar € 0,20.
-      actions:
-        - { label: Ik wil adverteren, href: '#contact' }
-        - { label: Bekijk RPM Edelmetaal, href: '/projecten/rpm-edelmetaal', variant: secondary }
-      photo: { image: ../../assets/images/projects/rpm-edelmetaal-goud.jpg, alt: Goudbaren en een platinabaar op een zwarte ondergrond }
+        - { image: ../../assets/steps/montage.jpg, title: Montage, text: 'We knippen de beelden tot korte video’s, met ondertiteling en geluid.' }
+        - { image: ../../assets/steps/akkoord.jpg, title: Jouw akkoord, text: 'Je krijgt de video’s in onze WhatsApp-groep. Wil je iets anders? Dan passen we het aan.' }
+        - { image: ../../assets/steps/plaatsen.jpg, title: Plaatsen op socials, text: 'Na je akkoord zetten we de video’s op Facebook, TikTok en Instagram.' }
+        - { image: ../../assets/steps/hoera.jpg, title: Zorgeloos genieten, text: 'Hoera! Je bent nu online zichtbaar voor bestaande én nieuwe klanten. Wij doen de rest.', cta: { label: Ik wil starten, href: '#contact' } }
+    - type: review
+      title: Dit zegt Luca van JHL
+      lead: Voor JHL maken we de video’s en posts.
+      image: ../../assets/images/services/filmen-bij-sportwagens.jpg
+      alt: Een van ons filmt tussen de sportwagens in een showroom
+      review: jhl-automotive
     - type: faq
       title: Vragen die we vaak krijgen
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.

@@ -110,6 +110,12 @@ export function initRadialSliders(scope: PageScope) {
       render();
     };
 
+    // The item a running step goes to. The one it leaves is marked right away, not only once it is past the centre,
+    // so its buttons can fade out as it sets off (video fan).
+    const isTarget = (i: number) => Math.abs(wrapCentered(i * step + target, loop)) < step / 2;
+    const markLeaving = (el: HTMLElement, i: number) =>
+      el.toggleAttribute('data-radial-slider-leaving', !!stepping && el.hasAttribute('data-radial-slider-active') && !isTarget(i));
+
     const render = () => {
       items.forEach((el, i) => {
         const s = wrapCentered(i * step + state.offset, loop);
@@ -122,6 +128,7 @@ export function initRadialSliders(scope: PageScope) {
         const active = Math.abs(s) < step / 2;
         if (active === el.hasAttribute('data-radial-slider-active')) return;
         el.toggleAttribute('data-radial-slider-active', active);
+        markLeaving(el, i);
         // A video stops once its item leaves the centre (video fan)
         if (!active) el.querySelectorAll('video').forEach((v) => v.pause());
         // A clone is only usable (e.g. its play button) while it is the centre item
@@ -239,7 +246,7 @@ export function initRadialSliders(scope: PageScope) {
     const playNext = () => {
       const playing = items.map((el) => el.querySelector('video')).find((v) => v && !v.paused && !v.ended);
       if (!playing) return;
-      const next = items.find((_, i) => Math.abs(wrapCentered(i * step + target, loop)) < step / 2);
+      const next = items.find((_, i) => isTarget(i));
       const video = next?.querySelector('video');
       if (!next || !video || video === playing) return;
       const { muted } = playing;
@@ -261,6 +268,7 @@ export function initRadialSliders(scope: PageScope) {
         onUpdate: render,
         onComplete: () => (stepping = null),
       });
+      items.forEach(markLeaving);
     };
     wrap.querySelector('[data-radial-slider-prev]')?.addEventListener('click', () => go(-1));
     wrap.querySelector('[data-radial-slider-next]')?.addEventListener('click', () => go(1));

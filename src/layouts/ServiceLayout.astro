@@ -1,13 +1,24 @@
 ---
 import { clients } from '../data/site';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import PageLayout from './PageLayout.astro';
 import Button from '../components/atoms/Button.astro';
+import Text from '../components/atoms/Text.astro';
 import Eyebrow from '../components/molecules/Eyebrow.astro';
+import BunnyPlayerAdvanced from '../components/molecules/BunnyPlayerAdvanced.astro';
+import SectionHeader from '../components/molecules/SectionHeader.astro';
+import CaseGallery from '../components/sections/CaseGallery.astro';
+import CaseTestimonial from '../components/sections/CaseTestimonial.astro';
+import PosterRow from '../components/sections/PosterRow.astro';
+import PosterSlider from '../components/sections/PosterSlider.astro';
+import ReelResult from '../components/sections/ReelResult.astro';
+import ResultCards from '../components/sections/ResultCards.astro';
 import PhoneMockup from '../components/molecules/PhoneMockup.astro';
 import HeroPage from '../components/sections/HeroPage.astro';
 import ImageFan from '../components/sections/ImageFan.astro';
+import VideoAds from '../components/sections/VideoAds.astro';
 import VideoFan from '../components/sections/VideoFan.astro';
+import VideoPicker from '../components/sections/VideoPicker.astro';
 import PhotoPhone from '../components/sections/PhotoPhone.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
 import LogoFan from '../components/sections/LogoFan.astro';
@@ -41,6 +52,11 @@ const projects = await getProjects();
 const sharedFaqs = (await inFileOrder('faqs')).filter((f) => f.data.services.some((s) => s.id === serviceId)).map((f) => f.data);
 const faqs = page.blocks.flatMap((b) => (b.type === 'faq' ? [b] : []))[0]?.items ?? sharedFaqs;
 const media = page.heroMedia;
+const reviewOf = async (id: string) => {
+  const review = await getEntry('reviews', id);
+  if (!review) throw new Error(`Unknown review "${id}" on ${path} (see src/content/reviews.json)`);
+  return review;
+};
 const schema = [
   breadcrumbs(crumbs.map((c) => ({ name: c.label, path: c.href ?? path }))),
   serviceNode({ path, name: label, description: page.description }),
@@ -53,9 +69,19 @@ const schema = [
     {media?.type === 'videoFan' && <VideoFan slot="media" videos={media.videos} />}
     {media?.type === 'photoPhone' && <PhotoPhone slot="media" photo={media.photo} alt={media.alt} screen={media.screen} />}
     {media?.type === 'photoFan' && <ImageFan slot="media" images={media.photos} />}
+    {media?.type === 'posters' && <div slot="media" class="service-posters"><PosterRow items={media.items} eager /></div>}
+    {media?.type === 'video' && <div slot="media" class="service-video"><div class="service-video__frame"><BunnyPlayerAdvanced src={media.video.src} poster={media.video.poster} eager /></div>{media.caption && (
+      <div class="service-video__caption">
+        <div class="service-video__text">
+          <Text size="l">{media.caption.title}</Text>
+          <Text size="desc">{media.caption.text}</Text>
+        </div>
+        <Button href={media.caption.cta.href}>{media.caption.cta.label}</Button>
+      </div>
+    )}</div>}
   </HeroPage>
   {
-    page.blocks.map((block) => {
+    page.blocks.map(async (block) => {
       switch (block.type) {
         case 'features':
           return <FeatureGrid title={block.title} lead={block.lead} features={block.items} variant={block.variant} />;
@@ -82,6 +108,39 @@ const schema = [
           return <ProcessSteps title={block.title} lead={block.lead} steps={block.items} />;
         case 'projects':
           return <ProjectsGrid title={block.title} ticker={block.ticker} projects={featured(projects, { type: block.projectType })} />;
+        case 'gallery':
+          return <CaseGallery title={block.title} ticker={block.ticker} images={block.images.map((i) => i.image)} alt={(img) => block.images.find((i) => i.image.src === img.src)?.alt ?? ''} />;
+        case 'posters':
+          return (
+            <section class="service-block">
+              <SectionHeader title={block.title} lead={block.lead}>
+                {block.actions.length > 0 && <Fragment slot="actions">{block.actions.map((a) => <Button href={a.href} variant={a.variant}>{a.label}</Button>)}</Fragment>}
+              </SectionHeader>
+              {block.slider ? <PosterSlider items={block.items} label={block.title} /> : <PosterRow items={block.items} ratio={block.ratio} />}
+            </section>
+          );
+        case 'results':
+          return <ResultCards title={block.title} lead={block.lead} items={block.items} />;
+        case 'videoAds':
+          return (
+            <section class="service-block">
+              <SectionHeader title={block.title} lead={block.lead} span={10} />
+              <VideoAds items={block.items} />
+            </section>
+          );
+        case 'reel':
+          return <ReelResult title={block.title} body={block.body} image={block.image} alt={block.alt} video={block.video} views={block.views} stats={block.stats} />;
+        case 'videos':
+          return (
+            <section class="service-videos">
+              <SectionHeader title={block.title} lead={block.lead}>
+                {block.actions.length > 0 && <Fragment slot="actions">{block.actions.map((a) => <Button href={a.href} variant={a.variant}>{a.label}</Button>)}</Fragment>}
+              </SectionHeader>
+              {[2, 3].includes(block.videos.length) ? <VideoPicker videos={block.videos} /> : <VideoFan videos={block.videos} />}
+            </section>
+          );
+        case 'review':
+          return <CaseTestimonial title={block.title} lead={block.lead} image={block.image} alt={block.alt} review={await reviewOf(block.review)} />;
         case 'faq':
           return <FaqSection title={block.title} lead={block.lead} faqs={faqs} />;
         case 'contact':
@@ -90,3 +149,56 @@ const schema = [
     })
   }
 </PageLayout>
+
+<style>
+  .service-video {
+    width: var(--span-10);
+    margin: 0 auto var(--section-space-l);
+  }
+  .service-video__frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  :global(.case-gallery):has(+ :global(.split)) {
+    margin-bottom: 0; /* the split brings its own space */
+  }
+  .service-posters {
+    margin-bottom: var(--section-space-m);
+  }
+  .service-block {
+    padding-bottom: var(--section-space-m);
+  }
+  /* the heading belongs to the photos below it */
+  .service-block > :global(.section-header--spaced) {
+    padding-bottom: var(--space-36);
+  }
+  @media (max-width: 767px) {
+    .service-block > :global(.section-header--spaced) {
+      padding-bottom: var(--space-24);
+    }
+    .service-video {
+      width: var(--grid-width);
+    }
+  }
+  .service-video__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16) var(--space-32);
+    margin-top: var(--space-24);
+  }
+  .service-video__caption :global(.btn) {
+    flex: none;
+  }
+  .service-video__text {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 40rem;
+  }
+  @media (max-width: 767px) {
+    .service-video__caption {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

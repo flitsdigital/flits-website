@@ -6,6 +6,7 @@ import Prose from '../atoms/Prose.astro';
 import BunnyPlayerAdvanced from '../molecules/BunnyPlayerAdvanced.astro';
 import CaseGallery from './CaseGallery.astro';
 import VideoFan from './VideoFan.astro';
+import VideoPicker from './VideoPicker.astro';
 import { serviceTicker } from '../../data/site';
 
 type Text = { title: string; body: string[] };
@@ -66,6 +67,8 @@ for (const block of blocks) {
         </section>
       ) : 'gallery' in group ? (
         <CaseGallery title={group.gallery.title} ticker={serviceTicker} images={group.gallery.images} alt={alt} />
+      ) : group.videos.length === 2 ? (
+        <VideoPicker videos={group.videos} />
       ) : (
         <VideoFan videos={group.videos} />
       ),

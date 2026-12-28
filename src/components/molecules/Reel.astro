@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Mp4 in public/videos: plays in the reel (scripts/reel-player.ts). */
+  video?: string;
+  /** For screen readers: which video the play button starts. */
+  label?: string;
+  /** On the reel itself, like the app shows it. */
+  views?: string;
+  /** Play button above or below the middle, when the cover has text there. */
+  button?: 'high' | 'low';
+}
+
+const { image, alt, video, label = 'Video', views, button } = Astro.props;
+---
+
+<!-- One upright video that starts on a click, with sound -->
+<figure class:list={['reel', button && `reel--${button}`]} data-reel-player={video ? '' : undefined}>
+  <Image src={image} alt={alt} widths={[480, 720]} sizes="(max-width: 767px) 62vw, (max-width: 1023px) 34vw, 23vw" quality={88} />
+  {
+    video && (
+      <>
+        <video src={video} preload="none" playsinline tabindex="-1" />
+        <button type="button" aria-label={`${label} afspelen, met geluid`}>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12V5.01109C6 4.05131 7.03685 3.4496 7.87017 3.92579L14 7.42855L20.1007 10.9147C20.9405 11.3945 20.9405 12.6054 20.1007 13.0853L14 16.5714L7.87017 20.0742C7.03685 20.5503 6 19.9486 6 18.9889V12Z" fill="currentColor"></path></svg></span>
+        </button>
+      </>
+    )
+  }
+  {
+    views && (
+      <figcaption>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
+        {views}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .reel {
+    position: relative;
+    margin: 0;
+  }
+  .reel :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .reel video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    outline: none;
+    visibility: hidden;
+  }
+  .reel video:fullscreen {
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .reel button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-light-0);
+    cursor: pointer;
+  }
+  .reel--high button {
+    padding-bottom: 45%;
+  }
+  .reel--low button {
+    align-items: end;
+    padding-bottom: var(--space-16);
+  }
+  .reel button span {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-overlay-light-10);
+    border-radius: 50%;
+    background: rgb(20 0 22 / 0.55);
+    transition: transform 0.2s;
+  }
+  .reel--low button span {
+    width: 3.25rem;
+  }
+  .reel button:hover span {
+    transform: scale(1.08);
+  }
+  .reel button svg {
+    width: 1.75rem;
+  }
+  .reel figcaption {
+    pointer-events: none;
+  }
+  /* playing: the browser's controls take over, and nothing lies on top of them */
+  .reel[data-playing] video {
+    visibility: visible;
+  }
+  .reel[data-playing] button,
+  .reel[data-playing] figcaption {
+    display: none;
+  }
+  .reel figcaption {
+    position: absolute;
+    left: var(--space-16);
+    bottom: var(--space-16);
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+    border-radius: 100vw;
+    background: var(--color-brand-500);
+    color: var(--color-dark-900);
+    font: var(--text-body-m);
+  }
+  .reel svg {
+    width: 1.25rem;
+  }
+</style>

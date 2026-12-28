@@ -4,6 +4,7 @@ import Text from '../atoms/Text.astro';
 import Ticker from './Ticker.astro';
 
 interface Props {
+  /** A \n in the title or lead starts a new line; [text](https://…) in the lead becomes a link to another site. */
   title: string;
   ticker?: string[];
   lead?: string;
@@ -30,6 +31,15 @@ const {
   spaced = true,
   class: className,
 } = Astro.props;
+
+const titleLines = title.split('\n');
+// Each line in pieces: plain text, or a link
+const leadLines = (lead?.split('\n') ?? []).map((line) =>
+  line.split(/(\[[^\]]+\]\(https:[^)]+\))/).map((part) => {
+    const [, text, href] = part.match(/^\[([^\]]+)\]\((https:[^)]+)\)$/) ?? [];
+    return { text: text ?? part, href };
+  }),
+);
 ---
 
 <!-- Ticker or eyebrow, then title + lead (16px apart), then optional actions -->
@@ -41,8 +51,8 @@ const {
     {ticker && <Ticker items={ticker} class="section-header__ticker" />}
     <slot name="eyebrow" />
     <div class="section-header__copy">
-      <Heading as="h2" size="64">{title}</Heading>
-      {lead && <Text size="l" tone="secondary" class:list={{ 'section-header__lead--soft': softLead }}>{lead}</Text>}
+      <Heading as="h2" size="64">{titleLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</Heading>
+      {lead && <Text size="l" tone="secondary" class:list={{ 'section-header__lead--soft': softLead }}>{leadLines.map((line, i) => <>{i > 0 && <br />}{line.map((part) => (part.href ? <a href={part.href} target="_blank" rel="noopener">{part.text}</a> : part.text))}</>)}</Text>}
     </div>
   </div>
   {Astro.slots.has('actions') && <div class="section-header__actions"><slot name="actions" /></div>}
@@ -75,6 +85,14 @@ const {
     display: grid;
     width: 100%;
     gap: var(--space-16);
+  }
+  .section-header__copy a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .section-header__copy a:hover {
+    text-decoration-thickness: 2px;
   }
   .section-header :global(.section-header__lead--soft) {
     opacity: 0.8;

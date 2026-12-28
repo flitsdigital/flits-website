@@ -1,0 +1,169 @@
+---
+import BunnyPlayer from '../molecules/BunnyPlayer.astro';
+
+interface Props {
+  /** Two or three upright Bunny videos, from left to right. */
+  videos: { src: string; poster: string; title?: string }[];
+}
+
+const { videos } = Astro.props;
+const places = videos.length === 2 ? [-1, 1] : [-1, 0, 1];
+---
+
+<!-- Upright videos fanned out like cards; the fan opens while scrolling in. Press one and it comes forward,
+     straight and larger, and plays with sound; the others stop and slide behind it. With three, the chosen one
+     trades places with the middle one (scripts/video-picker.ts). --home is a card's own spot, --at where it is now. -->
+<div class:list={['video-picker', videos.length === 3 && 'video-picker--three']} data-video-picker>
+  {
+    videos.map((video, i) => (
+      <div class:list={['video-picker__slot', places[i] === 0 && 'video-picker__slot--middle']} style={`--home:${places[i]};--at:${places[i]}`}>
+        <div class="video-picker__card" role="group" aria-label={video.title ?? `Video ${i + 1}`}>
+          <BunnyPlayer src={video.src} poster={video.poster} cover autoplay={false} />
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .video-picker {
+    --card: 19rem; /* 304 × 540; the chosen one still fits a laptop screen */
+    --overlap: 0rem;
+    --inward: 24%; /* two videos: how far the chosen one moves to the middle */
+    --outward: 10%; /* and how far the others move away from it */
+    --grow: 1.08;
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-48) var(--section-space-xl);
+    overflow-x: clip;
+  }
+  .video-picker__slot {
+    /* from its own spot to where it is now, in whole cards */
+    --travel: calc((var(--at) - var(--home)) * (var(--card) - var(--overlap)));
+    position: relative;
+    flex: none;
+    width: var(--card);
+  }
+  .video-picker__slot + .video-picker__slot {
+    margin-left: calc(var(--overlap) * -1);
+  }
+  .video-picker__card {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transform: translate(var(--travel), var(--drop, 0)) rotate(calc(var(--at) * 5deg));
+    transition: transform 0.65s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  .video-picker__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-overlay-dark-40);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-m) var(--ease-out);
+  }
+  /* One is chosen: it comes forward, the others lean back behind it */
+  .video-picker__slot[data-active] {
+    z-index: 2;
+  }
+  .video-picker__slot[data-active] .video-picker__card {
+    transform: translateX(calc(var(--travel) - var(--at) * var(--inward))) scale(var(--grow));
+  }
+  .video-picker:has([data-active]) .video-picker__slot:not([data-active]) .video-picker__card {
+    transform: translateX(calc(var(--travel) + var(--at) * var(--outward))) rotate(calc(var(--at) * 9deg)) scale(0.86);
+  }
+  .video-picker:has([data-active]) .video-picker__slot:not([data-active]) .video-picker__card::after {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .video-picker__slot:not([data-active]) .video-picker__card:hover {
+      transform: translateX(var(--travel)) translateY(-0.75rem) rotate(calc(var(--at) * 2deg)) scale(1.02);
+    }
+    .video-picker:has([data-active]) .video-picker__slot:not([data-active]) .video-picker__card:hover {
+      transform: translateX(calc(var(--travel) + var(--at) * (var(--outward) + 4%))) rotate(calc(var(--at) * 6deg)) scale(0.9);
+    }
+    .video-picker:has([data-active]) .video-picker__slot:not([data-active]) .video-picker__card:hover::after {
+      opacity: 0.4;
+    }
+  }
+  .video-picker__slot:not([data-active]) :global(.bunny-player__mute) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  /* Captions run through the middle, so the button and the loading ring sit at the bottom; the whole card takes the click */
+  .video-picker__card :global(:is(.bunny-player__playpause, .bunny-player__loading)) {
+    align-items: flex-end;
+    padding-bottom: var(--space-16);
+  }
+  .video-picker__card :global(.bunny-player__big-btn) {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 1.0625rem;
+    background-color: var(--color-overlay-dark-40);
+  }
+  .video-picker__card :global(.bunny-player__loading-svg) {
+    width: 3.5rem;
+  }
+
+  /* Three: the middle one lies on top, the sides a little lower */
+  .video-picker--three {
+    --overlap: 1.5rem;
+    --outward: 4%;
+  }
+  .video-picker__slot--middle {
+    z-index: 1;
+  }
+  .video-picker:has([data-active]) .video-picker__slot--middle:not([data-active]) {
+    z-index: 0;
+  }
+  .video-picker--three .video-picker__slot:not(.video-picker__slot--middle) {
+    --drop: 1.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    .video-picker--three {
+      --card: 15.5rem;
+    }
+  }
+  @media (max-width: 767px) {
+    .video-picker {
+      --card: 49vw;
+      --overlap: 7vw; /* so both fit and stay large */
+      --inward: 34%;
+      --outward: 12%;
+      --grow: 1.3;
+      padding-block: var(--space-48) var(--section-space-l);
+    }
+    /* The sides run off the screen: the middle one stays large, and there is enough left of the others to tap */
+    .video-picker--three {
+      --card: 54vw;
+      --overlap: 12vw;
+      --outward: 0%;
+      --grow: 1.12;
+    }
+  }
+
+  /* Scrolling in: from one pile to the open fan. Own properties, so it adds to the transforms above. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .video-picker__slot {
+        animation: video-picker-open linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 38%;
+      }
+    }
+  }
+  @keyframes video-picker-open {
+    from {
+      translate: calc(var(--home) * -45%) 5rem;
+      rotate: calc(var(--home) * -4deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .video-picker__card {
+      transition: none;
+    }
+  }
+</style>

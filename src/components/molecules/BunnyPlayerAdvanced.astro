@@ -6,9 +6,11 @@ interface Props {
   src: string;
   /** Bunny thumbnail, shown until the video plays. */
   poster: string;
+  /** In a hero: load the poster right away. */
+  eager?: boolean;
 }
 
-const { src, poster } = Astro.props;
+const { src, poster, eager = false } = Astro.props;
 ---
 
 <!-- Osmo "Custom Bunny HLS Player (Advanced)" (scripts/bunny-player-advanced.ts): plays with sound on click, with
@@ -30,7 +32,7 @@ const { src, poster } = Astro.props;
 >
   <div data-player-before="" class="bunny-player__before"></div>
   <video preload="auto" width="1920" height="1080" playsinline="" class="bunny-player__video"></video>
-  <img src={poster} alt="" width="1920" height="1080" loading="lazy" class="bunny-player__placeholder" />
+  <img src={poster} alt="" width="1920" height="1080" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class="bunny-player__placeholder" />
   <div class="bunny-player__dark"></div>
   <button type="button" data-player-control="playpause" class="bunny-player__playpause" aria-label="Video afspelen">
     <div class="bunny-player__big-btn">

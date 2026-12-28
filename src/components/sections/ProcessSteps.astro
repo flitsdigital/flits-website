@@ -8,7 +8,7 @@ import StepCard from '../molecules/StepCard.astro';
 interface Props {
   title: string;
   lead: string;
-  steps: { image: ImageMetadata; title: string; text: string }[];
+  steps: { image: ImageMetadata; title: string; text: string; cta?: { label: string; href: string } }[];
 }
 
 const { title, lead, steps } = Astro.props;

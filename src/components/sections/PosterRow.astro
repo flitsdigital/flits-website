@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  items: { image: ImageMetadata; alt: string }[];
+  /** Shape of every tile: posts and ads are 4/5, video stills 16/9 (two per row). */
+  ratio?: '4/5' | '16/9';
+  /** In a hero: load right away. */
+  eager?: boolean;
+}
+
+const { items, ratio = '4/5', eager = false } = Astro.props;
+const wide = ratio === '16/9';
+---
+
+<!-- Our posts, ads or video stills side by side; one row to swipe through on a phone -->
+<div class:list={['poster-row', { 'poster-row--wide': wide }]} style={`--poster-ratio:${ratio};--poster-columns:${wide ? 2 : items.length}`}>
+  {
+    items.map((item) => (
+      <Image
+        src={item.image}
+        alt={item.alt}
+        widths={wide ? [640, 960, 1280] : [400, 640, 800]}
+        sizes={wide ? '(max-width: 767px) 85vw, 46vw' : '(max-width: 767px) 72vw, 23vw'}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .poster-row {
+    display: grid;
+    grid-template-columns: repeat(var(--poster-columns), minmax(0, 1fr));
+    gap: var(--grid-gap);
+    width: var(--grid-width);
+    margin-inline: auto;
+  }
+  .poster-row :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--poster-ratio);
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+  @media (max-width: 767px) {
+    .poster-row {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(18rem, 72%);
+      gap: var(--space-12);
+      width: 100%;
+      padding-inline: calc((100% - var(--grid-width)) / 2);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: calc((100% - var(--grid-width)) / 2);
+      scrollbar-width: none;
+    }
+    .poster-row--wide {
+      grid-auto-columns: 85%;
+    }
+    .poster-row :global(img) {
+      scroll-snap-align: start;
+    }
+  }
+</style>

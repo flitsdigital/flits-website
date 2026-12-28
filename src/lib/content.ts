@@ -30,15 +30,15 @@ export const getTeaserServices = async () =>
 
 export const serviceHref = (id: string) => `/diensten/${id}`;
 
-/** The two buttons of each main service (home and /diensten): a page, or its own part of one. */
+/** The two buttons of each main service (home and /diensten), each to its own page. */
 export const servicePages: Record<string, { label: string; href: string }[]> = {
   'foto-en-video': [
-    { label: 'Foto', href: `${serviceHref('foto-en-video')}#foto` },
-    { label: 'Video', href: `${serviceHref('foto-en-video')}#video` },
+    { label: 'Fotografie', href: serviceHref('foto') },
+    { label: 'Videografie', href: serviceHref('video') },
   ],
   'social-media': [
     { label: 'Socials beheer', href: serviceHref('social-media') },
-    { label: 'Advertenties', href: `${serviceHref('social-media')}#advertenties` },
+    { label: 'Advertenties', href: serviceHref('advertenties') },
   ],
   'website-laten-maken': [
     { label: 'Websites', href: serviceHref('website-laten-maken') },

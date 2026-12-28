@@ -10,7 +10,9 @@ import { trackId } from './lib/spotify-ids';
 // so swapping a loader (e.g. to Sanity) later does not touch components.
 
 /** Bunny Stream: HLS playlist + thumbnail. With a title and upload date the case page also lists it for Google (VideoObject). */
-const video = z.object({ src: z.url(), poster: z.url(), title: z.string().optional(), uploaded: z.coerce.date().optional() });
+/** A Bunny stream, or a small mp4 with its cover in public/videos (not for the wide player with controls: Bunny only). */
+const videoFile = z.union([z.url(), z.string().startsWith('/videos/')]);
+const video = z.object({ src: videoFile, poster: videoFile, title: z.string().optional(), uploaded: z.coerce.date().optional() });
 
 /** Case studies: one Markdown file per project. Add a new .md file to publish a case. */
 const projects = defineCollection({
@@ -63,7 +65,7 @@ const projects = defineCollection({
                 text,
                 z.object({ video }),
                 z.object({ gallery: z.object({ title: z.string(), images: z.array(image()).min(2) }) }),
-                /** Video fan: Bunny videos, the first one in the centre. */
+                /** Two Bunny videos sit left and right; more become the video fan, the first one in the centre. */
                 z.object({ videos: z.array(video).min(1) }),
                 z.tuple([half, half]),
               ]),
@@ -79,7 +81,7 @@ const projects = defineCollection({
             .object({
               title: z.string(),
               lead: z.string(),
-              items: z.array(z.object({ label: z.string(), value: z.string() })).min(1).max(3),
+              items: z.array(z.object({ label: z.string(), value: z.string(), note: z.string().optional() })).min(1).max(3),
             })
             .optional(),
           /** Leave out until the client has given a quote; the section is then skipped. */
@@ -200,7 +202,7 @@ const servicePage = (image: ImageFunction) => {
         type: z.literal('steps'),
         title: z.string(),
         lead: z.string(),
-        items: z.array(z.object({ image: image(), title: z.string(), text: z.string() })).min(1),
+        items: z.array(z.object({ image: image(), title: z.string(), text: z.string(), cta: z.object({ label: z.string(), href: z.string() }).optional() })).min(1),
       }),
       z.object({
         type: z.literal('projects'),
@@ -209,6 +211,20 @@ const servicePage = (image: ImageFunction) => {
         /** Show projects of this type first (falls back to the newest). */
         projectType: z.enum(PROJECT_TYPES).optional(),
       }),
+      /** Our photos in two staggered columns; 4 or 8 of them end level. */
+      z.object({ type: z.literal('gallery'), title: z.string(), ticker: z.array(z.string()).min(1), images: z.array(z.object({ image: image(), alt: z.string() })).min(2) }),
+      /** A title with two or three videos to choose from under it, or the video fan when there are more. */
+      z.object({ type: z.literal('videos'), title: z.string(), lead: z.string(), videos: z.array(video).min(1), actions: z.array(action).default([]) }),
+      /** One client's words next to a photo (id in reviews.json). */
+      z.object({ type: z.literal('review'), title: z.string(), lead: z.string(), image: image(), alt: z.string().default(''), review: z.string() }),
+      /** Posts, ads (4/5) or video stills (16/9) next to each other. */
+      z.object({ type: z.literal('posters'), title: z.string(), lead: z.string(), ratio: z.enum(['4/5', '16/9']).default('4/5'), slider: z.boolean().default(false), items: z.array(z.object({ image: image(), alt: z.string() })).min(2), actions: z.array(action).default([]) }),
+      /** One card per client with the number we got for them. */
+      z.object({ type: z.literal('results'), title: z.string(), lead: z.string(), items: z.array(z.object({ label: z.string(), value: z.string(), note: z.string(), logo: image().optional(), spent: z.string().optional() })).min(2) }),
+      /** Video ads we made, each with the idea behind it. */
+      z.object({ type: z.literal('videoAds'), title: z.string(), lead: z.string(), items: z.array(z.object({ client: z.string(), title: z.string(), text: z.string(), image: image(), alt: z.string(), video: z.string().startsWith('/videos/') })).min(2) }),
+      /** One reel with its views and what people did next. */
+      z.object({ type: z.literal('reel'), title: z.string(), body: z.array(z.string()).min(1), image: image(), alt: z.string(), video: z.string().startsWith('/videos/').optional(), views: z.string(), stats: z.array(z.object({ value: z.string(), label: z.string() })).min(1) }),
       /** Questions come from faqs.json (tagged with the service's id), or from `items` when the page has its own. */
       z.object({ type: z.literal('faq'), title: z.string(), lead: z.string(), items: z.array(z.object({ question: z.string(), answer: z.string() })).optional() }),
       z.object({ type: z.literal('contact'), title: z.string(), lead: z.string() }),
@@ -227,6 +243,15 @@ const servicePage = (image: ImageFunction) => {
             z.object({ type: z.literal('videoFan'), videos: z.array(video).min(1), overlap: z.number().default(24) }),
             z.object({ type: z.literal('photoPhone'), photo: image(), alt: z.string().default(''), screen: image().optional(), overlap: z.number().default(106) }),
             z.object({ type: z.literal('photoFan'), photos: z.array(image()).min(1), overlap: z.number().default(106) }),
+            /** Our own ads or posts (4/5) in a row. */
+            z.object({ type: z.literal('posters'), items: z.array(z.object({ image: image(), alt: z.string() })).min(2), overlap: z.number().default(106) }),
+            /** One wide video with controls, and under it what you are looking at. */
+            z.object({
+              type: z.literal('video'),
+              video,
+              caption: z.object({ title: z.string(), text: z.string(), cta: z.object({ label: z.string(), href: z.string() }) }).optional(),
+              overlap: z.number().default(106),
+            }),
           ])
           .optional(),
         blocks: z.array(block),

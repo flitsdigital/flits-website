@@ -1,0 +1,65 @@
+# Video: short page behind the "Videografie" button. No Figma page. Short videos every month belong on social-media.yaml.
+order: 6
+label: Videografie
+summary: Bedrijfsvideo of aftermovie, ook met drone.
+page:
+  breadcrumb: Videografie
+  title: Videografie
+  metaTitle: Videografie in Emmen en Drenthe
+  description: Bedrijfsvideo of aftermovie laten maken? Flits uit Emmen bedenkt, filmt en monteert alles zelf. Ook met drone.
+  intro:
+    - Een video van je bedrijf, je evenement of je product. Wij bedenken wat we filmen, komen langs en monteren alles zelf.
+  heroMedia:
+    type: video
+    video: # Starcars en Coffee 2026
+      src: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/playlist.m3u8
+      poster: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/thumbnail.jpg
+    caption:
+      title: Starcars & Coffee 2026 Aftermovie
+      text: Voor het tweede jaar op rij filmden we de grootste Mercedes-meeting van Nederland, in Surhuisterveen. Vanaf de grond en met een drone.
+      cta: { label: Bekijk het project, href: /projecten/starcars-en-coffee }
+  blocks:
+    # The film itself (7 min 21) still has to go to Bunny; then it can play here or in the hero
+    - type: posters
+      title: Van Lamborghini naar Lightning McQueen
+      lead: "Koops Automotion bouwde de Huracán STO van Enzo Knol om tot de auto uit Cars. Wij filmden het hele proces: van de demontage van de auto tot het bestickeren, het spuiten, de nieuwe uitlaat en de montage.\nWe waren 80 uur bezig met filmen op locatie en het monteren van de video, en hadden 740 GB aan beeldmateriaal.\nDe video is op [YouTube](https://youtu.be/NU-3VYoUqf8) meer dan 115.000 keer bekeken."
+      ratio: 16/9
+      items:
+        - { image: ../../assets/images/services/videografie/sto-blauw.jpg, alt: De Lamborghini Huracán STO in blauw en geel, voor de ombouw }
+        - { image: ../../assets/images/services/videografie/sto-stickers.jpg, alt: Een medewerker van Koops werkt aan het nummer 95 op de zijkant }
+        - { image: ../../assets/images/services/videografie/sto-spuiten.jpg, alt: Een spuiter in de spuitcabine werkt aan de rode voorkant }
+        - { image: ../../assets/images/services/videografie/sto-klaar.jpg, alt: De rode Lamborghini met nummer 95 en Lightyear op de banden }
+    - type: features
+      title: Wat we filmen
+      lead: Je krijgt de video in het formaat dat je nodig hebt, voor je website, je socials of een groot scherm.
+      variant: services
+      items:
+        - { icon: briefcase, title: Bedrijfsvideo’s, text: 'In een paar seconden zien wat je doet en wie je bent. Voor op je website of bij een presentatie.' }
+        - { icon: calendar, title: Evenementen, text: 'Een aftermovie met de sfeer van de dag. Vanaf de grond en met een drone.' }
+        - { icon: video, title: Auto’s en producten, text: 'Een auto rijdend of in de showroom, of je product van dichtbij.' }
+    - type: videos # most people who want videos for their socials click Videografie first: this sends them on
+      title: Korte verticale video’s?
+      lead: Dat kan ook, voor Instagram, TikTok en Facebook. Je leest er meer over op onze pagina over socials beheer.
+      actions:
+        - { label: Naar socials beheer, href: /diensten/social-media }
+      videos:
+        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg, title: Video voor Plus Odoorn } # Plus (1), the Sinterklaas letters
+        - { src: /videos/koops-bmw-m5.mp4, poster: /videos/koops-bmw-m5.jpg, title: Video over een groene BMW M5 }
+        - { src: /videos/de-roo-riool.mp4, poster: /videos/de-roo-riool.jpg, title: Video voor De Roo }
+    - type: review
+      title: Dit zegt Thijs van De Koffiekoets
+      lead: Voor zijn koffiewagen namen we video’s met hem op.
+      image: ../../assets/images/projects/koffiekoets.jpg
+      alt: Een van ons filmt Thijs naast zijn koffiewagen in een tuin
+      review: de-koffiekoets
+    - type: faq
+      title: Vragen over video
+      lead: Staat je vraag er niet bij? Stuur ons gerust een appje.
+      items:
+        - { question: Moet ik zelf voor de camera?, answer: 'Dat hoeft niet. Het werkt vaak wel goed, want mensen kopen graag van iemand die ze kennen. Een medewerker kan het ook doen.' }
+        - { question: Filmen jullie ook met een drone?, answer: 'Ja. Daarmee laten we je hele pand of terrein van boven zien. Dat wisselen we af met beelden van dichtbij.' }
+        - { question: Komen jullie ook buiten Drenthe?, answer: 'Ja. We zitten in Emmen en werken het meest in Drenthe, maar we filmen ook daarbuiten, bijvoorbeeld in Friesland.' }
+        - { question: Wat kost een video?, answer: 'Dat hangt af van het aantal opnamedagen en van hoeveel er gemonteerd moet worden. Na het eerste gesprek krijg je een duidelijke offerte.' }
+    - type: contact
+      title: Wat mogen we filmen?
+      lead: Vertel kort wat je wilt laten zien. We nemen binnen een werkdag contact met je op.

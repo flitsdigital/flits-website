@@ -59,7 +59,9 @@ const { videos } = Astro.props;
   .video-fan__card[data-radial-slider-active]::after {
     opacity: 0;
   }
-  .video-fan__card:not([data-radial-slider-active]) :global(:is(.bunny-player__playpause, .bunny-player__mute)) {
+  /* They fade out as soon as a card sets off, not halfway */
+  .video-fan__card:is(:not([data-radial-slider-active]), [data-radial-slider-leaving]) :global(:is(.bunny-player__playpause, .bunny-player__mute)) {
+    opacity: 0;
     visibility: hidden;
   }
   /* The middle of the picture holds the captions and the action, so the button and the loading ring sit at the
