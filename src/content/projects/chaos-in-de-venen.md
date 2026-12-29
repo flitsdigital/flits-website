@@ -25,7 +25,7 @@ caseStudy:
   hero: ../../assets/images/case/chaos-in-de-venen/00-hero-markt.jpg
   website: https://chaos-indevenen.nl
   intro:
-    title: Eén site voor bezoekers, standhouders en vrijwilligers
+    title: Één site voor bezoekers, standhouders en vrijwilligers
     services: [Webdesign, Webflow-website, Zelf te bewerken]
   board:
     - ../../assets/images/case/chaos-in-de-venen/02-site-op-sfeerfoto.jpg
@@ -38,7 +38,7 @@ caseStudy:
           - ../../assets/images/case/chaos-in-de-venen/11-mobiel-twee-schermen.jpg
     - title: Eerst in grijs, dan pas in kleur
       body:
-        - We begonnen met wireframes van alle zes pagina's, zodat per doelgroep duidelijk was wat bovenaan moet staan. Daarna kwamen de ontwerprondes, met echte foto's van eerdere markten. In de eerste ronde was de cijferbalk blauw. In het definitieve ontwerp werd hij oranje, en kreeg blauw een eigen rol bij de vrijwilligers.
+        - We begonnen met wireframes van alle zes pagina's, zodat per doelgroep duidelijk was wat bovenaan moest staan. Daarna kwamen de ontwerprondes, met echte foto's van eerdere markten. In de eerste ronde was de cijferbalk blauw. In het definitieve ontwerp werd hij oranje, en kreeg blauw een eigen rol bij de vrijwilligers.
     - ../../assets/images/case/chaos-in-de-venen/05-wireframe-naar-ontwerp.jpg
     - [../../assets/images/case/chaos-in-de-venen/06-taakkaart.jpg, ../../assets/images/case/chaos-in-de-venen/07-taakkaarten-waaier.jpg]
     - ../../assets/images/case/chaos-in-de-venen/03-vrijwilligers.jpg
@@ -46,7 +46,7 @@ caseStudy:
   results:
     title: Op het drukste moment 1.112 mensen tegelijk
     body:
-      - Rond de markt kijkt iedereen tegelijk. Op het hoogtepunt zaten er 1.112 mensen op chaos-indevenen.nl. Bovenaan de homepage staan meteen de datum en de parkeerinformatie, met de aanmeldknoppen voor standhouders en vrijwilligers vlak daaronder.
+      - Rond de markt kijkt iedereen tegelijk. Op het hoogtepunt zaten er 1.112 mensen op chaos-indevenen.nl. Bovenaan de homepage staan meteen de datum en de parkeerinformatie. Standhouders melden zich aan via de knop in het menu, vrijwilligers iets verderop op de pagina.
       - Wat de stichting zelf neerzet, staat los van ons werk. Elk jaar komen er zo'n 250 standhouders en 30.000 bezoekers, en helpen ruim 50 vrijwilligers mee.
     image: ../../assets/images/case/chaos-in-de-venen/12-mobiel-vrijwilligers.jpg
   stats:

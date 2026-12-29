@@ -40,7 +40,7 @@ page:
       actions:
         - { label: Bekijk onze websites, href: '/diensten/website-laten-maken' }
       mediaSide: left
-      photo: { image: ../../assets/images/services/branding/samen-aan-tafel.jpg, alt: Joery en Jordi kijken samen naar een laptop aan een houten tafel }
+      photo: { image: ../../assets/images/services/branding/samen-achter-laptop.jpg, alt: Jordi en Joery zitten lachend achter een laptop aan een houten tafel }
     - type: projects
       title: Merken waar we voor werken
       ticker: [Onze projecten]

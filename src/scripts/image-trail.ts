@@ -3,7 +3,7 @@ import type { PageScope } from './page-scope';
 
 // This photo sets off photo-1010.ts, after which the counter starts again.
 const EASTER_EGG = 1010;
-const LOAD_AT = 700; // its code is fetched here, long before it is needed
+const LOAD_AT = 750; // its code is fetched here, long before it is needed
 
 /**
  * Osmo "Rotating Image Trail", unchanged except: fewer photos that stay longer and fade out instead of

@@ -13,7 +13,8 @@ caseStudy:
     koffiekoets-1: Turquoise koffiewagen van De Koffiekoets op het gras in een tuin
     koffiekoets-3: Kaartje met het logo van De Koffiekoets op een houten plank
     koffiekoets-2: Barista schenkt opgeschuimde melk in een kartonnen koffiebeker
-    koffiekoets-4: Barista bij de koffiewagen terwijl hij gefilmd wordt
+    koffiekoets-4: Thijs naast zijn koffiewagen terwijl hij gefilmd wordt
+    koffiekoets-draaidag: Een van ons filmt Thijs op een kleed voor zijn koffiewagen
   hero: ../../assets/images/case/koffiekoets-hero.jpg
   intro:
     title: Een leuk concept, dat meer mensen moesten zien
@@ -28,17 +29,16 @@ caseStudy:
           - ../../assets/images/gallery/koffiekoets-1.jpg
           - ../../assets/images/gallery/koffiekoets-3.jpg
           - ../../assets/images/gallery/koffiekoets-2.jpg
-          - ../../assets/images/gallery/koffiekoets-4.jpg
   results:
     title: Video’s die laten zien wat De Koffiekoets is
     body:
       - Thijs heeft nu video’s die in een paar seconden laten zien wat De Koffiekoets is en hoe het eraan toegaat. Die kan hij gebruiken op zijn socials en zijn website.
       - We filmden de koffiewagen, de koffie en Thijs zelf. Zo zie je meteen wie er met de koffie voor je klaarstaat.
-    image: ../../assets/images/gallery/koffiekoets-4.jpg
+    image: ../../assets/images/behind-the-scenes/koffiekoets-draaidag.jpg
   testimonial:
     title: "Wat zegt Thijs over onze samen\u00ADwerking?" # soft hyphen: only breaks where the word doesn't fit (small phones)
     lead: We namen bedrijfsvideo’s op en namen Thijs in elke stap mee. Dit schreef hij er daarna over.
-    image: ../../assets/images/gallery/koffiekoets-3.jpg
+    image: ../../assets/images/gallery/koffiekoets-4.jpg
     review: de-koffiekoets
 ---
 

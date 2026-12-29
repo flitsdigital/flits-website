@@ -11,17 +11,36 @@ page:
     - Een video van je bedrijf, je evenement of je product. Wij bedenken wat we filmen, komen langs en monteren alles zelf.
   heroMedia:
     type: video
-    video: # Starcars en Coffee 2026
+    video: # Starcars & Coffee 2026
       src: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/playlist.m3u8
-      poster: https://vz-c3a5e4d9-74d.b-cdn.net/e50a1415-6a56-4d88-83ff-df5eef2bd314/thumbnail.jpg
+      poster: /videos/starcars-2026.jpg
     caption:
       title: Starcars & Coffee 2026 Aftermovie
       text: Voor het tweede jaar op rij filmden we de grootste Mercedes-meeting van Nederland, in Surhuisterveen. Vanaf de grond en met een drone.
       cta: { label: Bekijk het project, href: /projecten/starcars-en-coffee }
   blocks:
+    # Stills on the page, the video behind a button to YouTube: Joery is not fully happy with it
+    - type: split
+      title: "Aftermovie\nFC Klazienaveen"
+      body:
+        - De zon scheen, het veld stond vol en langs de lijn was het druk. Kinderen sprongen op het springkussen en de hamburgers lagen op de bakplaat. Wie even niet hoefde te voetballen, zat met een biertje in het gras of op een krat.
+        - Wij legden het vast met de camera en een FPV-drone. Zo heeft de club een herinnering aan de dag, en meteen een visitekaartje voor de volgende editie.
+      actions:
+        - { label: Aftermovie laten maken, href: '#contact' }
+        - { label: Aftermovie bekijken, href: 'https://www.youtube.com/watch?v=xM-lBho4jLE', variant: secondary }
+      photo: { image: ../../assets/images/services/videografie/klazienaveen-keeper.jpg, alt: Keeper in een felgroen shirt in het doel terwijl de bal eraan komt }
+      photos:
+        - { image: ../../assets/images/services/videografie/klazienaveen-juichen.jpg, alt: Vrienden steken hun handen in de lucht aan een statafel onder het clublogo }
+        - { image: ../../assets/images/services/videografie/klazienaveen-tribune.jpg, alt: Dronebeeld van de tribune van FC Klazienaveen met groepjes mensen op het gras }
+        - { image: ../../assets/images/services/videografie/klazienaveen-redding.jpg, alt: 'Keeper tikt de bal met de voet weg, gezien door het net' }
+        - { image: ../../assets/images/services/videografie/klazienaveen-kantine.jpg, alt: Twee bezoekers zitten lachend aan de bar in de kantine }
+        - { image: ../../assets/images/services/videografie/klazienaveen-schot.jpg, alt: 'Voetballer in een groen shirt haalt uit, met paardenbloemen op de voorgrond' }
+        - { image: ../../assets/images/services/videografie/klazienaveen-kratten.jpg, alt: Voetballers in zwart en oranje zitten op bierkratten langs het veld }
+        - { image: ../../assets/images/services/videografie/klazienaveen-veld.jpg, alt: Dronebeeld van het veld met de clubvlag en een springkussen }
+        - { image: ../../assets/images/services/videografie/klazienaveen-lachen.jpg, alt: Twee voetballers staan lachend op het veld }
     # The film itself (7 min 21) still has to go to Bunny; then it can play here or in the hero
     - type: posters
-      title: Van Lamborghini naar Lightning McQueen
+      title: "Van Lamborghini naar\nLightning McQueen"
       lead: "Koops Automotion bouwde de Huracán STO van Enzo Knol om tot de auto uit Cars. Wij filmden het hele proces: van de demontage van de auto tot het bestickeren, het spuiten, de nieuwe uitlaat en de montage.\nWe waren 80 uur bezig met filmen op locatie en het monteren van de video, en hadden 740 GB aan beeldmateriaal.\nDe video is op [YouTube](https://youtu.be/NU-3VYoUqf8) meer dan 115.000 keer bekeken."
       ratio: 16/9
       items:
@@ -43,8 +62,8 @@ page:
       actions:
         - { label: Naar socials beheer, href: /diensten/social-media }
       videos:
-        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg, title: Video voor Plus Odoorn } # Plus (1), the Sinterklaas letters
         - { src: /videos/koops-bmw-m5.mp4, poster: /videos/koops-bmw-m5.jpg, title: Video over een groene BMW M5 }
+        - { src: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/playlist.m3u8, poster: https://vz-c3a5e4d9-74d.b-cdn.net/9e37f7df-dd02-4ba1-b4a9-96bf69673d7c/thumbnail.jpg, title: Video voor Plus Odoorn } # Plus (1), the Sinterklaas letters
         - { src: /videos/de-roo-riool.mp4, poster: /videos/de-roo-riool.jpg, title: Video voor De Roo }
     - type: review
       title: Dit zegt Thijs van De Koffiekoets

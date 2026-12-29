@@ -1,6 +1,6 @@
 ---
 client: Plus Odoorn
-title: Bijna 50.000 views op de eerste drie video's van Plus Odoorn
+title: Bijna 50.000 views op de eerste drie video’s van Plus Odoorn
 date: 2026-12-01
 tags: [Social media, Fotografie, Video]
 types: [Foto, Video]
@@ -8,7 +8,7 @@ sector: Retail
 related: [social-media, foto-en-video]
 cover: ../../assets/images/case/plus-odoorn/hero-winkel.jpg
 caseStudy:
-  heroTitle: Bijna 50.000 views op de eerste drie video's van Plus Odoorn
+  heroTitle: Bijna 50.000 views op de eerste drie video’s van Plus Odoorn
   seoTitle: Bijna 50.000 views voor Plus Odoorn
   alts:
     drie-fotos: Aardbeienyoghurt in het schap, het XL-statiegeldpunt en twee kommen soep
@@ -31,12 +31,12 @@ caseStudy:
     - ../../assets/images/case/plus-odoorn/drie-fotos.jpg
     - title: Hoe pakken we dit aan?
       body:
-        - Elke 6 weken houden we een contentdag in de winkel. Op die dag maken we genoeg foto's en video's voor de weken erna. Daarmee posten we twee keer per week, dus Plus Odoorn is steeds te zien, zonder dat het team er elke week tijd in kwijt is.
+        - Elke 6 weken houden we een contentdag in de winkel. Op die dag maken we genoeg foto’s en video’s voor de weken erna. Daarmee posten we twee keer per week, dus Plus Odoorn is steeds te zien, zonder dat het team er elke week tijd aan kwijt is.
         - We werken niet met een vaste presentator. In elke video staat iemand anders van het team voor de camera. Zo herkennen klanten die mensen in de winkel, en dan loop je net wat warmer binnen.
     - [../../assets/images/case/plus-odoorn/instagram-feed.jpg, ../../assets/images/case/plus-odoorn/contentdag.jpg]
     - title: Het resultaat
       body:
-        - De eerste drie video's haalden samen bijna 50.000 views. Een post van het hoofdkantoor haalde gemiddeld 2 likes.
+        - De eerste drie video’s haalden samen bijna 50.000 views. Een post van het hoofdkantoor haalde gemiddeld 2 likes.
         - De feed ziet er ook anders uit. Je ziet echte foto's uit de winkel in een vaste huisstijl, en Plus Odoorn lijkt niet meer op elke andere Plus.
     - ../../assets/images/case/plus-odoorn/luchtfoto.jpg
 ---

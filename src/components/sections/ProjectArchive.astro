@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+// Only sectors we have a project in: a filter that finds nothing is a dead end
+const sectors = SECTORS.filter((s) => projects.some((p) => p.data.sector === s));
 const typeCount = (type: (typeof PROJECT_TYPES)[number]) => projects.filter((p) => p.data.types.includes(type)).length;
 ---
 
@@ -23,7 +25,7 @@ const typeCount = (type: (typeof PROJECT_TYPES)[number]) => projects.filter((p) 
         {PROJECT_TYPES.map((t) => <Pill variant="filter" data-filter-type={t}>{t} ({typeCount(t)})</Pill>)}
       </div>
       <div class="archive__row" role="group" aria-label="Filter op branche">
-        {SECTORS.map((s) => <Pill variant="filter" data-filter-sector={s}>{s}</Pill>)}
+        {sectors.map((s) => <Pill variant="filter" data-filter-sector={s}>{s}</Pill>)}
       </div>
     </div>
     <label class="archive__sort">

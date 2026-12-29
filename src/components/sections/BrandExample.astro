@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../atoms/Button.astro';
+import Text from '../atoms/Text.astro';
+import Icon, { type IconName } from '../atoms/Icon.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  /** Five photos of one client: a wide one and a smaller one, then three in a row. */
+  items: { image: ImageMetadata; alt: string; label: string; icon: IconName; position?: string }[];
+  action: { label: string; href: string };
+}
+
+const { title, lead, items, action } = Astro.props;
+const sizeOf = (i: number) => (i === 0 ? '(max-width: 767px) 100vw, 58vw' : '(max-width: 767px) 50vw, 40vw');
+---
+
+<!-- /waarom, no Figma page: one client in five places, so you see that it all belongs together -->
+<section class="brand-example">
+  <SectionHeader title={title} lead={lead} span={8} spaced={false} />
+  <ul class="brand-example__grid" role="list">
+    {
+      items.map((item, i) => (
+        <li class="brand-example__item">
+          <Image src={item.image} alt={item.alt} widths={[400, 720, 1080, 1440]} sizes={sizeOf(i)} style={item.position && `object-position:${item.position}`} />
+          <div class="brand-example__label"><Icon name={item.icon} size={24} /><Text>{item.label}</Text></div>
+        </li>
+      ))
+    }
+  </ul>
+  <Button href={action.href}>{action.label}</Button>
+</section>
+
+<style>
+  .brand-example {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-48);
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: var(--section-space-l) 0; /* the split under it brings its own space */
+  }
+  .brand-example__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-24);
+    width: 100%;
+  }
+  .brand-example__item {
+    --photo-ratio: 4 / 5; /* the post keeps its own shape */
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    grid-column: span 4;
+  }
+  .brand-example__item:nth-child(1) {
+    grid-column: span 7;
+  }
+  .brand-example__item:nth-child(2) {
+    grid-column: span 5;
+  }
+  .brand-example__item :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--photo-ratio);
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    outline: 1px solid var(--color-border); /* a light photo still has an edge */
+    outline-offset: -1px;
+  }
+  .brand-example__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  /* 7 and 5 columns wide, equally tall */
+  .brand-example__item:nth-child(-n + 2) :global(img) {
+    aspect-ratio: auto;
+    height: clamp(18rem, 34vw, 30rem);
+  }
+  @media (max-width: 767px) {
+    .brand-example {
+      gap: var(--space-32);
+    }
+    .brand-example__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+    .brand-example__grid > :nth-child(n) {
+      grid-column: span 1;
+      gap: var(--space-8);
+    }
+    .brand-example__grid > :nth-child(1) {
+      --photo-ratio: 45 / 32; /* the whole mockup */
+      grid-column: 1 / -1;
+    }
+    .brand-example__item:nth-child(-n + 2) :global(img) {
+      height: auto;
+      aspect-ratio: var(--photo-ratio);
+    }
+  }
+</style>

@@ -73,11 +73,23 @@ const { title, lead, steps } = Astro.props;
   /* Phone: the next step peeks in from the side, and the hands sit under the cards instead of over a photo */
   @media (max-width: 767px) {
     .steps__inner {
-      padding-bottom: 5.5rem; /* room for the hands */
+      padding-bottom: 0;
     }
     .steps__track {
       grid-auto-columns: min(20rem, 82%);
       gap: var(--space-12);
+      padding-bottom: 5rem; /* room for the hands; inside the track, so the last step's button can sit there too */
+    }
+    /* The last step's button shares the row of the hands: under its text it made every step taller */
+    .steps__track > li {
+      position: relative;
+    }
+    .steps__track :global(.step-card__cta) {
+      position: absolute;
+      top: calc(100% + 2.125rem);
+      left: 0;
+      margin-top: 0;
+      translate: 0 -50%;
     }
     .steps :global(.steps__nav) {
       top: auto;

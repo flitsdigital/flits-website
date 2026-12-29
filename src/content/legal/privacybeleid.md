@@ -39,7 +39,7 @@ Dit zijn de partijen die met de website te maken hebben:
 - **n8n** ontvangt wat je in het contactformulier invult en stuurt het door.
 - **Resend** verstuurt de e-mails: je aanvraag naar ons, en de bevestiging naar jou.
 - **Impact**, ons eigen klantensysteem, bewaart je aanvraag zodat we die kunnen opvolgen.
-- **Bunny.net** levert de video's op de website. Bunny is een Europees bedrijf.
+- **Bunny.net** levert de video’s op de website. Bunny is een Europees bedrijf.
 - **Open-Meteo** levert het weerbericht in de weerwidget. Je browser haalt dat zelf op, dus Open-Meteo ziet je IP-adres.
 - **Spotify** speelt de muziek in de muziekwidget af, maar pas als je zelf op afspelen drukt.
 

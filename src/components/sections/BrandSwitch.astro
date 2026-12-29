@@ -1,0 +1,173 @@
+---
+import Panel from '../atoms/Panel.astro';
+import Text from '../atoms/Text.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import BrandMock from '../molecules/BrandMock.astro';
+import FlitsMock from '../molecules/FlitsMock.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  messy: { label: string; text: string };
+  whole: { label: string; text: string };
+}
+
+const { title, lead, messy, whole } = Astro.props;
+// Us as the example: BrandMock draws every thing in a look of its own, FlitsMock draws them in our real look
+const things = [
+  { kind: 'bus', label: 'De bus' },
+  { kind: 'website', label: 'De website' },
+  { kind: 'card', label: 'Het visitekaartje' },
+  { kind: 'shirt', label: 'De werkkleding' },
+  { kind: 'post', label: 'De posts' },
+] as const;
+---
+
+<!-- /waarom: the same five things, first all different and then in one look (scripts/brand-page.ts) -->
+<Panel as="section">
+  <div class="switch" data-brand-switch="messy">
+    <SectionHeader title={title} lead={lead} span={8} spaced={false} />
+    <div class="switch__options" role="group" aria-label="Kies een voorbeeld">
+      <button type="button" class="switch__option" data-switch-to="messy" aria-pressed="true">{messy.label}</button>
+      <button type="button" class="switch__option" data-switch-to="whole" aria-pressed="false">{whole.label}</button>
+    </div>
+    <ul class="switch__stage" role="list" data-switch-stage>
+      {
+        things.map((thing, i) => (
+          <li class="switch__thing" style={`--i:${i}`}>
+            <div class="switch__art">
+              <div><BrandMock kind={thing.kind} /></div>
+              <div class="switch__whole"><FlitsMock kind={thing.kind} /></div>
+            </div>
+            <Text>{thing.label}</Text>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="switch__texts">
+      <div data-switch-text="messy"><Text size="l">{messy.text}</Text></div>
+      <div data-switch-text="whole"><Text size="l">{whole.text}</Text></div>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  .switch {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-36);
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: var(--section-space-m);
+  }
+  /* Dark and large, so it reads as the control of the drawings below */
+  .switch__options {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 28rem);
+    padding: var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--color-dark-900);
+  }
+  /* The yellow pill slides to the chosen one */
+  .switch__options::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-6) 50% var(--space-6) var(--space-6);
+    border-radius: inherit;
+    background: var(--color-brand-500);
+    transition: translate var(--duration-l) var(--ease-osmo);
+  }
+  .switch[data-brand-switch='whole'] .switch__options::before {
+    translate: 100% 0;
+  }
+  .switch__option {
+    position: relative;
+    min-height: 3.5rem;
+    padding-inline: var(--space-12);
+    border-radius: inherit;
+    font: var(--text-body-m);
+    color: var(--color-light-0);
+    cursor: pointer;
+    transition:
+      color var(--duration-m) var(--ease-out),
+      background-color var(--duration-m) var(--ease-out);
+  }
+  .switch__option[aria-pressed='true'] {
+    color: var(--color-dark-900);
+  }
+  @media (hover: hover) {
+    .switch__option[aria-pressed='false']:hover {
+      background: var(--color-overlay-light-10);
+    }
+  }
+  .switch__stage {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-24);
+    width: min(100%, 58rem); /* all five fit on a laptop screen */
+  }
+  .switch__thing {
+    display: grid;
+    gap: var(--space-12);
+    grid-column: span 2;
+    text-align: center;
+  }
+  .switch__thing:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .switch__art {
+    display: grid;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow: clip;
+  }
+  .switch__art > * {
+    grid-area: 1 / 1;
+    padding: var(--space-16);
+  }
+  /* The tidy version lies on top and is rolled over the other one, one tile after the next */
+  .switch__whole {
+    background: var(--color-surface);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--duration-2xl) var(--ease-osmo) calc(var(--i) * 90ms);
+  }
+  .switch[data-brand-switch='whole'] .switch__whole {
+    clip-path: inset(0);
+  }
+  .switch__texts {
+    display: grid;
+    width: var(--span-8);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .switch__texts > * {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity var(--duration-l) var(--ease-out);
+  }
+  .switch[data-brand-switch='messy'] [data-switch-text='messy'],
+  .switch[data-brand-switch='whole'] [data-switch-text='whole'] {
+    opacity: 1;
+  }
+  @media (max-width: 767px) {
+    .switch {
+      gap: var(--space-24);
+    }
+    .switch__stage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+    .switch__thing:nth-child(n) {
+      grid-column: span 1;
+      gap: var(--space-8);
+    }
+    .switch__thing:nth-child(1) {
+      grid-column: 1 / -1;
+    }
+    .switch__art > * {
+      padding: var(--space-8);
+    }
+  }
+</style>

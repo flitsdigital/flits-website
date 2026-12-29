@@ -24,4 +24,8 @@ const { title, paragraphs } = Astro.props;
     margin-inline: auto;
     padding-bottom: var(--section-space-l); /* to the stats panel */
   }
+  /* Straight under a hero without media nothing above brings the space */
+  :global(.hero-page) + .text-block {
+    padding-top: var(--section-space-l);
+  }
 </style>

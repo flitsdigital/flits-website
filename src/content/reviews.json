@@ -172,5 +172,16 @@
       "Enthousiaste mannen. Vakkundig, origineel en goed in wat ze doen! We hebben een mooie website door hun toedoen."
     ],
     "author": "Carla, AssurantieService Drenthe"
+  },
+  {
+    "id": "starcars-en-coffee",
+    "logoAlt": "Starcars & Coffee",
+    "quote": [
+      "Je hebt goede momenten gepakt.",
+      "Super tevreden.",
+      "Goed, top film."
+    ],
+    "author": "Geert-Jan, Starcars & Coffee",
+    "caseOnly": true
   }
 ]

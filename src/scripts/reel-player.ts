@@ -3,7 +3,7 @@
  * from then on the browser's own controls do the work.
  */
 import type { PageScope } from './page-scope';
-import { pauseOthers } from './bunny-player';
+import { pauseOthers, pauseOutOfView } from './bunny-player';
 import { useChosenVolume } from './volume';
 
 export function initReelPlayers(scope: PageScope) {
@@ -28,6 +28,7 @@ export function initReelPlayers(scope: PageScope) {
       video.currentTime = 0;
       playing(false);
     }, { signal });
+    pauseOutOfView(reel, video, scope);
     scope.add(() => video.pause());
   });
 }

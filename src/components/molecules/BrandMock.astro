@@ -1,0 +1,272 @@
+---
+import { getImage } from 'astro:assets';
+import team from '../../assets/images/about/hero-flits-team.jpg';
+import duo from '../../assets/images/about/samen-camera-klapper.jpg';
+import { busShape, shirtShape } from '../../data/mock-shapes';
+import { contact } from '../../data/site';
+
+interface Props {
+  kind: 'bus' | 'website' | 'card' | 'shirt' | 'post';
+}
+
+const { kind } = Astro.props;
+const photo = kind === 'website' ? await getImage({ src: team, width: 640 }) : kind === 'post' ? await getImage({ src: duo, width: 640 }) : undefined;
+const clip = `mock-clip-${kind}`;
+---
+
+<!-- The same five things as FlitsMock, each fine by itself but made at another moment: own colour, own letters, own spelling of the name -->
+<svg class={`mock mock--${kind}`} viewBox="0 0 640 400" aria-hidden="true">
+  <defs>
+    {kind === 'bus' && <clipPath id={clip}><path d={busShape} /></clipPath>}
+    {kind === 'website' && <clipPath id={clip}><rect x="40" y="32" width="560" height="336" rx="16" /></clipPath>}
+    {kind === 'shirt' && <clipPath id={clip}><path d={shirtShape} /></clipPath>}
+    {kind === 'post' && <clipPath id={clip}><rect x="206" y="72" width="228" height="228" /></clipPath>}
+  </defs>
+  {
+    kind === 'bus' && (
+      <>
+        <ellipse class="ground" cx="328" cy="356" rx="276" ry="9" />
+        <g clip-path={`url(#${clip})`}>
+          <rect class="paper" x="50" y="80" width="560" height="250" />
+          <path class="tint" d="M50 80h560v20H50Z" />
+          {/* One stripe along the side */}
+          <path class="main" d="M50 266h560v7H50Z" />
+          <path class="bumper" d="M50 302h560v28H50Z" />
+          <circle class="ink" cx="168" cy="318" r="50" /><circle class="ink" cx="486" cy="318" r="50" />
+          <path class="seam" d="M196 100v202M416 92v210M536 214c-24 6-36 22-40 48" />
+          <rect class="red" x="60" y="196" width="9" height="42" rx="3" />
+          <path class="lamp" d="M598 226h-20c-12 0-20 8-22 24h42Z" />
+        </g>
+        <path class="outline" d={busShape} />
+        <path class="glass" d="M430 122h2c24 0 36 9 52 35l20 35a4 4 0 0 1-3 6h-71a6 6 0 0 1-6-6v-64a6 6 0 0 1 6-6Z" />
+        <path class="shine" d="M446 122h16l-30 76h-8v-20Z" />
+        <rect class="ink" x="494" y="184" width="18" height="28" rx="7" />
+        <rect class="ink" x="430" y="222" width="26" height="6" rx="3" />
+        <text class="main name" x="306" y="170" font-size="40" text-anchor="middle">Flits</text>
+        <text class="soft" x="306" y="200" font-size="16" text-anchor="middle">Marketingbureau Emmen</text>
+        <text class="soft" x="306" y="222" font-size="16" text-anchor="middle">{contact.phone}</text>
+        {[168, 486].map((x) => (
+          <g transform={`translate(${x} 318)`}>
+            <circle class="ink" r="39" /><circle class="rim" r="25" /><circle class="cap" r="18" />
+            {[0, 60, 120, 180, 240, 300].map((a) => <circle class="ink" cy="-12" r="2.6" transform={`rotate(${a})`} />)}
+            <circle class="ink" r="4" />
+          </g>
+        ))}
+      </>
+    )
+  }
+  {
+    kind === 'website' && (
+      <>
+        <rect class="paper lift" x="40" y="32" width="560" height="336" rx="16" />
+        <g clip-path={`url(#${clip})`}>
+          <circle class="line" cx="64" cy="51" r="5" /><circle class="line" cx="81" cy="51" r="5" /><circle class="line" cx="98" cy="51" r="5" />
+          <rect class="line" x="210" y="41" width="220" height="20" rx="10" />
+          <text class="soft" x="320" y="55.5" font-size="12" text-anchor="middle">flitsdigital.nl</text>
+          <rect class="paper" x="40" y="70" width="560" height="298" />
+          <path class="tint" d="M40 70h560v1H40Z" />
+          <text class="main name" x="66" y="107" font-size="19">FlitsDigital</text>
+          <g class="soft" font-size="11.5">
+            <text x="322" y="106">Home</text>
+            <text x="376" y="106">Diensten</text>
+            <text x="451" y="106">Over ons</text>
+            <text x="574" y="106" text-anchor="end">Contact</text>
+          </g>
+          <path class="tint" d="M40 130h560v1H40Z" />
+          <text class="ink name" x="66" y="190" font-size="19">Websites en</text>
+          <text class="ink name" x="66" y="215" font-size="19">social media</text>
+          <rect class="line" x="66" y="234" width="222" height="8" rx="4" /><rect class="line" x="66" y="250" width="236" height="8" rx="4" />
+          <rect class="line" x="66" y="266" width="150" height="8" rx="4" />
+          <rect class="main" x="66" y="292" width="98" height="30" rx="6" />
+          <text class="paper" x="115" y="311.5" font-size="12" text-anchor="middle">Lees meer</text>
+          <image href={photo?.src} x="336" y="156" width="238" height="172" preserveAspectRatio="xMidYMid slice" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'card' && (
+      <>
+        {/* Back and front of the card */}
+        <g class="lift" transform="translate(190 50) rotate(7)">
+          <rect class="main" width="384" height="224" rx="4" />
+        </g>
+        <g class="lift" transform="translate(66 142) rotate(-5)">
+          <rect class="paper" width="384" height="224" rx="4" />
+          <text class="main name" x="32" y="66" font-size="32">Flits Digital</text>
+          <text class="ink" x="32" y="150" font-size="18">Joery & Jordi</text>
+          <text class="soft" x="32" y="174" font-size="15">{contact.phone}</text>
+          <text class="soft" x="32" y="195" font-size="15">www.flitsdigital.nl</text>
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'shirt' && (
+      <>
+        <path class="deep" d="M256 48c24-9 104-9 128 0-20 32-108 32-128 0Z" />
+        <g class="lift">
+          <path class="main" d={shirtShape} />
+        </g>
+        <g clip-path={`url(#${clip})`}>
+          <path class="deep" d="M196 192c18 20 24 60 20 176h-24ZM444 192c-18 20-24 60-20 176h24Z" opacity=".35" />
+          <path class="seam" d="M196 194c-8-42-4-84 12-124M444 194c8-42 4-84-12-124M196 352h248M102 178l78 48M538 178l-78 48" />
+          <path class="collar" d="M256 48c20 32 108 32 128 0" />
+        </g>
+        <text class="ink name" x="378" y="143" font-size="20" text-anchor="middle">Team Flits</text>
+      </>
+    )
+  }
+  {
+    kind === 'post' && (
+      <>
+        {/* Two more posts, each from another template */}
+        <g class="lift" transform="rotate(-6 160 210)">
+          <rect class="second" x="72" y="104" width="190" height="212" rx="12" />
+          <text class="paper" x="138" y="218" font-size="24" text-anchor="middle">Tip</text>
+        </g>
+        <g class="lift" transform="rotate(6 480 210)">
+          <rect class="third" x="378" y="104" width="190" height="212" rx="12" />
+          <text class="ink" x="502" y="204" font-size="24" text-anchor="middle">Fijn</text>
+          <text class="ink" x="502" y="232" font-size="24" text-anchor="middle">weekend</text>
+        </g>
+        <rect class="paper lift" x="206" y="20" width="228" height="360" rx="14" />
+        <circle class="second" cx="234" cy="46" r="15" />
+        <text class="paper" x="234" y="51" font-size="13" text-anchor="middle">FD</text>
+        <text class="ink handle" x="257" y="51" font-size="15">flitsdigital</text>
+        <g class="ink"><circle cx="406" cy="46" r="2" /><circle cx="413" cy="46" r="2" /><circle cx="420" cy="46" r="2" /></g>
+        <g clip-path={`url(#${clip})`}>
+          <image href={photo?.src} x="206" y="72" width="228" height="228" preserveAspectRatio="xMidYMin slice" />
+          <rect class="main" x="206" y="258" width="228" height="42" />
+        </g>
+        <text class="paper" x="320" y="285" font-size="18" text-anchor="middle">Nieuwe website nodig?</text>
+        <g class="icon">
+          <path d="M231 331c-8-6-12-10-12-15 0-7 9-9 12-2 3-7 12-5 12 2 0 5-4 9-12 15Z" />
+          <path d="M273 326a10 10 0 1 0-5 4l6 1Z" />
+          <path d="m288 312 22 1-12 18-2-10Z" />
+          <path d="M406 311h13v20l-6.500-6-6.5 6Z" />
+        </g>
+        <rect class="line" x="220" y="345" width="150" height="8" rx="4" /><rect class="line" x="220" y="359" width="96" height="8" rx="4" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .mock {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* Not our colours and fonts on purpose: ordinary ones that do not go together */
+  .mock--bus {
+    --main: #44607c;
+    --font: 'Trebuchet MS', sans-serif;
+  }
+  .mock--website {
+    --main: #64806a;
+    --font: Verdana, sans-serif;
+  }
+  .mock--card {
+    --main: #82766b;
+    --paper: #fdfcfa;
+    --font: Georgia, serif;
+  }
+  .mock--shirt {
+    --main: #b4b7bb;
+    --deep: #94979c;
+    --font: Arial, sans-serif;
+  }
+  .mock--post {
+    --main: #9c7568;
+    --second: #84979c;
+    --third: #e8e2dc;
+    --font: Arial, sans-serif;
+  }
+  text {
+    font-family: var(--font);
+  }
+  .name {
+    font-weight: 700;
+  }
+  .mock--card .name {
+    font-weight: 400;
+  }
+  .handle {
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  .main {
+    fill: var(--main);
+  }
+  .second {
+    fill: var(--second);
+  }
+  .third {
+    fill: var(--third);
+  }
+  .deep {
+    fill: var(--deep);
+  }
+  .paper {
+    fill: var(--paper, var(--color-light-0));
+  }
+  .ink {
+    fill: var(--color-dark-900);
+  }
+  .soft {
+    fill: var(--color-dark-900);
+    opacity: 0.6;
+  }
+  .line,
+  .tint,
+  .rim {
+    fill: var(--color-light-200);
+  }
+  .bumper {
+    fill: #55585e;
+  }
+  .cap {
+    fill: #b4b8be;
+  }
+  .glass {
+    fill: #46505c;
+  }
+  .shine {
+    fill: var(--color-light-0);
+    opacity: 0.2;
+  }
+  .lamp {
+    fill: #dfe6ec;
+  }
+  .red {
+    fill: var(--color-flame);
+  }
+  .ground {
+    fill: var(--color-dark-900);
+    opacity: 0.1;
+  }
+  .outline,
+  .seam,
+  .collar,
+  .icon {
+    fill: none;
+    stroke: var(--color-dark-900);
+    stroke-width: 2;
+  }
+  .outline,
+  .seam {
+    opacity: 0.22;
+  }
+  .collar {
+    stroke: var(--deep);
+    stroke-width: 14;
+  }
+  .icon {
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+  .lift {
+    filter: drop-shadow(0 6px 10px rgb(20 2 24 / 0.16));
+  }
+</style>

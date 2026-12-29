@@ -11,13 +11,13 @@ page:
     - Geen stockfoto’s, maar je eigen producten, je eigen zaak en je eigen werk. Wij komen langs, maken de foto’s en bewerken ze.
   heroMedia:
     type: photoFan
-    photos: # the first one starts in the centre; none of these are in the home slider
+    photos: # the first one starts in the centre; only the spray booth is in the home slider too
       - ../../assets/images/services/fotografie/urus-wasbox.jpg
       - ../../assets/images/services/fotografie/foodtruck.jpg
       - ../../assets/images/services/fotografie/raam-plaatsen.jpg
       - ../../assets/images/services/fotografie/bmw-rijdend.jpg
       - ../../assets/images/services/fotografie/golden-goat.jpg
-      - ../../assets/images/services/fotografie/graafmachine.jpg
+      - ../../assets/images/fan/still-0717.jpg
       - ../../assets/images/services/fotografie/bar-berken.jpg
   blocks:
     - type: features
@@ -31,24 +31,25 @@ page:
     - type: gallery
       title: Foto’s die wij maakten
       ticker: [Producten, Automotive, Bedrijven, Dronebeelden]
-      images: # none of these are in the home slider either
+      images: # none of these are in the home slider
+        - { image: ../../assets/images/services/fotografie/kozijn-schroeven.jpg, alt: Medewerker van M. Peters schroeft een kozijn vast }
         - { image: ../../assets/images/services/fotografie/gele-bekleding.jpg, alt: Iemand maakt de gele leren bekleding van een auto schoon }
-        - { image: ../../assets/images/services/fotografie/porsche.jpg, alt: 'Rode Porsche Targa op een zonnige dag, een vrijwilliger praat met de bestuurder' }
-        - { image: ../../assets/images/services/fotografie/espresso.jpg, alt: Espresso loopt in een zwart kopje }
-        - { image: ../../assets/images/services/fotografie/wals.jpg, alt: Wals op een weg tussen oranje herfstbomen }
+        - { image: ../../assets/images/services/fotografie/grondwerk.jpg, alt: Grondwerker trilt zand aan voor een graafmachine in de zon }
+        - { image: ../../assets/images/services/fotografie/condoor-hal.jpg, alt: Twee medewerkers van ConDoor lopen door de productiehal }
         - { image: ../../assets/images/services/fotografie/lens-cleaner.jpg, alt: Witte fles lens cleaner van Seesoo tussen stenen en rode bloemen }
-        - { image: ../../assets/images/services/fotografie/lamborghini-hoes.jpg, alt: Lamborghini onder een zwarte hoes in een donkere werkplaats }
+        - { image: ../../assets/images/services/fotografie/auto-schuren.jpg, alt: Autospuiter met stofmasker schuurt het spatbord van een auto }
+        - { image: ../../assets/images/services/fotografie/monteur-brug.jpg, alt: Monteur kijkt vanaf de brug omhoog onder een vrachtwagen }
+        - { image: ../../assets/images/services/fotografie/schuren.jpg, alt: Meubelmaker schuurt een houten blad }
         - { image: ../../assets/images/services/fotografie/slager.jpg, alt: Slager van Plus kruidt een rollade }
-        - { image: ../../assets/images/services/fotografie/bier-inschenken.jpg, alt: Bier wordt ingeschonken in een glas van Hertog Jan }
     - type: split
       title: Een nieuwe website, zonder één stockfoto
       body:
-        - Rik begon een kaaswinkel in Coevorden. Wij kwamen langs en fotografeerden de kaas, de schappen en Rik zelf.
-        - Er staan nu 14 eigen foto’s op de homepage van Kaasloods28. Zo zie je online wat je in de winkel krijgt.
+        - Voor Uw Glazenwassers Emmen maakten we de website en alle foto’s die erop staan. We fotografeerden de mannen aan het werk en samen bij de bus.
+        - Klanten weten dus al wie er straks voor de deur staat.
       actions:
         - { label: Ik wil ook foto’s, href: '#contact' }
-        - { label: Bekijk Kaasloods28, href: /projecten/kaasloods28, variant: secondary }
-      photo: { image: ../../assets/images/case/kaasloods28/foto-DSC01457.jpg, alt: Drie kaaswielen op elkaar in de winkel van Kaasloods28 }
+      photo: { image: ../../assets/images/services/fotografie/glazenwasser.jpg, alt: Glazenwasser wast een hoog raam met een telescoopborstel }
+      photoInset: { image: ../../assets/images/services/fotografie/glazenwassers-team.jpg, alt: Drie mannen van Uw Glazenwassers Emmen naast hun bus }
     - type: faq
       title: Vragen over foto’s
       lead: Staat je vraag er niet bij? Stuur ons gerust een appje.

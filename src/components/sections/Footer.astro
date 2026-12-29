@@ -12,6 +12,7 @@ const pages = [
   { label: 'Projecten', href: '/projecten' },
   { label: 'Diensten', href: '/diensten' },
   { label: 'Over ons', href: '/over-ons' },
+  { label: 'Waarom?', href: '/waarom' },
   { label: 'Contact', href: '/contact' },
 ];
 ---
@@ -179,15 +180,16 @@ const pages = [
     translate: -50% 0;
   }
 
-  /* Phone/tablet (inferred): one column at content height; the wordmark follows, cut by the bottom edge */
-  @media (max-width: 767px) {
+  /* Tablet and phone (inferred): content height; the wordmark follows, cut by the bottom edge.
+     Two even columns: the 540px one pushed the page links off a tablet */
+  @media (max-width: 991px) {
     .footer {
       height: auto;
     }
     .footer__inner {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: none;
-      row-gap: var(--space-48);
+      row-gap: var(--space-64);
       height: auto;
     }
     .footer__meta {
@@ -195,13 +197,22 @@ const pages = [
     }
     .footer__legal {
       flex-wrap: wrap;
-      margin-top: calc(-1 * var(--space-32));
     }
     .footer :global(.footer__logo) {
       position: relative;
       top: auto;
       display: block;
       margin: var(--space-64) 0 -4vw;
+    }
+  }
+  /* Phone: one column */
+  @media (max-width: 767px) {
+    .footer__inner {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-48);
+    }
+    .footer__legal {
+      margin-top: calc(-1 * var(--space-32));
     }
   }
 

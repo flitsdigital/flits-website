@@ -4,6 +4,7 @@ export const nav = [
   { label: 'Over ons', href: '/over-ons' },
   { label: 'Projecten', href: '/projecten' },
   { label: 'Diensten', href: '/diensten' },
+  { label: 'Waarom?', href: '/waarom' },
 ];
 
 export const contact = {

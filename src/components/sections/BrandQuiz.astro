@@ -1,0 +1,179 @@
+---
+import Icon, { type IconName } from '../atoms/Icon.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  /** What you see, hear or notice, and the brand it belongs to. */
+  cards: { icon: IconName; label: string; clue: string; brand: string; why: string }[];
+  /** Under the cards until all three are turned, then the conclusion takes its place. */
+  hint: string;
+  conclusion: string;
+}
+
+const { title, lead, cards, hint, conclusion } = Astro.props;
+---
+
+<!-- /waarom: three cards that turn over (scripts/brand-page.ts). Names only, no logos of others. -->
+<section class="quiz" data-brand-quiz>
+  <SectionHeader title={title} lead={lead} span={8} spaced={false} />
+  <ul class="quiz__cards" role="list">
+    {
+      cards.map((card) => (
+        <li>
+          <button type="button" class="quiz__card" data-brand-card aria-expanded="false">
+            <span class="quiz__side quiz__side--front" data-card-front>
+              <span class="quiz__label"><Icon name={card.icon} />{card.label}</span>
+              <Heading as="span" size="36">{card.clue}</Heading>
+              <Text as="span" tone="muted">Draai om</Text>
+            </span>
+            <span class="quiz__side quiz__side--back" data-card-back>
+              <span class="quiz__label"><Icon name={card.icon} />{card.label}</span>
+              <Heading as="span" size="36">{card.brand}</Heading>
+              <Text as="span">{card.why}</Text>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="quiz__end">
+    <div class="quiz__hint"><Text size="l">{hint}</Text></div>
+    <div class="quiz__conclusion"><Text size="l">{conclusion}</Text></div>
+  </div>
+</section>
+
+<style>
+  .quiz {
+    display: grid;
+    gap: var(--space-48);
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: 0 var(--section-space-l);
+  }
+  .quiz__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+  .quiz__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-height: 19rem;
+    perspective: 75rem;
+    text-align: left;
+    border-radius: var(--radius-md);
+    transition: scale var(--duration-xs) var(--ease-out);
+  }
+  .quiz__card:active {
+    scale: 0.98;
+  }
+  .quiz__side {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding: var(--space-24);
+    border-radius: inherit;
+    backface-visibility: hidden;
+    transition: transform var(--duration-2xl) var(--ease-osmo);
+  }
+  .quiz__side--front {
+    background: var(--color-surface);
+  }
+  .quiz__side--back {
+    background: var(--color-brand-500);
+    color: var(--color-dark-900);
+    transform: rotateY(180deg);
+  }
+  .quiz__card[aria-expanded='true'] .quiz__side--front {
+    transform: rotateY(-180deg);
+  }
+  .quiz__card[aria-expanded='true'] .quiz__side--back {
+    transform: none;
+  }
+  .quiz__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font: var(--text-body);
+  }
+  .quiz__end {
+    display: grid;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .quiz__end > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-xl) var(--ease-out) var(--duration-l),
+      translate var(--duration-xl) var(--ease-out) var(--duration-l),
+      visibility 0s var(--duration-l);
+  }
+  .quiz__conclusion,
+  .quiz[data-quiz-done] .quiz__hint {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .quiz__conclusion {
+    translate: 0 var(--space-12);
+  }
+  .quiz[data-quiz-done] .quiz__conclusion {
+    opacity: 1;
+    translate: none;
+    visibility: visible;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .quiz__card[aria-expanded='false']:hover .quiz__side--front {
+      transform: rotateY(-10deg);
+    }
+  }
+  /* Without JS nothing turns: clue and answer under each other */
+  @media (scripting: none) {
+    .quiz__side--back {
+      grid-area: 2 / 1;
+      transform: none;
+    }
+    .quiz__hint {
+      display: none;
+    }
+    .quiz__conclusion {
+      opacity: 1;
+      translate: none;
+      visibility: visible;
+    }
+  }
+  /* Three narrow cards: "Hamsteren!" has to fit on one line */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .quiz__side :global(.heading) {
+      font: var(--text-display-24);
+      line-height: 1.1;
+    }
+  }
+  @media (max-width: 991px) {
+    .quiz__card {
+      min-height: 16rem;
+    }
+    .quiz__side {
+      padding: var(--space-20);
+    }
+  }
+  @media (max-width: 767px) {
+    .quiz {
+      gap: var(--space-28);
+    }
+    .quiz__cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+    .quiz__card {
+      min-height: 11rem;
+    }
+  }
+</style>

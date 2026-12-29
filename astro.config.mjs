@@ -44,6 +44,8 @@ export default defineConfig({
     '/diensten/social-media-content': '/diensten/social-media',
     '/diensten/foto-video': '/diensten/foto-en-video',
     '/diensten/branding': '/diensten/grafische-vormgeving',
+    // The two Starcars cases became one
+    '/projecten/starcars-en-coffee-2025': '/projecten/starcars-en-coffee',
     '/legal/algemene-voorwaarden': '/algemene-voorwaarden',
     '/legal/privacybeleid': '/privacybeleid',
   },

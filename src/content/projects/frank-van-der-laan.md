@@ -40,7 +40,7 @@ caseStudy:
     - title: Onze aanpak
       body:
         - We bouwden de site in Webflow, met de service, een afsprakenknop, openingstijden, veelgestelde vragen en een eigen ‘Werken bij’-pagina met vacatures.
-        - Daarna kwamen we langs voor foto’s van het personeel, de werkplaats en de vrachtwagens. Zo werd de website nog persoonlijker.
+        - We kwamen ook langs voor foto’s van het personeel, de werkplaats en de vrachtwagens. Zo werd de website nog persoonlijker.
         - Daarna moesten er ook mensen naar de website komen. Daarom maken we elke maand short form content voor de socials van Frank van der Laan, om het bereik te vergroten en het bedrijf mooi in beeld te brengen.
     - [../../assets/images/case/frank-van-der-laan/monteur.jpg, ../../assets/images/case/frank-van-der-laan/telefoon-hand.jpg]
     - ../../assets/images/case/frank-van-der-laan/cijfer-kaarten.jpg

@@ -252,12 +252,15 @@ const { backLink } = Astro.props;
     margin-left: auto;
   }
 
-  /* ---------- Mobile (Osmo "medium" breakpoint) ---------- */
-  @media (max-width: 991px) {
-    /* shortcut: no room in the mobile bar; the back link returns in the mobile pass (fase 5) */
+  /* Small laptops: the centred back link would run into the menu; "Projecten" goes to the same page. No room in the mobile bar either. */
+  @media (max-width: 1279px) {
     .nav__back {
       display: none;
     }
+  }
+
+  /* ---------- Mobile (Osmo "medium" breakpoint) ---------- */
+  @media (max-width: 991px) {
     .nav__dark-overlay {
       position: absolute;
       inset: 0;

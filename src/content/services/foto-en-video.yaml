@@ -26,7 +26,7 @@ page:
   blocks:
     - type: features
       title: Wat we voor je maken
-      lead: Een foto van een telefoon en een van een goede camera zie je meteen uit elkaar. Wij regelen alles, van het idee tot de bestanden in het juiste formaat.
+      lead: Het verschil tussen een foto met je telefoon en een foto met een goede camera zie je meteen. Wij regelen alles, van het idee tot de bestanden in het juiste formaat.
       variant: services
       items:
         - { icon: lightbulb, title: Concept en ideeën, text: 'We bedenken wat we filmen en hoe, zodat de beelden jouw verhaal vertellen.' }
@@ -48,7 +48,7 @@ page:
         - Een opnamedag levert vaak meer op dan één video. Uit dezelfde dag halen we foto’s voor je website en korte video’s voor je socials.
       actions:
         - { label: Ik heb interesse!, href: '#contact' }
-      photo: { image: ../../assets/images/services/filmen-bij-sportwagens.jpg, alt: Een van ons filmt sportwagens op locatie }
+      photo: { image: ../../assets/images/case/kaasloods28/foto-rik-portret.jpg, alt: Rik achter de toonbank van zijn kaaswinkel Kaasloods28 }
     - type: projects
       title: Foto en video die wij maakten
       ticker: [Foto & video]
@@ -68,10 +68,10 @@ page:
       title: Video’s van je bedrijf of evenement
       body:
         - Een bedrijfsvideo, een aftermovie of korte video’s. Wij bedenken wat we filmen, komen langs en monteren alles zelf.
-        - Filmen kan ook met een drone. Bij Starcars en Coffee zie je zo in één keer het hele terrein vol Mercedessen.
+        - Filmen kan ook met een drone. Bij Starcars & Coffee zie je zo in één keer het hele terrein vol Mercedessen.
       actions:
         - { label: Meer over videografie, href: /diensten/video }
-        - { label: Bekijk Starcars en Coffee, href: '/projecten/starcars-en-coffee-2025', variant: secondary }
+        - { label: Bekijk Starcars & Coffee, href: '/projecten/starcars-en-coffee', variant: secondary }
       mediaSide: left
       photo: { image: ../../assets/images/case/starcars-2025/luchtfoto.jpg, alt: Dronebeeld van een weiland vol geparkeerde Mercedessen en bezoekers }
     - type: steps

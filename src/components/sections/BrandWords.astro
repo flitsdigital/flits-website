@@ -1,0 +1,74 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Icon, { type IconName } from '../atoms/Icon.astro';
+
+interface Props {
+  title: string;
+  /** {icon-name} in the text puts that icon in front of the next word. */
+  paragraphs: string[];
+}
+
+const { title, paragraphs } = Astro.props;
+const words = paragraphs.map((p) =>
+  p.split(' ').map((word) => {
+    const [, icon, text] = word.match(/^\{([a-z-]+)\}(.+)$/) ?? [];
+    return { icon: icon as IconName | undefined, text: text ?? word };
+  }),
+);
+---
+
+<!-- /waarom: big text that lights up word by word while you scroll (scripts/brand-page.ts) -->
+<section class="brand-words">
+  <Heading>{title}</Heading>
+  <div class="brand-words__text" data-brand-words>
+    {
+      words.map((line) => (
+        <p>
+          {line.map(({ icon, text }) => (
+            <>
+              <span class="brand-words__word" data-word>{icon && <span class="brand-words__icon" data-word-icon=""><Icon name={icon} size={24} /></span>}{text}</span>{' '}
+            </>
+          ))}
+        </p>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .brand-words {
+    display: grid;
+    gap: 2.625rem; /* 42px, as TextBlock */
+    width: var(--span-8);
+    margin-inline: auto;
+    padding-block: var(--section-space-l);
+  }
+  .brand-words__text {
+    display: grid;
+    gap: 1em;
+    font: var(--text-body-xl-medium);
+  }
+  .brand-words__word:has(.brand-words__icon) {
+    white-space: nowrap;
+  }
+  .brand-words__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.25em;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    vertical-align: -0.24em;
+    transition:
+      background-color var(--duration-l) var(--ease-out),
+      rotate var(--duration-l) var(--ease-out);
+  }
+  .brand-words__icon :global(.icon) {
+    scale: 0.85;
+  }
+  .brand-words__icon[data-word-icon='on'] {
+    background: var(--color-brand-500);
+    rotate: -6deg;
+  }
+</style>

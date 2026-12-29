@@ -101,13 +101,6 @@
   position: relative;
 }
 
-/* The small card in the corner */
-.bunny-dock .volume {
-  --volume-size: 2.25rem;
-  right: var(--space-8);
-  bottom: var(--space-8);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .volume {
     clip-path: none;

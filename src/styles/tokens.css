@@ -26,6 +26,9 @@
   --color-light-muted-on-dark: rgb(246 232 249 / 0.8);
   --color-border-subtle: rgb(31 4 37 / 0.1);
   --color-border-on-dark: rgb(255 255 255 / 0.6);
+  --color-flame: #ff7a1a; /* the flames on /waarom */
+  --color-purple: #2d1140; /* our purple, light enough to read as purple (drawings on /waarom) */
+  --color-purple-light: #4a2560;
   --color-black: #000000; /* video letterbox / dimming (Bunny player) */
 
   /* @group Kleuren — merken van derden (their colours, not ours) */

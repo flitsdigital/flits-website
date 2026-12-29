@@ -48,9 +48,9 @@ const centred = [...items.slice(1), ...items.slice(0, 1)];
     text-align: center;
     color: var(--color-light-100);
   }
-  /* Slider box = one polaroid (528px); centres line up on y=598 like Figma */
+  /* Slider box = one polaroid */
   .bts :global(.bts__slider) {
-    height: 33rem;
+    height: 25.5rem;
     margin-top: var(--section-space-m);
   }
   /* Phone: the hands hang under the polaroid */
@@ -59,8 +59,8 @@ const centred = [...items.slice(1), ...items.slice(0, 1)];
       padding-bottom: 6.125rem;
     }
     .bts :global(.bts__slider) {
-      height: min(33rem, 83vw + 3.25rem); /* follows the narrower polaroid */
-      --radial-slider-gap: 56px;
+      height: min(25.5rem, 67vw + 2.75rem); /* follows the narrower polaroid */
+      --radial-slider-gap: 40px;
     }
   }
 </style>

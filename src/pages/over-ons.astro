@@ -27,7 +27,7 @@ const team = await getFounders();
 const [jordi, joery] = team;
 const founders = avatarsOf(team);
 const logos = await getCollection('logowall');
-const reviews = await inFileOrder('reviews');
+const reviews = (await inFileOrder('reviews')).filter((r) => !r.data.caseOnly);
 const moments = (await inFileOrder('behindTheScenes')).map((m) => m.data);
 const schema = [
   breadcrumbs([{ name: 'Over ons', path: '/over-ons' }]),

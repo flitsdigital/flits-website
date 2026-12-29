@@ -12,12 +12,20 @@ interface Props {
   images: ImageMetadata[];
   /** Alt text per photo (lib/projects.ts photoAlt). */
   alt: (img: ImageMetadata) => string;
+  /** One shape for every photo (e.g. '4/5') instead of the Figma rhythm: nothing gets cropped when they all share it. */
+  ratio?: string;
 }
 
-const { title, ticker, images, alt } = Astro.props;
+const { title, ticker, images, alt, ratio } = Astro.props;
 // Figma 1:3217–1:3220: 616px wide photos, heights 786 / 476 / 496 / 803, repeating.
 const ratios = ['616/786', '616/476', '616/496', '616/803'];
-const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios[i % 4] })).filter((_, i) => i % 2 === col));
+// Photos of one shape also fill three columns, when that leaves no gap
+const count = ratio && images.length % 3 === 0 ? 3 : 2;
+// Three photos: one tall on the left, two on the right that end at the same height (476 + 48 + 496)
+const trio = !ratio && images.length === 3;
+if (trio) ratios[0] = '616/1020';
+const columnOf = (i: number) => (trio ? Math.min(i, 1) : i % count);
+const columns = Array.from({ length: count }, (_, col) => images.map((src, i) => ({ src, order: i, ratio: ratio ?? ratios[i % 4] })).filter((_, i) => columnOf(i) === col));
 ---
 
 <!-- Figma 1:3202: white block, ticker + title, two staggered photo columns -->
@@ -28,11 +36,11 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
         <Ticker items={ticker} class="case-gallery__ticker" />
         <Heading>{title}</Heading>
       </header>
-      <div class="case-gallery__grid">
+      <div class="case-gallery__grid" style={`--columns:${count}`}>
         {
           columns.map((col) => (
             <div class="case-gallery__col">
-              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 800, 1232]} sizes="(min-width: 1440px) 616px, (min-width: 768px) 45vw, 90vw" style={`aspect-ratio:${img.ratio}`} />)}
+              {col.map((img) => <Image src={img.src} alt={alt(img.src)} widths={[616, 800, 1232]} sizes={`(min-width: 1440px) ${Math.round(1232 / count)}px, (min-width: 768px) ${Math.round(90 / count)}vw, 90vw`} style={`aspect-ratio:${img.ratio};order:${img.order}`} />)}
             </div>
           ))
         }
@@ -61,7 +69,7 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
   }
   .case-gallery__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 6 columns each */
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     gap: var(--grid-gap);
     width: var(--grid-width);
     margin-inline: auto;
@@ -100,7 +108,7 @@ const columns = [0, 1].map((col) => images.map((src, i) => ({ src, ratio: ratios
       scrollbar-width: none;
     }
     .case-gallery__col {
-      display: contents;
+      display: contents; /* the photos' own order puts both columns back in one row */
     }
     .case-gallery__col :global(img) {
       flex: none;

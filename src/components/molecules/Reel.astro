@@ -20,7 +20,7 @@ const { image, alt, video, label = 'Video', views, button } = Astro.props;
 
 <!-- One upright video that starts on a click, with sound -->
 <figure class:list={['reel', button && `reel--${button}`]} data-reel-player={video ? '' : undefined}>
-  <Image src={image} alt={alt} widths={[480, 720]} sizes="(max-width: 767px) 62vw, (max-width: 1023px) 34vw, 23vw" quality={88} />
+  <Image src={image} alt={alt} widths={[480, 720]} sizes="(max-width: 767px) 90vw, 20rem" quality={88} />
   {
     video && (
       <>

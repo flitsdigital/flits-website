@@ -46,6 +46,11 @@ const { avatars, eyebrow, title, lead, stats } = Astro.props;
     width: var(--grid-width);
     margin-inline: auto;
   }
+  /* One card: under the title instead of alone at the far left */
+  .stats-panel__stats:has(> :global(:only-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: var(--span-8);
+  }
   /* Phone: three across doesn't fit, so they are one row to swipe through; the next card peeks in from the side */
   @media (max-width: 767px) {
     .stats-panel {
@@ -68,7 +73,9 @@ const { avatars, eyebrow, title, lead, stats } = Astro.props;
       scrollbar-width: none;
     }
     .stats-panel__stats:has(> :global(:only-child)) {
+      grid-template-columns: none;
       grid-auto-columns: 100%; /* nothing to swipe to */
+      width: 100%;
     }
     .stats-panel__stats > :global(*) {
       scroll-snap-align: start;

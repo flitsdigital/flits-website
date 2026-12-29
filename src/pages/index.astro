@@ -27,7 +27,7 @@ import fan_dsc04433 from '../assets/images/fan/dsc04433.jpg';
 
 // Home (Figma 1:1176). Sections own their spacing, so a page is just the list in design order.
 const projects = await getProjects();
-const reviews = await inFileOrder('reviews');
+const reviews = (await inFileOrder('reviews')).filter((r) => !r.data.caseOnly);
 // The over-ons logo wall lists some logos twice (grid layout); here each client once
 const logos = [...new Map((await getCollection('logowall', (l) => !!l.data.row)).map((l) => [l.data.logo.src, l.data])).values()];
 const services = await getTeaserServices();
@@ -48,7 +48,7 @@ const fan = [fan_lamborghini, fan_dsc04433, fan_still_0717, fan_gesprek, fan_con
     avatars={founders}
     title="Wij maken"
     highlight="Impact"
-    rotatingWords={['Impact', 'Websites', "Video's", 'Webshops', 'Content']}
+    rotatingWords={['Impact', 'Websites', 'Video’s', 'Webshops', 'Content']}
     intro={['Websites en social media voor ondernemers in Drenthe.', 'Jordi bouwt je site, Joery maakt je video’s.']}
   >
     <ImageFan slot="media" images={fan} />

@@ -5,7 +5,7 @@
  * and it starts per page view from app.ts (Swup) with a cleanup: every document/window listener hangs on the
  * page scope's signal, observers disconnect, playback stops and hls is destroyed.
  */
-import { loadHls, whenNear, onHlsFail, pauseOthers, labelPlayButtons, labelMuteButton } from './bunny-player';
+import { loadHls, whenNear, onHlsFail, pauseOthers, pauseOutOfView, labelPlayButtons, labelMuteButton } from './bunny-player';
 import { addVolumeSlider, useChosenVolume } from './volume';
 import type { PageScope } from './page-scope';
 
@@ -358,6 +358,8 @@ function initBunnyPlayer(scope) {
       setHover('idle'); clearTimeout(hoverTimer);
       if (trackingMove) { trackingMove = false; window.removeEventListener('pointermove', onPointerMoveGlobal); }
     });
+
+    if (!autoplay) pauseOutOfView(player, video, scope);
 
     // In-view auto play/pause (only when autoplay is true)
     if (autoplay) {

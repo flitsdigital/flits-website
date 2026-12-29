@@ -1,0 +1,183 @@
+---
+import Panel from '../atoms/Panel.astro';
+import Icon, { type IconName } from '../atoms/Icon.astro';
+import Text from '../atoms/Text.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  items: { icon: IconName; text: string }[];
+  /** [from this score, line under the bolt], lowest first, starting at 0 */
+  lines: [number, string][];
+}
+
+const { title, lead, items, lines } = Astro.props;
+const bolt = 'M6 3.0567C6 3.0567 5.0027 5.14433 4.37736 8H2.29111L2.84097 4.94845H0C0 4.94845 0.991914 2.86083 1.62264 0H3.70889L3.15903 3.0567H6Z'; // assets/icons/bolt.svg
+---
+
+<!-- /waarom: tick what is right; the bolt fills up (scripts/brand-page.ts). Nothing is sent or saved. -->
+<Panel as="section" theme="dark">
+  <div class="check" data-brand-check={JSON.stringify(lines)}>
+    <SectionHeader title={title} lead={lead} span={8} spaced={false} />
+    <div class="check__body">
+      <ul class="check__items" role="list">
+        {
+          items.map((item) => (
+            <li>
+              <label class="check__item">
+                <input type="checkbox" class="visually-hidden" autocomplete="off" />
+                <span class="check__icon"><Icon name={item.icon} /></span>
+                <Text as="span" size="m">{item.text}</Text>
+                <svg class="check__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8-9" pathLength="1" /></svg>
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="check__score">
+        <svg class="check__bolt" viewBox="0 0 6 8" aria-hidden="true">
+          <path class="check__empty" d={bolt} />
+          <path class="check__full" d={bolt} />
+        </svg>
+        <p class="check__count"><span data-check-score>0</span> van de {items.length}</p>
+        <div class="check__line" aria-live="polite"><Text size="m"><span data-check-line>{lines[0][1]}</span></Text></div>
+      </div>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  .check {
+    display: grid;
+    gap: var(--space-48);
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: var(--section-space-m);
+  }
+  .check__body {
+    display: grid;
+    grid-template-columns: var(--span-8) minmax(0, 1fr);
+    gap: var(--grid-gap);
+    align-items: center;
+  }
+  .check__items {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .check__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-12) var(--space-16) var(--space-12) var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    cursor: pointer;
+    user-select: none;
+    transition: scale var(--duration-xs) var(--ease-out);
+  }
+  .check__item:active {
+    scale: 0.985;
+  }
+  .check__item:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .check__icon {
+    display: grid;
+    place-items: center;
+    width: var(--space-48);
+    height: var(--space-48);
+    border-radius: var(--radius-sm);
+    background: var(--color-overlay-light-10);
+    transition:
+      background-color var(--duration-m) var(--ease-out),
+      color var(--duration-m) var(--ease-out),
+      rotate var(--duration-l) var(--ease-out);
+  }
+  .check__item:has(:checked) .check__icon {
+    background: var(--color-brand-500);
+    color: var(--color-dark-900);
+    rotate: -6deg;
+  }
+  .check__tick {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--duration-m) var(--ease-out);
+  }
+  .check__tick path {
+    fill: none;
+    stroke: var(--color-brand-500);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.2;
+    transition: stroke-dashoffset var(--duration-m) var(--ease-out);
+  }
+  .check__item:has(:checked) .check__tick {
+    border-color: var(--color-brand-500);
+  }
+  .check__item:has(:checked) .check__tick path {
+    stroke-dashoffset: 0;
+  }
+  .check__score {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-12);
+    text-align: center;
+  }
+  .check__bolt {
+    width: 7.5rem;
+    height: auto;
+    margin-bottom: var(--space-8);
+  }
+  .check__empty {
+    fill: var(--color-surface);
+  }
+  .check__full {
+    fill: var(--color-brand-500);
+    clip-path: inset(calc((1 - var(--score, 0)) * 100%) 0 0);
+    transition: clip-path var(--duration-xl) var(--ease-osmo);
+  }
+  .check[data-check-full] .check__bolt {
+    animation: check-full var(--duration-xl) var(--ease-out) var(--duration-l);
+  }
+  @keyframes check-full {
+    40% {
+      transform: scale(1.12) rotate(4deg);
+    }
+  }
+  .check__count {
+    font: var(--text-display-36);
+    text-transform: uppercase;
+  }
+  .check__line {
+    min-height: 2.6em; /* two lines: nothing jumps when the text changes */
+    text-wrap: balance;
+  }
+  @media (max-width: 991px) {
+    .check__body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-32);
+    }
+    .check__bolt {
+      width: 5rem;
+    }
+  }
+  @media (max-width: 767px) {
+    .check {
+      gap: var(--space-28);
+    }
+    .check__item {
+      gap: var(--space-12);
+      padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+    }
+    .check__item :global(.text) {
+      font: var(--text-body);
+    }
+  }
+</style>

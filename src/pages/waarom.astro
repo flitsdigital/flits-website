@@ -1,0 +1,133 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import HeroPage from '../components/sections/HeroPage.astro';
+import BrandWords from '../components/sections/BrandWords.astro';
+import BrandQuiz from '../components/sections/BrandQuiz.astro';
+import BrandParts from '../components/sections/BrandParts.astro';
+import BrandSwitch from '../components/sections/BrandSwitch.astro';
+import BrandCheck from '../components/sections/BrandCheck.astro';
+import BrandExample from '../components/sections/BrandExample.astro';
+import SplitMedia from '../components/sections/SplitMedia.astro';
+import BrandFire from '../components/atoms/BrandFire.astro';
+import Button from '../components/atoms/Button.astro';
+import type { ComponentProps } from 'astro/types';
+import { breadcrumbs } from '../lib/schema';
+import { projectHref } from '../lib/content';
+import website from '../assets/images/case/frank-van-der-laan/website-team.jpg';
+import bord from '../assets/images/case/frank-van-der-laan/hero.jpg';
+import monteur from '../assets/images/case/frank-van-der-laan/monteur.jpg';
+import post from '../assets/images/services/socials/frank-tolkastje.jpg';
+import knop from '../assets/images/case/frank-van-der-laan/afspraak-knop.jpg';
+import samen from '../assets/images/about/samen-camera-klapper.jpg';
+
+// Waarom?: our view on branding (concept PDF, 28 dec 2026). Explains, doesn't sell: branding is not a service here.
+const groups: ComponentProps<typeof BrandParts>['groups'] = [
+  {
+    title: 'Wat ze zien',
+    items: [
+      { icon: 'brush', title: 'Logo en huisstijl', text: 'Je naam, je kleuren en je lettertype. Op je bus, je gevel en je visitekaartje.' },
+      { icon: 'search', title: 'Website', text: 'Hier zoeken mensen op wat je doet, wat het kost en hoe ze je bereiken.' },
+      { icon: 'camera', title: 'Foto’s', text: 'Met je eigen mensen en je eigen werk erop. Een stockfoto zegt niks over jou.' },
+      { icon: 'video', title: 'Video’s', text: 'Zo zien mensen hoe je werkt en met wie ze te maken krijgen.' },
+      { icon: 'heart', title: 'Social media', text: 'Wat je plaatst, maar ook hoe lang je laatste post geleden is.' },
+    ],
+  },
+  {
+    title: 'Wat ze horen',
+    items: [
+      { icon: 'chat', title: 'Hoe je praat', text: 'Je of u, met een grapje of juist zakelijk. Aan de telefoon, in een mail en in een appje.' },
+      { icon: 'star', title: 'Wat anderen zeggen', text: 'In reviews, maar ook op een verjaardag.' },
+    ],
+  },
+  {
+    title: 'Wat ze merken',
+    items: [
+      { icon: 'smile', title: 'Hoe je met klanten omgaat', text: 'Of je meedenkt, en hoe je het oplost als er iets misgaat.' },
+      { icon: 'clock', title: 'Of je doet wat je zegt', text: 'Op tijd komen, en terugbellen als je dat hebt beloofd.' },
+    ],
+  },
+];
+---
+
+<PageLayout
+  schema={[breadcrumbs([{ name: 'Waarom?', path: '/waarom' }])]}
+  title="Wat is branding en waarom is het belangrijk? — Flits"
+  description="Geen paniek, er staat niks in brand. Branding is alles wat mensen van je bedrijf zien, horen en merken. We leggen uit waarom dat verder gaat dan een logo."
+>
+  <HeroPage
+    breadcrumb={[{ label: 'Waarom?' }]}
+    title="Branding."
+    intro={['Geen paniek. Er staat niks in brand.', 'Maar weet je eigenlijk wel wat branding voor jouw bedrijf betekent?']}
+  >
+    <Fragment slot="title"><BrandFire>Brand</BrandFire>ing.</Fragment>
+  </HeroPage>
+  <BrandWords
+    title="Branding is meer dan je logo."
+    paragraphs={[
+      'Het is alles wat mensen van je bedrijf {eye}zien, {ear}horen en {smile}merken. Je logo hoort daarbij, maar je website, je foto’s en hoe je de telefoon opneemt ook.',
+      'Van al die dingen samen maken mensen een beeld van je. Ook als je daar zelf nooit over hebt nagedacht.',
+    ]}
+  />
+  <BrandQuiz
+    title="Welk merk is dit?"
+    lead="Drie keer zonder logo."
+    hint="Draai de kaarten om voor het antwoord."
+    cards={[
+      { icon: 'eye', label: 'Zien', clue: 'Een paarse koe', brand: 'Milka', why: 'Eén kleur en één dier, al jaren hetzelfde.' },
+      { icon: 'ear', label: 'Horen', clue: 'Hamsteren!', brand: 'Albert Heijn', why: 'Eén woord is genoeg.' },
+      { icon: 'smile', label: 'Merken', clue: 'Zelf in elkaar zetten', brand: 'IKEA', why: 'Je doet het halve werk zelf en je komt toch terug.' },
+    ]}
+    conclusion="Geen logo gezien en toch weet je om wie het gaat. Dat is branding."
+  />
+  <BrandParts title="Dit hoort er allemaal bij" lead="Je bent er vaak al mee bezig zonder dat je het branding noemt." groups={groups} />
+  <BrandSwitch
+    title="Wat het verschil maakt"
+    lead="We nemen onszelf als voorbeeld."
+    messy={{ label: 'Alles anders', text: 'Elke keer een andere kleur, andere letters en een andere naam. Je ziet niet dat het één bedrijf is.' }}
+    whole={{ label: 'Eén huisstijl', text: 'Overal hetzelfde logo, hetzelfde paars en hetzelfde geel. Wie de bus ziet, herkent de website ook.' }}
+  />
+  <BrandExample
+    title="Zo ziet dat er in het echt uit"
+    lead="Dit is Frank van der Laan, een truckwerkplaats in Emmen. Op het bord langs de weg, de website en in de posts zie je hetzelfde rood. Op de foto’s staan de monteurs die er echt werken."
+    items={[
+      { image: website, alt: 'Homepage van Truck en Trailer Services met ernaast het socialmediaprofiel op een telefoon', label: 'De website', icon: 'search' },
+      { image: bord, alt: 'Rood bord van Frank van der Laan langs de weg, voor het bedrijfspand', label: 'Het bord langs de weg', icon: 'pin', position: '32% 50%' },
+      { image: monteur, alt: 'Monteur kijkt vanuit de smeerput omhoog onder een vrachtwagen', label: 'De foto’s', icon: 'camera' },
+      { image: post, alt: 'Post van Frank van der Laan met de tekst: let op, is jouw tolkastje al ingebouwd?', label: 'De posts', icon: 'heart' },
+      { image: knop, alt: 'Rode knop Afspraak maken op de website', label: 'De knop op de website', icon: 'calendar' },
+    ]}
+    action={{ label: 'Bekijk het project', href: projectHref('frank-van-der-laan') }}
+  />
+  <BrandCheck
+    title="Hoe zit het bij jou?"
+    lead="Vink aan wat klopt."
+    items={[
+      { icon: 'brush', text: 'Mijn logo en kleuren zijn overal hetzelfde' },
+      { icon: 'search', text: 'Op mijn website staat wat ik nu doe' },
+      { icon: 'camera', text: 'Op mijn foto’s staan mijn eigen mensen en werk' },
+      { icon: 'heart', text: 'Ik heb deze maand nog iets geplaatst' },
+      { icon: 'star', text: 'Mijn laatste review is nog geen 5 maanden oud' },
+      { icon: 'clock', text: 'Ik bel terug als ik dat beloof' },
+    ]}
+    lines={[
+      [0, 'Nog niks aangevinkt.'],
+      [1, 'Hier valt nog wat te doen.'],
+      [3, 'Je bent al een eind op weg.'],
+      [5, 'Nog één ding en het klopt.'],
+      [6, 'Alles klopt. Zo houden.'],
+    ]}
+  />
+  <SplitMedia
+    title="Waarom wij alles samen doen"
+    body={[
+      'Laat je je logo, foto’s en website door drie bedrijven maken, dan moet je drie keer uitleggen wat je wilt. En dan is het nog de vraag of het bij elkaar past.',
+      'Wij doen het met z’n tweeën. Joery maakt de foto’s en video’s, Jordi bouwt de website. Je hoeft niet alles tegelijk te laten doen.',
+    ]}
+    photo={{ image: samen, alt: 'Joery met een camera en Jordi met een filmklapper voor een geel frame', position: '50% 10%' }}
+  >
+    <Fragment slot="actions">
+      <Button href="/contact">Start een project</Button>
+      <Button variant="secondary" href="/diensten">Bekijk wat we doen</Button>
+    </Fragment>
+  </SplitMedia>
+</PageLayout>

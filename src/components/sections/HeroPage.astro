@@ -7,6 +7,7 @@ import HeroMedia from '../atoms/HeroMedia.astro';
 interface Props {
   /** Trail after "Home"; the last item is this page. */
   breadcrumb: { label: string; href?: string }[];
+  /** The "title" slot can dress it up (a highlighted word); the plain text stays the label. */
   title: string;
   intro: string[];
   /** l: overview pages (116px title, 32px intro) · m: service pages (76px, 24px) */
@@ -27,7 +28,7 @@ const hasMedia = Boolean(mediaHtml);
   <div class="hero-page__content">
     <Breadcrumb items={[{ label: 'Home', href: '/' }, ...breadcrumb]} />
     <div class="hero-page__text">
-      <Heading as="h1" size={size === 'l' ? '116' : '76'}>{title}</Heading>
+      <Heading as="h1" size={size === 'l' ? '116' : '76'} aria-label={Astro.slots.has('title') ? title : undefined}><slot name="title">{title}</slot></Heading>
       {intro.length > 0 && <div class="hero-page__intro">{intro.map((line) => <p>{line}</p>)}</div>}
     </div>
   </div>

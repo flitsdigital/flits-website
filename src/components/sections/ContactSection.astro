@@ -56,6 +56,12 @@ const { title, lead } = Astro.props;
   .contact__widgets > :global(.slot) {
     align-self: stretch; /* as tall as the clock next to it */
   }
+  /* Half a page is too narrow for the big title: "fotograferen?" ran off the screen */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .contact__side :global(.section-header .heading) {
+      font-size: 4.2vw;
+    }
+  }
   /* Tablet: the side column is 3 columns; one column is too narrow for a widget, so clock and widget share it */
   @media (max-width: 991px) {
     .contact__widgets {

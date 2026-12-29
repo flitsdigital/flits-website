@@ -1,0 +1,122 @@
+---
+import Panel from '../atoms/Panel.astro';
+import IconTile from '../atoms/IconTile.astro';
+import type { IconName } from '../atoms/Icon.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  /** What people see, hear and notice; each with its own list. */
+  groups: { title: string; items: { icon: IconName; title: string; text: string }[] }[];
+}
+
+const { title, lead, groups } = Astro.props;
+---
+
+<!-- /waarom, no Figma page: white panel, per group the name on the left and its parts in rows on the right -->
+<Panel as="section">
+  <div class="brand-parts">
+    <SectionHeader title={title} lead={lead} span={8} spaced={false} />
+    <div class="brand-parts__groups">
+      {
+        groups.map((group) => (
+          <div class="brand-parts__group">
+            <Heading as="h3" size="24" class="brand-parts__name">{group.title}</Heading>
+            <ul class="brand-parts__items" role="list">
+              {group.items.map((item) => (
+                <li class="brand-parts__item">
+                  <div class="brand-parts__what">
+                    <IconTile icon={item.icon} />
+                    <Heading as="h4" size="24">{item.title}</Heading>
+                  </div>
+                  <Text size="m" tone="secondary">{item.text}</Text>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Panel>
+
+<style>
+  .brand-parts {
+    display: grid;
+    gap: var(--section-space-s);
+    width: var(--grid-width);
+    margin-inline: auto;
+    padding-block: var(--section-space-m);
+  }
+  .brand-parts__groups {
+    display: grid;
+    gap: var(--space-64);
+  }
+  .brand-parts__group {
+    display: grid;
+    grid-template-columns: var(--span-3) minmax(0, 1fr);
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+  /* The name stays in view while its rows scroll by */
+  .brand-parts :global(.brand-parts__name) {
+    position: sticky;
+    top: var(--space-96);
+    padding-block: var(--space-28);
+  }
+  .brand-parts__item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: center;
+    padding-block: var(--space-24);
+    border-top: 1px solid var(--color-border);
+  }
+  .brand-parts__what {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-16);
+  }
+  /* The icon turns into place as its row comes up (browsers without scroll timelines just show it) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .brand-parts__what :global(.icon-tile) {
+        animation: brand-parts-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 28%;
+      }
+    }
+  }
+  @keyframes brand-parts-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5) rotate(-24deg);
+    }
+  }
+  .brand-parts__items > :last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (max-width: 991px) {
+    .brand-parts__groups {
+      gap: var(--space-48);
+    }
+    .brand-parts__group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .brand-parts :global(.brand-parts__name) {
+      position: static;
+      padding-block: 0 var(--space-16);
+    }
+  }
+  @media (max-width: 767px) {
+    .brand-parts__item {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-8);
+      padding-block: var(--space-20);
+    }
+  }
+</style>

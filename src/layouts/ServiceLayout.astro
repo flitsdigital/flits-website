@@ -91,29 +91,36 @@ const schema = [
           return <BehindTheScenes title={block.title} items={moments} />;
         case 'split':
           return (
-            <SplitMedia id={block.id} title={block.title} body={block.body} mediaSide={block.mediaSide} photo={block.photo}>
-              {block.eyebrow && <Eyebrow slot="eyebrow" avatars={founders} size="s">{block.eyebrow}</Eyebrow>}
-              {block.badge && <img slot="eyebrow" src={block.badge.image.src} width={block.badge.image.width} height={block.badge.image.height} alt={block.badge.alt} />}
-              {block.actions.length > 0 && (
-                <Fragment slot="actions">
-                  {block.actions.map((a) => <Button href={a.href} variant={a.variant}>{a.label}</Button>)}
+            <>
+              <SplitMedia id={block.id} title={block.title} body={block.body} mediaSide={block.mediaSide} photo={block.photo} photoInset={block.photoInset}>
+                {block.eyebrow && <Eyebrow slot="eyebrow" avatars={founders} size="s">{block.eyebrow}</Eyebrow>}
+                {block.badge && <img slot="eyebrow" src={block.badge.image.src} width={block.badge.image.width} height={block.badge.image.height} alt={block.badge.alt} />}
+                {block.actions.length > 0 && (
+                  <Fragment slot="actions">
+                    {block.actions.map((a) => <Button href={a.href} variant={a.variant}>{a.label}</Button>)}
+                  </Fragment>
+                )}
+                <Fragment slot="media">
+                  {block.phones.map((p) => <PhoneMockup {...p} />)}
                 </Fragment>
+              </SplitMedia>
+              {block.photos && (
+                <div class="service-strip">
+                  <PosterSlider items={block.photos} label={`Foto’s bij ${block.title.replace('\n', ' ')}`} ratio="16/9" />
+                </div>
               )}
-              <Fragment slot="media">
-                {block.phones.map((p) => <PhoneMockup {...p} />)}
-              </Fragment>
-            </SplitMedia>
+            </>
           );
         case 'steps':
           return <ProcessSteps title={block.title} lead={block.lead} steps={block.items} />;
         case 'projects':
           return <ProjectsGrid title={block.title} ticker={block.ticker} projects={featured(projects, { type: block.projectType })} />;
         case 'gallery':
-          return <CaseGallery title={block.title} ticker={block.ticker} images={block.images.map((i) => i.image)} alt={(img) => block.images.find((i) => i.image.src === img.src)?.alt ?? ''} />;
+          return <CaseGallery ratio="4/5" title={block.title} ticker={block.ticker} images={block.images.map((i) => i.image)} alt={(img) => block.images.find((i) => i.image.src === img.src)?.alt ?? ''} />;
         case 'posters':
           return (
             <section class="service-block">
-              <SectionHeader title={block.title} lead={block.lead}>
+              <SectionHeader title={block.title} lead={block.lead} {...(block.title.includes('\n') && { span: 10, class: 'service-fixed-lines' })}>
                 {block.actions.length > 0 && <Fragment slot="actions">{block.actions.map((a) => <Button href={a.href} variant={a.variant}>{a.label}</Button>)}</Fragment>}
               </SectionHeader>
               {block.slider ? <PosterSlider items={block.items} label={block.title} /> : <PosterRow items={block.items} ratio={block.ratio} />}
@@ -155,6 +162,9 @@ const schema = [
     width: var(--span-10);
     margin: 0 auto var(--section-space-l);
   }
+  .service-video:has(+ :global(.split)) {
+    margin-bottom: 0; /* the split brings its own space */
+  }
   .service-video__frame {
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -164,6 +174,26 @@ const schema = [
   }
   .service-posters {
     margin-bottom: var(--section-space-m);
+  }
+  /* A title with its own line breaks: the header is wider for it, the lead keeps the usual width */
+  :global(.service-fixed-lines p) {
+    max-width: var(--span-8);
+    margin-inline: auto;
+  }
+  /* On a phone the lines stay whole too: smaller, so each one fits */
+  @media (max-width: 767px) {
+    :global(.service-fixed-lines .heading) {
+      font-size: 6.6vw;
+    }
+  }
+  /* the features above bring their own space, and the videos belong to their heading */
+  .service-videos > :global(.section-header--spaced) {
+    padding-block: 0;
+  }
+  /* the photo strip belongs to the split above it */
+  .service-strip {
+    margin-top: calc(var(--grid-gap) - var(--section-space-l));
+    padding-bottom: var(--section-space-l);
   }
   .service-block {
     padding-bottom: var(--section-space-m);

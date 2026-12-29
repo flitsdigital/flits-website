@@ -54,7 +54,7 @@ caseStudy:
   results:
     title: Wat het oplevert
     body:
-      - Een klik op de Goudtour-advertenties kost vanaf € 0,20. Over alle steden samen is het gemiddeld € 0,24. Dat betaalt RPM om iemand naar de stop bij hen in de buurt te krijgen. Hoeveel taxaties daaruit komen, meten we per tourstop.
+      - Een klik op de Goudtour-advertenties kost vanaf € 0,20. Over alle steden samen is het gemiddeld € 0,24. Dat betaalt RPM om iemand uit de buurt van een tourstop op de site te krijgen. Hoeveel taxaties daaruit komen, meten we per tourstop.
       - De prijzen op de site verversen drie keer per dag, zonder dat iemand bij RPM iets hoeft te doen. De 4,9 op Google en 20 jaar vakmanschap bouwde RPM zelf op. De site laat dat nu direct zien.
     image: ../../assets/images/projects/rpm-edelmetaal.jpg
   stats:

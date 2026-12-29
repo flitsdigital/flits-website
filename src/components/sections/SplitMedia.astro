@@ -11,13 +11,15 @@ interface Props {
   /** Side the dark media block bleeds to. */
   mediaSide?: 'right' | 'left';
   /** One photo filling the media block, instead of phones in the slot. */
-  photo?: { image: ImageMetadata; alt: string };
+  photo?: { image: ImageMetadata; alt: string; /** object-position, when the wide block on tablets would cut off heads */ position?: string };
+  /** A second, smaller photo on the bottom right corner of the first. */
+  photoInset?: { image: ImageMetadata; alt: string };
   /** Anchor, for a link straight to this section. */
   id?: string;
   class?: string;
 }
 
-const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.props;
+const { title, body, mediaSide = 'right', photo, photoInset, id, class: className } = Astro.props;
 ---
 
 <!-- Figma 1:2754 + 1:2764 (social), 1:2956/1:2977 and 1:2962/1:3127 (website):
@@ -35,11 +37,12 @@ const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.
   <div class="split__media" data-theme="dark">
     {
       photo ? (
-        <Image class="split__photo" src={photo.image} alt={photo.alt} widths={[640, 960, 1392]} sizes={`(max-width: 991px) max(100vw, ${Math.round((30 * photo.image.width) / photo.image.height)}rem), 50vw`} />
+        <Image class="split__photo" src={photo.image} alt={photo.alt} style={photo.position && `object-position:${photo.position}`} widths={[640, 960, 1392]} sizes={`(max-width: 991px) max(100vw, ${Math.round((30 * photo.image.width) / photo.image.height)}rem), 50vw`} />
       ) : (
         <img class="split__shape" src={shape.src} width={shape.width} height={shape.height} alt="" />
       )
     }
+    {photoInset && <Image class="split__inset" src={photoInset.image} alt={photoInset.alt} widths={[400, 800]} sizes="(max-width: 767px) 50vw, 344px" />}
     <slot name="media" />
   </div>
 </section>
@@ -77,6 +80,15 @@ const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.
     height: 100%;
     object-fit: cover;
   }
+  .split__media :global(.split__inset) {
+    position: absolute;
+    right: var(--space-24);
+    bottom: var(--space-24);
+    width: min(21.5rem, 52%);
+    height: auto;
+    border: 0.25rem solid var(--color-light-0);
+    border-radius: var(--radius-md);
+  }
   .split__shape {
     position: absolute;
     top: 307px;
@@ -111,6 +123,12 @@ const { title, body, mediaSide = 'right', photo, id, class: className } = Astro.
     }
     .split .split__media {
       border-radius: var(--radius-md);
+    }
+  }
+  /* Small laptop: a long word in the big title ("Klazienaveen") ran under the photo */
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .split__copy :global(.heading) {
+      font-size: 4.2vw;
     }
   }
   /* Tablet and phone: text above the media, both across the grid (3 columns is too narrow for the title) */

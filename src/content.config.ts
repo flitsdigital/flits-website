@@ -111,6 +111,8 @@ const reviews = defineCollection({
       logoHeight: z.number().default(24),
       quote: z.array(z.string()),
       author: z.string(),
+      /** Only on its own case page, not in the reviews slider or the Google reviews widget. */
+      caseOnly: z.boolean().default(false),
       /** Only real photos; without one the card shows just the name. */
       avatar: image().optional(),
     }),
@@ -197,6 +199,10 @@ const servicePage = (image: ImageFunction) => {
         /** In the media block: phones on the dark background, or one photo filling it. */
         phones: z.array(phone).default([]),
         photo: z.object({ image: image(), alt: z.string() }).optional(),
+        /** A second, smaller photo on the corner of the first. */
+        photoInset: z.object({ image: image(), alt: z.string() }).optional(),
+        /** More photos (16/9) in a strip that slides by under the block. */
+        photos: z.array(z.object({ image: image(), alt: z.string() })).min(5).optional(),
       }),
       z.object({
         type: z.literal('steps'),

@@ -6,36 +6,47 @@ import RadialSlider from '../molecules/RadialSlider.astro';
 interface Props {
   items: { image: ImageMetadata; alt: string }[];
   label: string;
+  /** 4/5: posts. 16/9: photos and video stills, wider cards. */
+  ratio?: '4/5' | '16/9';
 }
 
-const { items, label } = Astro.props;
+const { items, label, ratio = '4/5' } = Astro.props;
+const wide = ratio === '16/9';
 ---
 
-<!-- Our posts (4/5) in a straight row that drifts by itself and can be dragged; same speed as the hero's ImageFan -->
-<div class="poster-slider">
+<!-- Our posts (4/5) or photos (16/9) in a straight row that drifts by itself and can be dragged; same speed as the hero's ImageFan -->
+<div class:list={['poster-slider', wide && 'poster-slider--wide']}>
   <RadialSlider label={label} speed={40} auto={24} angle={0} drag class="poster-slider__slider">
-    {items.map((item) => <Image class="poster-slider__post" src={item.image} alt={item.alt} widths={[400, 640, 800]} sizes="(max-width: 767px) 56vw, 21vw" />)}
+    {items.map((item) => <Image class="poster-slider__post" src={item.image} alt={item.alt} widths={wide ? [480, 800, 1200] : [400, 640, 800]} sizes={wide ? '(max-width: 767px) 17rem, 29rem' : '(max-width: 767px) 13rem, 18rem'} />)}
   </RadialSlider>
 </div>
 
 <style>
   .poster-slider {
     --post-width: 18rem;
+    --post-height: calc(var(--post-width) * 1.25);
     overflow-x: clip; /* the outer posts run off the screen */
   }
   .poster-slider :global(.poster-slider__slider) {
-    height: calc(var(--post-width) * 1.25);
+    height: var(--post-height);
     --radial-slider-gap: 20px;
   }
   .poster-slider :global(.poster-slider__post) {
     width: var(--post-width);
-    height: calc(var(--post-width) * 1.25);
+    height: var(--post-height);
     object-fit: cover;
     border-radius: var(--radius-sm);
+  }
+  .poster-slider--wide {
+    --post-width: 29rem;
+    --post-height: calc(var(--post-width) * 9 / 16);
   }
   @media (max-width: 767px) {
     .poster-slider {
       --post-width: 13rem;
+    }
+    .poster-slider--wide {
+      --post-width: 17rem;
     }
     .poster-slider :global(.poster-slider__slider) {
       --radial-slider-gap: 12px;

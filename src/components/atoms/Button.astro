@@ -26,6 +26,8 @@ const {
   ...rest
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
+/** Another site opens in a new tab. */
+const external = href?.startsWith('https://') && !disabled;
 const iconSize = variant === 'step' ? 20 : 18;
 ---
 
@@ -36,6 +38,8 @@ const iconSize = variant === 'step' ? 20 : 18;
   disabled={href ? undefined : disabled}
   role={href && disabled ? 'link' : undefined}
   aria-disabled={href && disabled ? 'true' : undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
   {...rest}
 >
   {icon && iconPosition === 'start' && <Icon name={icon} size={iconSize} />}
@@ -128,6 +132,7 @@ const iconSize = variant === 'step' ? 20 : 18;
   /* Touch: 44px tall pills, the height of the step buttons */
   @media (pointer: coarse) {
     .btn {
+      --btn-roll: 3lh; /* taller pill: at 2lh the copy peeked out at the bottom */
       min-height: 2.75rem;
     }
     .btn--outline {
@@ -135,6 +140,7 @@ const iconSize = variant === 'step' ? 20 : 18;
     }
   }
   .btn--step {
+    --btn-roll: 3lh;
     --btn-hover-color: var(--color-on-accent);
     --btn-hover-bg: var(--color-accent);
     height: 2.75rem;

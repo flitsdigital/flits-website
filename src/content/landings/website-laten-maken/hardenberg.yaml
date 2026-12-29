@@ -19,7 +19,7 @@ page:
       title: Zo werken we samen als we niet om de hoek zitten
       body:
         - Het eerste gesprek voeren we bij jou op de zaak. Daar zien we wat je doet, wie je klanten zijn en wat er nu online staat. Daarna gaat het meeste per app of mail, en zie je het ontwerp eerst voordat we iets bouwen.
-        - Voor de foto’s komen we terug. Dat doen we zelf, met dezelfde twee mensen die je site ontwerpen en bouwen. Je hebt dus één aanspreekpunt, van het eerste gesprek tot de dag dat de site live gaat.
+        - Voor de foto’s komen we terug. Dat doen we zelf, met dezelfde twee mensen die je site ontwerpen en bouwen. Je hebt dus één aanspreekpunt, ook als de site eenmaal live staat.
       actions:
         - { label: Plan een gesprek, href: '/contact' }
         - { label: Meer over onze websites, href: '/diensten/website-laten-maken', variant: secondary }
