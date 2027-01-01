@@ -9,5 +9,14 @@
         "In mijn vrije tijd ben ik een echte autoliefhebber, met Koenigsegg als lievelingsmerk. Ook vind ik koken leuk, en dan het liefst pasta."
       ]
     }},
-  {"id": "jordi", "name": "Jordi Klavers", "order": 1, "role": "Technisch & Websites", "photo": "../assets/images/team/jordi-staand.jpg", "avatar": "../assets/images/avatars/jordi.png"}
+  {"id": "jordi", "name": "Jordi Klavers", "order": 1, "role": "Technisch & Websites", "photo": "../assets/images/team/jordi-staand.jpg", "avatar": "../assets/images/avatars/jordi.png",
+    "story": {
+      "title": "Hey, ik ben Jordi",
+      "text": [
+        "Mijn interesse in design en techniek begon al vroeg. Op mijn 14e was ik al bezig met grafisch ontwerp. Zo maakte ik YouTube-banners en thumbnails voor verschillende grote YouTubers. Daar is mijn interesse in digitaal ontwerp eigenlijk ontstaan.",
+        "Uiteindelijk ben ik de opleiding Mediavormgeving gaan doen, waar ik Joery heb leren kennen. Tijdens en na mijn opleiding ben ik me steeds verder gaan verdiepen in websites, webdesign en development. Veel daarvan heb ik mezelf aangeleerd. Ik vind het leuk om niet alleen iets moois te ontwerpen, maar ook te begrijpen hoe het technisch achter de schermen werkt.",
+        "Bij Flits houd ik me vooral bezig met de technische kant. Van het bouwen van websites en Webflow tot het uitwerken van designs en het opzetten van automatiseringen. Ik vind het tof om technische uitdagingen op te lossen en ervoor te zorgen dat alles niet alleen goed oogt, maar ook goed werkt.",
+        "Buiten het werk ben ik net als Joery een echte autoliefhebber. Daarnaast ben ik ook graag op de motor te vinden. In mijn vrije tijd trek ik er dan ook graag op uit voor een rondje. Thuis ben ik regelmatig bezig met onze Border Collie, waarmee ik train in het schapendrijven."
+      ]
+    }}
 ]
