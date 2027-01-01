@@ -1,4 +1,5 @@
 ---
+import BgShapes from '../atoms/BgShapes.astro';
 import Button from '../atoms/Button.astro';
 import SectionHeader from '../molecules/SectionHeader.astro';
 import type { CollectionEntry } from 'astro:content';
@@ -6,6 +7,7 @@ import TeamCard from '../molecules/TeamCard.astro';
 import WidgetSlot from '../molecules/WidgetSlot.astro';
 import ClockWidget from '../molecules/ClockWidget.astro';
 import MapWidget from '../molecules/MapWidget.astro';
+import StoryModal from './StoryModal.astro';
 
 type Member = CollectionEntry<'team'>;
 
@@ -14,36 +16,48 @@ interface Props {
   lead: string;
   /** [left-column member, right-column member] */
   members: [Member, Member];
+  /** /over-ons: each photo opens that founder's story in a modal (instead of the button to /over-ons), on the page colour. */
+  stories?: boolean;
 }
 
-const { title, lead, members } = Astro.props;
+const { title, lead, members, stories = false } = Astro.props;
+const storyId = (m: Member) => (stories && m.data.story ? `verhaal-${m.id}` : undefined);
 ---
 
-<section class="team" data-theme="surface">
+<section class:list={['team', { 'team--stories': stories }]} data-theme={stories ? 'light' : 'surface'}>
+  {stories && <BgShapes tone="light" leftTop={343} rightTop={-461} leftX={-885} rightX={195.5} />}
   <div class="team__grid">
     <div class="team__col">
       <SectionHeader title={title} lead={lead} softLead span={7} align="start" spaced={false}>
-        <Button slot="actions" href="/over-ons">Meer over ons</Button>
+        {!stories && <Button slot="actions" href="/over-ons">Meer over ons</Button>}
       </SectionHeader>
       <div class="team__row team__row--top">
         <WidgetSlot id="team" size="square" fallback="weather" />
-        <TeamCard image={members[0].data.photo} name={members[0].data.name} role={members[0].data.role} tagSide="right" />
+        <TeamCard image={members[0].data.photo} name={members[0].data.name} role={members[0].data.role} tagSide="right" opens={storyId(members[0])} />
       </div>
     </div>
     <div class="team__col">
-      <TeamCard image={members[1].data.photo} name={members[1].data.name} role={members[1].data.role} tagSide="left" />
+      <TeamCard image={members[1].data.photo} name={members[1].data.name} role={members[1].data.role} tagSide="left" opens={storyId(members[1])} />
       <div class="team__row team__row--bottom">
         <ClockWidget />
         <MapWidget />
       </div>
     </div>
   </div>
+  {stories && members.map((m) => <StoryModal id={`verhaal-${m.id}`} member={m.data} />)}
 </section>
 
 <style>
   .team {
     padding-block: var(--section-space-xl) var(--section-space-l);
     border-radius: var(--radius-section) var(--radius-section) 0 0;
+  }
+  .team--stories {
+    position: relative;
+    border-radius: 0;
+  }
+  .team--stories .team__grid {
+    position: relative; /* above the bolts */
   }
   /* Figma collage (node 1:1177) on the grid: 7 + 5 columns; weather 2 + card 5; clock 2 + map 3 */
   .team__grid {

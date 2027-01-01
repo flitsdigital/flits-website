@@ -152,7 +152,7 @@ const team = defineCollection({
       role: z.string(),
       photo: image(),
       avatar: image(),
-      /** In his own words, next to the photo on /over-ons. Without it: name and role. */
+      /** In his own words, in a modal behind his photo on /over-ons. Without it the photo does not open. */
       story: z.object({ title: z.string(), text: z.array(z.string()).min(1) }).optional(),
     }),
 });

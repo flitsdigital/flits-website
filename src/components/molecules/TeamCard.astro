@@ -9,17 +9,24 @@ interface Props {
   role: string;
   /** Which top corner carries the role tag (Figma alternates per card). */
   tagSide?: 'left' | 'right';
+  /** id of a StoryModal: the whole photo becomes the button that opens it. */
+  opens?: string;
   class?: string;
 }
 
-const { image, name, role, tagSide = 'left', class: className } = Astro.props;
+const { image, name, role, tagSide = 'left', opens, class: className } = Astro.props;
 ---
 
-<figure class:list={['team-card', `team-card--tag-${tagSide}`, className]}>
+<figure class:list={['team-card', `team-card--tag-${tagSide}`, opens && 'team-card--opens', className]}>
   <!-- alt="" — the figcaption already names the person -->
   <Image src={image} alt="" width={1000} widths={[500, 750, 1000]} sizes="(max-width: 767px) calc(100vw - 2.5rem), 492px" />
   <span class="team-card__role"><Icon name="bolt" size={8} />{role}</span>
   <figcaption class="team-card__name">{name}</figcaption>
+  {opens && (
+    <button type="button" class="team-card__open" data-story-open={opens} aria-haspopup="dialog" aria-label={`Lees mijn verhaal: ${name}`}>
+      <span class="team-card__cue"><span class="team-card__cue-label">Lees mijn verhaal</span><Icon name="arrow-up-right" size={14} /></span>
+    </button>
+  )}
 </figure>
 
 <style>
@@ -64,5 +71,53 @@ const { image, name, role, tagSide = 'left', class: className } = Astro.props;
     bottom: var(--space-20);
     font: var(--text-body-l);
     color: var(--color-light-0);
+  }
+
+  /* With a story: the button covers the photo, the yellow pill shows it */
+  .team-card--opens {
+    container-type: inline-size;
+  }
+  .team-card__open {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .team-card__open:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -6px; /* inside: the card clips */
+  }
+  .team-card__cue {
+    position: absolute;
+    right: var(--space-16);
+    bottom: var(--space-16);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-10) var(--space-12);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font: var(--text-ui);
+    transition: translate var(--duration-m) var(--ease-out);
+  }
+  .team-card--opens > :global(img) {
+    transition: scale var(--duration-2xl) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .team-card--opens:hover > :global(img) {
+      scale: 1.04;
+    }
+    .team-card--opens:hover .team-card__cue {
+      translate: 0 -4px;
+    }
+  }
+  /* Narrow card: only the arrow, so the name keeps its room */
+  @container (max-width: 23rem) {
+    .team-card__cue {
+      padding: var(--space-12);
+    }
+    .team-card__cue-label {
+      display: none;
+    }
   }
 </style>

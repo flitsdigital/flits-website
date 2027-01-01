@@ -1,0 +1,148 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Avatar from '../atoms/Avatar.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import close from '../../assets/images/contact/close.svg';
+
+interface Props {
+  /** A TeamCard with the same `opens` shows it. */
+  id: string;
+  member: CollectionEntry<'team'>['data'];
+}
+
+const { id, member } = Astro.props;
+const { name, role, avatar, story } = member;
+---
+
+<!-- A founder's own story (team.json `story`), opened from his photo on /over-ons. Behaviour: scripts/story-modal.ts -->
+{story && (
+  <dialog class="story-modal" id={id} data-story-modal data-theme="surface" aria-labelledby={`${id}-title`}>
+    <div class="story-modal__card">
+      <button type="button" class="story-modal__close" data-story-close aria-label="Sluiten">
+        <img src={close.src} width={close.width} height={close.height} alt="" />
+      </button>
+      <div class="story-modal__who">
+        <Avatar src={avatar} size={56} />
+        <div>
+          <Text size="m">{name}</Text>
+          <Text size="s" tone="muted">{role}</Text>
+        </div>
+      </div>
+      <Heading as="h3" size="36" id={`${id}-title`}>{story.title}</Heading>
+      <div class="story-modal__text" role="region" aria-labelledby={`${id}-title`} tabindex="0">
+        {story.text.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </dialog>
+)}
+
+<style>
+  .story-modal {
+    --from: translateY(1.5rem) scale(0.96);
+    width: min(34rem, 100% - 2 * var(--space-16));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-ml);
+    overflow: hidden;
+    opacity: 0;
+    transform: var(--from);
+    /* display + overlay keep it on screen until the exit is done */
+    transition:
+      opacity var(--duration-s) var(--ease-out),
+      transform var(--duration-m) var(--ease-out),
+      display var(--duration-m) allow-discrete,
+      overlay var(--duration-m) allow-discrete;
+  }
+  .story-modal::backdrop {
+    background: var(--color-dark-900-60);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition:
+      opacity var(--duration-m) var(--ease-out),
+      display var(--duration-m) allow-discrete,
+      overlay var(--duration-m) allow-discrete;
+  }
+  .story-modal[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-m), var(--duration-l);
+    transition-timing-function: var(--ease-osmo);
+  }
+  .story-modal[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .story-modal[open] {
+      opacity: 0;
+      transform: var(--from);
+    }
+    .story-modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  /* The page behind stays put while the modal is open */
+  :global(html:has(.story-modal[open])) {
+    overflow: hidden;
+  }
+
+  /* Name and title stay put, only the text scrolls.
+     shortcut: the height fits Joery's text, the shortest; change it when his text changes. */
+  .story-modal__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    height: min(33.25rem, 100dvh - 2 * var(--space-32));
+    padding: var(--space-28) var(--space-28) 0;
+  }
+  .story-modal__close {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    border-radius: 50%;
+  }
+  .story-modal__who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    margin-bottom: var(--space-8);
+    padding-right: var(--space-48); /* clear of the close button */
+  }
+  .story-modal__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-16);
+    min-height: 0;
+    padding-block: var(--space-8) var(--space-36);
+    font: var(--text-body-desc);
+    line-height: 1.5;
+    text-wrap: pretty;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* fades where there is more to read */
+    mask-image: linear-gradient(transparent, #000 var(--space-8), #000 calc(100% - var(--space-36)), transparent);
+  }
+
+  /* Phones: a bottom sheet that slides up, like the contact modal */
+  @media (max-width: 767px) {
+    .story-modal {
+      --from: translateY(100%);
+      width: 100%;
+      margin: auto 0 0;
+      border-radius: var(--radius-ml) var(--radius-ml) 0 0;
+      opacity: 1;
+    }
+    @starting-style {
+      .story-modal[open] {
+        opacity: 1;
+      }
+    }
+    .story-modal__card {
+      height: min(41.5rem, 82dvh);
+      padding: var(--space-24) var(--space-20) 0;
+    }
+  }
+</style>
