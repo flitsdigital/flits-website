@@ -6,7 +6,7 @@ import HeroPhoto from '../components/sections/HeroPhoto.astro';
 import ImageFan from '../components/sections/ImageFan.astro';
 import TextBlock from '../components/sections/TextBlock.astro';
 import StatsPanel from '../components/sections/StatsPanel.astro';
-import TeamStories from '../components/sections/TeamStories.astro';
+import TeamSection from '../components/sections/TeamSection.astro';
 import ClientLogoGrid from '../components/sections/ClientLogoGrid.astro';
 import BehindTheScenes from '../components/sections/BehindTheScenes.astro';
 import ReviewsCarousel from '../components/sections/ReviewsCarousel.astro';
@@ -60,7 +60,7 @@ const attention = 'Je concurreert niet met die ene zaak verderop. Je concurreert
       { label: 'Actief in marketing sinds', value: '2019', note: 'Eerst met onze eigen bedrijven, sinds 2024 samen als Flits Digital.' },
     ]}
   />
-  <TeamStories title="Wie zijn wij?" lead="Joery maakt de video’s en de socials, Jordi de websites en de techniek." members={[joery, jordi]} />
+  <TeamSection stories title="Wie zijn wij?" lead="Joery maakt de video’s en de socials, Jordi de websites en de techniek." members={[joery, jordi]} />
   <ClientLogoGrid
     title="Wij werken samen met te gekke bedrijven"
     logos={logos}
